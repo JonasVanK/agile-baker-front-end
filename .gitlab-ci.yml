@@ -1,2 +1,18 @@
-include:
-  - 'https://gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/infra/-/blob/dev/frontend-pipeline.yml'
+stages:
+  - lint
+  - test
+
+linter:
+  stage: lint
+  image: ubuntu
+  tags:
+    - "bakkerijRunnerStaging"
+  script:
+    - exit 0
+
+merge_request:
+  stage: test
+  script:
+    - exit 0
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'

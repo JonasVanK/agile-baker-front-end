@@ -1,33 +1,20 @@
 import React from 'react';
-import { Typography, Table, TableBody, TableCell, TableHead, TableRow, Button } from '@mui/material';
+import { Box, Typography, Button } from '@mui/material';
 
 const AdminDashboard = () => {
     return (
-        <div>
+        <Box>
             <Typography variant="h4" gutterBottom>
                 Admin Dashboard
             </Typography>
-            <Table>
-                <TableHead>
-                    <TableRow>
-                        <TableCell>Product</TableCell>
-                        <TableCell>Price</TableCell>
-                        <TableCell>Actions</TableCell>
-                    </TableRow>
-                </TableHead>
-                <TableBody>
-                    {/* Example row */}
-                    <TableRow>
-                        <TableCell>Sourdough Bread</TableCell>
-                        <TableCell>$5.99</TableCell>
-                        <TableCell>
-                            <Button variant="contained" color="secondary">Edit</Button>
-                            <Button variant="contained" color="error" sx={{ ml: 1 }}>Delete</Button>
-                        </TableCell>
-                    </TableRow>
-                </TableBody>
-            </Table>
-        </div>
+            {/* Add more admin controls here */}
+            <Button variant="contained" color="primary">
+                Manage Products
+            </Button>
+            <Button variant="contained" color="primary" sx={{ marginLeft: 2 }}>
+                View Orders
+            </Button>
+        </Box>
     );
 };
 

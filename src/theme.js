@@ -3,10 +3,10 @@ import { createTheme } from '@mui/material/styles';
 const theme = createTheme({
     palette: {
         primary: {
-            main: '#795548',  // Brown for bakery theme
+            main: '#ffffff',  // Brown for bakery theme
         },
         secondary: {
-            main: '#ffeb3b',  // Yellow for highlights
+            main: '#6200EE',  // Yellow for highlights
         },
     },
     typography: {

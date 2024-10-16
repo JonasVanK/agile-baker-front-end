@@ -5,15 +5,15 @@ const Footer = () => {
     return (
         <Box
             sx={{
-                backgroundColor: 'primary.main',
-                color: 'white',
+                backgroundColor: '#f5f5f5',
+                color: 'black',
                 textAlign: 'center',
                 py: 2,
                 mt: 5,
             }}
         >
             <Typography variant="body2">
-                © 2024 Bakery - All Rights Reserved
+                Â© 2024 Bakery - All Rights Reserved
             </Typography>
         </Box>
     );

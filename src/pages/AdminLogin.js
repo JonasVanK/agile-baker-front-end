@@ -7,14 +7,13 @@ const LoginContainer = styled(Box)({
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    height: '100vh',
+    height: '',
     backgroundColor: '#ffffff',
 });
 
 const Logo = styled('img')({
     width: '',
-    marginBottom: '-140px',
-    marginTop: '-400px'
+    marginTop: '50px'
 });
 
 const FormContainer = styled(Box)({
@@ -42,8 +41,8 @@ const AdminLogin = ({ onLogin }) => {
 
     return (
         <LoginContainer>
-            <Logo src="../images/logo.png" alt="Bakery Logo" />
-            <Typography variant="h3" sx={{ fontWeight: 'bold', marginBottom: 10, marginTop: -9 }}>
+            {/*<Logo src="../images/logo.png" alt="Bakery Logo" />*/}
+            <Typography variant="h3" sx={{ fontWeight: 'bold', marginBottom: 10, marginTop: 10}}>
                 Vzw Kompas
             </Typography>
 

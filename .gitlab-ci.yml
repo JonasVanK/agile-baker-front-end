@@ -1,7 +1,8 @@
 stages:
   - lint
-  - test
+  - code-test
   - deploy
+  - merge-request
   
 linter:
   stage: lint
@@ -11,12 +12,21 @@ linter:
   script:
     - exit 0
 
-merge_request:
-  stage: test
+code_test:
+  stage: code-test
+  image: node:latest
+  before_script:
+    - npm install
   script:
-    - exit 0
-  rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - npm run test:ci
+  coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
+  artifacts:
+    paths:
+      - coverage/
+    when: always
+    reports:
+      junit:
+        - junit.xml
 
 # Building the docker image for frontend and push it to the Gitlab container repository.
 # It only runs when triggered from the 'dev' branch.
@@ -34,3 +44,9 @@ build_image:
   only:
     - dev
 
+merge_request:
+  stage: merge-request
+  script:
+    - exit 0
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'

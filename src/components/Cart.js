@@ -24,9 +24,9 @@ const Cart = ({ cartItems }) => {
         ))}
       </List>
       <Typography variant="h6">Total: ${totalPrice.toFixed(2)}</Typography>
-      <Button variant="contained" color="primary" fullWidth>
-        Proceed to Checkout
-      </Button>
+        <Button component="a" href="/checkout" variant="contained" color="primary" fullWidth>
+            Proceed to Checkout
+        </Button>
     </div>
   );
 };

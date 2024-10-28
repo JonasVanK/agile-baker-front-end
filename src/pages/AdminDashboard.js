@@ -8,12 +8,12 @@ const AdminDashboard = () => {
         Admin Dashboard
       </Typography>
       {/* Add more admin controls here */}
-      <Button variant="contained" color="primary">
-        Manage Products
-      </Button>
-      <Button variant="contained" color="primary" sx={{ marginLeft: 2 }}>
-        View Orders
-      </Button>
+        <Button component="a" href="/manage-products" variant="contained" color="primary">
+            Manage Products
+        </Button>
+        <Button component="a" href="/view-orders" variant="contained" color="primary" sx={{ marginLeft: 2 }}>
+            View Orders
+        </Button>
     </Box>
   );
 };

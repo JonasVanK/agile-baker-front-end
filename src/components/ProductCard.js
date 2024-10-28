@@ -19,14 +19,15 @@ const ProductCard = ({ product, addToCart }) => {
       <CardContent>
         <Typography variant="h6">{product.name}</Typography>
         <Typography variant="body2">${product.price.toFixed(2)}</Typography>
-        <Button
-          variant="contained"
-          color="secondary"
-          onClick={() => addToCart(product)}
-          sx={{ mt: 2 }}
-        >
-          Add to Cart
-        </Button>
+          <Button
+              component="a"
+              href={`/product/${product.id}`}  // Example dynamic link to product page
+              variant="contained"
+              color="secondary"
+              sx={{ mt: 2 }}
+          >
+              Add to Cart
+          </Button>
       </CardContent>
     </Card>
   );

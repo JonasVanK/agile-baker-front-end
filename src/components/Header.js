@@ -12,13 +12,13 @@ const Header = ({ user, onLogout }) => {
         {user && (
           <>
             {user === 'admin' && (
-              <Button color="inherit" component={Link} to="/admin-dashboard">
-                Admin Dashboard
-              </Button>
+                <Button color="inherit" component={Link} to="/admin-dashboard">
+                    Admin Dashboard
+                </Button>
             )}
-            <Button color="inherit" onClick={onLogout}>
-              Logout
-            </Button>
+              <Button color="inherit" component="a" href="/logout">
+                  Logout
+              </Button>
           </>
         )}
       </Toolbar>

@@ -7,54 +7,63 @@ import Footer from './components/Footer';
 import AdminLogin from './pages/AdminLogin';
 import LandingPage from './pages/LandingPage';
 import AdminDashboard from './pages/AdminDashboard';
-import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom'; // Import proper routing
+import {
+  BrowserRouter as Router,
+  Route,
+  Routes,
+  Navigate,
+} from 'react-router-dom';
 
 function App() {
-    const [user, setUser] = useState(null);  // Manage login state
+  const [user, setUser] = useState(null);
 
-    const handleLogin = (username) => {
-        setUser(username);
-    };
+  const handleLogin = (username) => {
+    setUser(username);
+  };
 
-    const handleLogout = () => {
-        setUser(null);
-    };
+  const handleLogout = () => {
+    setUser(null);
+  };
 
-    return (
-        <ThemeProvider theme={theme}>
-            <CssBaseline />
-            <Box sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                minHeight: '100vh'  // Make sure the Box takes the full viewport height
-            }}>
-                <Router>
-                    <Header user={user} onLogout={handleLogout} />
+  return (
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <Box
+        sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}
+      >
+        <Router>
+          <Header user={user} onLogout={handleLogout} />
 
-                    {/* Main Content Section */}
-                    <Box sx={{ flexGrow: 1, padding: 2 }}>
-                        <Routes>
-                            {!user && (
-                                <Route path="/" element={<AdminLogin onLogin={handleLogin} />} />
-                            )}
-                            {user && (
-                                <>
-                                    <Route path="/landing" element={<LandingPage />} />
-                                    {user === 'admin' && (
-                                        <Route path="/admin-dashboard" element={<AdminDashboard />} />
-                                    )}
-                                    <Route path="/" element={<Navigate to="/landing" />} />
-                                </>
-                            )}
-                            <Route path="*" element={<Navigate to="/" />} />
-                        </Routes>
-                    </Box>
+          {/* Main Content Section */}
+          <main role="main" style={{ flexGrow: 1, padding: '16px' }}>
+            <Routes>
+              {!user && (
+                <Route
+                  path="/"
+                  element={<AdminLogin onLogin={handleLogin} />}
+                />
+              )}
+              {user && (
+                <>
+                  <Route path="/landing" element={<LandingPage />} />
+                  {user === 'admin' && (
+                    <Route
+                      path="/admin-dashboard"
+                      element={<AdminDashboard />}
+                    />
+                  )}
+                  <Route path="/" element={<Navigate to="/landing" />} />
+                </>
+              )}
+              <Route path="*" element={<Navigate to="/" />} />
+            </Routes>
+          </main>
 
-                    <Footer />
-                </Router>
-            </Box>
-        </ThemeProvider>
-    );
+          <Footer />
+        </Router>
+      </Box>
+    </ThemeProvider>
+  );
 }
 
 export default App;

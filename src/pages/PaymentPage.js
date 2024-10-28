@@ -15,14 +15,9 @@ export default function PaymentPage() {
       <TextField label="Card Number" fullWidth margin="normal" />
       <TextField label="Expiry Date" fullWidth margin="normal" />
       <TextField label="CVV" fullWidth margin="normal" />
-      <Button
-        variant="contained"
-        color="primary"
-        onClick={handlePayment}
-        style={{ marginTop: '20px' }}
-      >
-        Pay Now
-      </Button>
+        <Button component="a" href="/checkout" variant="contained" color="primary" style={{ marginTop: '20px' }}>
+            Pay Now
+        </Button>
     </Container>
   );
 }

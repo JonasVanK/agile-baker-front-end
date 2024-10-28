@@ -29,13 +29,13 @@ const LandingPage = () => {
       <Logo src="/images/logo.png" alt="Bakery Logo" />
       <Grid container spacing={3} justifyContent="center" marginTop={-20}>
         <Grid item xs={10} sm={8} md={6}>
-          <ActionButton variant="contained" color="secondary">
+          <ActionButton component="a" href="/afhalen" variant="contained" color="secondary">
             Afhalen
           </ActionButton>
-          <ActionButton variant="contained" color="secondary">
+          <ActionButton component="a" href="/bestelling" variant="contained" color="secondary">
             Bestelling
           </ActionButton>
-          <ActionButton variant="contained" color="secondary">
+          <ActionButton component="a" href="/overzicht" variant="contained" color="secondary">
             Overzicht
           </ActionButton>
         </Grid>

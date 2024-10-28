@@ -65,10 +65,11 @@ const AdminLogin = ({ onLogin }) => {
           onChange={(e) => setPassword(e.target.value)}
         />
         <Button
-          variant="contained"
-          sx={{ marginTop: 2, backgroundColor: '#673AB7', color: 'white' }}
-          fullWidth
-          onClick={handleLogin}
+            component="a"
+            href="/admin-dashboard"
+            variant="contained"
+            sx={{ marginTop: 2, backgroundColor: '#673AB7', color: 'white' }}
+            fullWidth
         >
           Log In
         </Button>

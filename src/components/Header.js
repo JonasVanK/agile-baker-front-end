@@ -1,8 +1,21 @@
 import React from 'react';
 import { AppBar, Toolbar, Typography, Button } from '@mui/material';
-import { Link } from 'react-router-dom'; // Import Link
+import { useNavigate } from 'react-router-dom';
 
 const Header = ({ user, onLogout }) => {
+  const navigate = useNavigate();
+
+  const handleLogoutClick = () => {
+    // Simulate a fake logout request
+    console.log('Logging out...');
+
+    // Call the parent component's onLogout to clear user session
+    onLogout();
+
+    // Redirect to the login page
+    navigate('/');
+  };
+
   return (
     <AppBar position="static">
       <Toolbar>
@@ -12,11 +25,15 @@ const Header = ({ user, onLogout }) => {
         {user && (
           <>
             {user === 'admin' && (
-              <Button color="inherit" component={Link} to="/admin-dashboard">
+              <Button
+                color="inherit"
+                component="a"
+                onClick={() => navigate('/admin-dashboard')}
+              >
                 Admin Dashboard
               </Button>
             )}
-            <Button color="inherit" onClick={onLogout}>
+            <Button color="inherit" component="a" onClick={handleLogoutClick}>
               Logout
             </Button>
           </>

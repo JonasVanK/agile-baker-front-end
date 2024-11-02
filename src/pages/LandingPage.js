@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Grid, Button } from '@mui/material';
 import { styled } from '@mui/system';
+import { useNavigate } from 'react-router-dom';
 
 const LandingContainer = styled(Box)({
   display: 'flex',
@@ -24,18 +25,35 @@ const Logo = styled('img')({
 });
 
 const LandingPage = () => {
+  const navigate = useNavigate();
+
   return (
     <LandingContainer>
       <Logo src="/images/logo.png" alt="Bakery Logo" />
       <Grid container spacing={3} justifyContent="center" marginTop={-20}>
         <Grid item xs={10} sm={8} md={6}>
-          <ActionButton variant="contained" color="secondary">
+          <ActionButton
+            component="a"
+            onClick={() => navigate('/afhalen')}
+            variant="contained"
+            color="secondary"
+          >
             Afhalen
           </ActionButton>
-          <ActionButton variant="contained" color="secondary">
+          <ActionButton
+            component="a"
+            onClick={() => navigate('/bestelling')}
+            variant="contained"
+            color="secondary"
+          >
             Bestelling
           </ActionButton>
-          <ActionButton variant="contained" color="secondary">
+          <ActionButton
+            component="a"
+            onClick={() => navigate('/overzicht')}
+            variant="contained"
+            color="secondary"
+          >
             Overzicht
           </ActionButton>
         </Grid>

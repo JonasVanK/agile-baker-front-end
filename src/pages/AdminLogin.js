@@ -7,7 +7,6 @@ const LoginContainer = styled(Box)({
   flexDirection: 'column',
   alignItems: 'center',
   justifyContent: 'center',
-  height: '',
   backgroundColor: '#ffffff',
 });
 
@@ -24,7 +23,8 @@ const AdminLogin = ({ onLogin }) => {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
 
-  const handleLogin = () => {
+  const handleLogin = (e) => {
+    e.preventDefault();
     if (name === 'admin' && password === 'admin123') {
       onLogin('admin');
     } else if (name === 'user' && password === 'user123') {
@@ -36,7 +36,6 @@ const AdminLogin = ({ onLogin }) => {
 
   return (
     <LoginContainer>
-      {/*<Logo src="../images/logo.png" alt="Bakery Logo" />*/}
       <Typography
         variant="h3"
         sx={{ fontWeight: 'bold', marginBottom: 10, marginTop: 10 }}
@@ -45,33 +44,39 @@ const AdminLogin = ({ onLogin }) => {
       </Typography>
 
       <FormContainer>
-        <TextField
-          id="name"
-          label="Name"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <TextField
-          id="password"
-          label="Password"
-          type="password"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <Button
-          variant="contained"
-          sx={{ marginTop: 2, backgroundColor: '#673AB7', color: 'white' }}
-          fullWidth
-          onClick={handleLogin}
-        >
-          Log In
-        </Button>
+        <form onSubmit={handleLogin}>
+          <TextField
+            id="name"
+            label="Name" // Label always above input
+            variant="outlined"
+            fullWidth
+            margin="normal"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            InputLabelProps={{ shrink: true }} // Keeps label above input
+            color="black"
+          />
+          <TextField
+            id="password"
+            label="Password" // Label always above input
+            variant="outlined"
+            fullWidth
+            margin="normal"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            InputLabelProps={{ shrink: true }} // Keeps label above input
+            color="black"
+          />
+          <Button
+            type="submit"
+            variant="contained"
+            sx={{ marginTop: 2, backgroundColor: '#673AB7', color: 'white' }}
+            fullWidth
+          >
+            Log In
+          </Button>
+        </form>
       </FormContainer>
     </LoginContainer>
   );

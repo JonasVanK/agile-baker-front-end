@@ -7,16 +7,16 @@ stages:
 linter:
   stage: lint
   image: ubuntu
-  tags:
-    - "bakkerijRunnerStaging"
+  # tags:
+  #   - "bakkerijRunnerStaging"
   script:
     - exit 0
 
 code_test:
   stage: code-test
   image: node:latest
-  tags:
-    - "bakkerijRunnerStaging"
+  # tags:
+  #   - "bakkerijRunnerStaging"
   before_script:
     - npm install
   script:
@@ -35,8 +35,8 @@ code_test:
 build_image:
   stage: deploy
   image: docker:27.1
-  tags:
-    - "bakkerijRunnerStaging"
+  # tags:
+  #   - "bakkerijRunnerStaging"
   services:
     - docker:27.1-dind
   script:

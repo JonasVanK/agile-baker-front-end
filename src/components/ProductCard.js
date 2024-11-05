@@ -7,7 +7,7 @@ import {
   Button,
 } from '@mui/material';
 
-const ProductCard = ({ product, addToCart }) => {
+const ProductCard = ({ product }) => {
   return (
     <Card>
       <CardMedia
@@ -19,15 +19,15 @@ const ProductCard = ({ product, addToCart }) => {
       <CardContent>
         <Typography variant="h6">{product.name}</Typography>
         <Typography variant="body2">${product.price.toFixed(2)}</Typography>
-          <Button
-              component="a"
-              href={`/product/${product.id}`}  // Example dynamic link to product page
-              variant="contained"
-              color="secondary"
-              sx={{ mt: 2 }}
-          >
-              Add to Cart
-          </Button>
+        <Button
+          component="a"
+          href={`/product/${product.id}`} // Example dynamic link to product page
+          variant="contained"
+          color="secondary"
+          sx={{ mt: 2 }}
+        >
+          Add to Cart
+        </Button>
       </CardContent>
     </Card>
   );

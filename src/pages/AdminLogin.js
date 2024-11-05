@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Box, Button, TextField, Typography } from '@mui/material';
 import { styled } from '@mui/system';
+import { useNavigate } from 'react-router-dom';
 
 const LoginContainer = styled(Box)({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
   justifyContent: 'center',
-  height: '',
   backgroundColor: '#ffffff',
 });
 
@@ -23,12 +23,16 @@ const FormContainer = styled(Box)({
 const AdminLogin = ({ onLogin }) => {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
+  const navigate = useNavigate();
 
-  const handleLogin = () => {
+  const handleLogin = (e) => {
+    e.preventDefault(); // Prevents default anchor behavior
     if (name === 'admin' && password === 'admin123') {
       onLogin('admin');
+      navigate('/landing'); // Navigate to landing page for admin
     } else if (name === 'user' && password === 'user123') {
       onLogin('user');
+      navigate('/landing'); // Navigate to landing page for users
     } else {
       alert('Invalid credentials');
     }
@@ -36,7 +40,6 @@ const AdminLogin = ({ onLogin }) => {
 
   return (
     <LoginContainer>
-      {/*<Logo src="../images/logo.png" alt="Bakery Logo" />*/}
       <Typography
         variant="h3"
         sx={{ fontWeight: 'bold', marginBottom: 10, marginTop: 10 }}
@@ -64,12 +67,15 @@ const AdminLogin = ({ onLogin }) => {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
+
+        {/* Anchor-styled Button */}
         <Button
-            component="a"
-            href="/admin-dashboard"
-            variant="contained"
-            sx={{ marginTop: 2, backgroundColor: '#673AB7', color: 'white' }}
-            fullWidth
+          component="a"
+          href="/landing"
+          onClick={handleLogin} // Call handleLogin on click
+          variant="contained"
+          sx={{ marginTop: 2, backgroundColor: '#673AB7', color: 'white' }}
+          fullWidth
         >
           Log In
         </Button>

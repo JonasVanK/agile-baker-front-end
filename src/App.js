@@ -22,7 +22,7 @@ function App() {
   };
 
   const handleLogout = () => {
-    setUser(null);
+    setUser(null); // Clears the user state
   };
 
   return (

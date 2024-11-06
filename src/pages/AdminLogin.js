@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Box, Button, TextField, Typography } from '@mui/material';
 import { styled } from '@mui/system';
+import { useNavigate } from 'react-router-dom';
 
 const LoginContainer = styled(Box)({
   display: 'flex',
@@ -22,13 +23,16 @@ const FormContainer = styled(Box)({
 const AdminLogin = ({ onLogin }) => {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
+  const navigate = useNavigate();
 
   const handleLogin = (e) => {
     e.preventDefault();
     if (name === 'admin' && password === 'admin123') {
       onLogin('admin');
+      navigate('/landing'); // Navigate to landing page for admin
     } else if (name === 'user' && password === 'user123') {
       onLogin('user');
+      navigate('/landing'); // Navigate to landing page for users
     } else {
       alert('Invalid credentials');
     }

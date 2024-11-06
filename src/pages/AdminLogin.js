@@ -26,7 +26,7 @@ const AdminLogin = ({ onLogin }) => {
   const navigate = useNavigate();
 
   const handleLogin = (e) => {
-    e.preventDefault(); // Prevents default anchor behavior
+    e.preventDefault();
     if (name === 'admin' && password === 'admin123') {
       onLogin('admin');
       navigate('/landing'); // Navigate to landing page for admin
@@ -48,37 +48,39 @@ const AdminLogin = ({ onLogin }) => {
       </Typography>
 
       <FormContainer>
-        <TextField
-          id="name"
-          label="Name"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <TextField
-          id="password"
-          label="Password"
-          type="password"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-
-        {/* Anchor-styled Button */}
-        <Button
-          component="a"
-          href="/landing"
-          onClick={handleLogin} // Call handleLogin on click
-          variant="contained"
-          sx={{ marginTop: 2, backgroundColor: '#673AB7', color: 'white' }}
-          fullWidth
-        >
-          Log In
-        </Button>
+        <form onSubmit={handleLogin}>
+          <TextField
+            id="name"
+            label="Name" // Label always above input
+            variant="outlined"
+            fullWidth
+            margin="normal"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            InputLabelProps={{ shrink: true }} // Keeps label above input
+            color="black"
+          />
+          <TextField
+            id="password"
+            label="Password" // Label always above input
+            variant="outlined"
+            fullWidth
+            margin="normal"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            InputLabelProps={{ shrink: true }} // Keeps label above input
+            color="black"
+          />
+          <Button
+            type="submit"
+            variant="contained"
+            sx={{ marginTop: 2, backgroundColor: '#673AB7', color: 'white' }}
+            fullWidth
+          >
+            Log In
+          </Button>
+        </form>
       </FormContainer>
     </LoginContainer>
   );

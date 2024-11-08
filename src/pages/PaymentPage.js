@@ -2,10 +2,10 @@ import React from 'react';
 import { Button, Container, TextField, Typography } from '@mui/material';
 
 export default function PaymentPage() {
-  const handlePayment = () => {
-    // Implement payment gateway logic (Stripe, PayPal)
-    alert('Payment submitted!');
-  };
+  // const handlePayment = () => {
+  //   // Implement payment gateway logic (Stripe, PayPal)
+  //   alert('Payment submitted!');
+  // };
 
   return (
     <Container>

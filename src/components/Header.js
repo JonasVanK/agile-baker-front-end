@@ -1,42 +1,54 @@
 import React from 'react';
-import { AppBar, Toolbar, Typography, Button } from '@mui/material';
+import { AppBar, Toolbar, Typography, Button, Box } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 
 const Header = ({ user, onLogout }) => {
   const navigate = useNavigate();
 
   const handleLogoutClick = () => {
-    // Simulate a fake logout request
-    console.log('Logging out...');
-
-    // Call the parent component's onLogout to clear user session
     onLogout();
-
-    // Redirect to the login page
     navigate('/');
   };
 
   return (
     <AppBar position="static">
-      <Toolbar>
-        <Typography variant="h6" sx={{ flexGrow: 1 }}>
+      <Toolbar
+        sx={{
+          flexDirection: { xs: 'column', sm: 'row' },
+          py: { xs: 1, sm: 2 },
+        }}
+      >
+        <Typography
+          variant="h6"
+          sx={{ flexGrow: 1, textAlign: { xs: 'center', sm: 'left' } }}
+        >
           Bakery Website
         </Typography>
         {user && (
-          <>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', sm: 'row' },
+              alignItems: 'center',
+            }}
+          >
             {user === 'admin' && (
               <Button
                 color="inherit"
-                component="a"
                 onClick={() => navigate('/admin-dashboard')}
+                sx={{ my: { xs: 1, sm: 0 }, mx: { sm: 1 } }}
               >
                 Admin Dashboard
               </Button>
             )}
-            <Button color="inherit" component="a" onClick={handleLogoutClick}>
+            <Button
+              color="inherit"
+              onClick={handleLogoutClick}
+              sx={{ my: { xs: 1, sm: 0 } }}
+            >
               Logout
             </Button>
-          </>
+          </Box>
         )}
       </Toolbar>
     </AppBar>

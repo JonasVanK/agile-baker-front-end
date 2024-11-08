@@ -9,10 +9,10 @@ import {
 
 const ProductCard = ({ product }) => {
   return (
-    <Card>
+    <Card sx={{ maxWidth: { xs: 200, sm: 250, md: 300 } }}>
       <CardMedia
         component="img"
-        height="140"
+        height={{ xs: 100, sm: 140, md: 180 }}
         image={product.image}
         alt={product.name}
       />
@@ -21,10 +21,10 @@ const ProductCard = ({ product }) => {
         <Typography variant="body2">${product.price.toFixed(2)}</Typography>
         <Button
           component="a"
-          href={`/product/${product.id}`} // Example dynamic link to product page
+          href={`/product/${product.id}`}
           variant="contained"
           color="secondary"
-          sx={{ mt: 2 }}
+          sx={{ mt: 2, width: { xs: '100%', sm: '80%', md: '60%' } }}
         >
           Add to Cart
         </Button>

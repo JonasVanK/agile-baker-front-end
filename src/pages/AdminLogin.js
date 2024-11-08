@@ -16,7 +16,8 @@ const FormContainer = styled(Box)({
   flexDirection: 'column',
   alignItems: 'center',
   justifyContent: 'center',
-  width: '400px',
+  width: '100%',
+  maxWidth: '400px',
   padding: '20px',
 });
 
@@ -29,10 +30,10 @@ const AdminLogin = ({ onLogin }) => {
     e.preventDefault();
     if (name === 'admin' && password === 'admin123') {
       onLogin('admin');
-      navigate('/landing'); // Navigate to landing page for admin
+      navigate('/landing');
     } else if (name === 'user' && password === 'user123') {
       onLogin('user');
-      navigate('/landing'); // Navigate to landing page for users
+      navigate('/landing');
     } else {
       alert('Invalid credentials');
     }
@@ -42,7 +43,11 @@ const AdminLogin = ({ onLogin }) => {
     <LoginContainer>
       <Typography
         variant="h3"
-        sx={{ fontWeight: 'bold', marginBottom: 10, marginTop: 10 }}
+        sx={{
+          fontWeight: 'bold',
+          mb: { xs: 5, sm: 10 },
+          mt: { xs: 3, sm: 10 },
+        }}
       >
         Vzw Kompas
       </Typography>
@@ -51,32 +56,32 @@ const AdminLogin = ({ onLogin }) => {
         <form onSubmit={handleLogin}>
           <TextField
             id="name"
-            label="Name" // Label always above input
+            label="Name"
             variant="outlined"
             fullWidth
             margin="normal"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            InputLabelProps={{ shrink: true }} // Keeps label above input
-            color="black"
           />
           <TextField
             id="password"
-            label="Password" // Label always above input
+            label="Password"
             variant="outlined"
             fullWidth
             margin="normal"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            InputLabelProps={{ shrink: true }} // Keeps label above input
-            color="black"
           />
           <Button
             type="submit"
             variant="contained"
-            sx={{ marginTop: 2, backgroundColor: '#673AB7', color: 'white' }}
-            fullWidth
+            sx={{
+              mt: 2,
+              width: { xs: '100%', sm: '75%' },
+              backgroundColor: '#673AB7',
+              color: 'white',
+            }}
           >
             Log In
           </Button>

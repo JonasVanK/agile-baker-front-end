@@ -8,12 +8,12 @@ const Footer = () => {
         backgroundColor: '#f5f5f5',
         color: 'black',
         textAlign: 'center',
-        py: 2,
-        mt: 5,
+        py: { xs: 2, sm: 3 },
+        mt: { xs: 3, sm: 5 },
       }}
     >
       <Typography variant="body2">
-        Â© 2024 Bakery - All Rights Reserved
+        © 2024 Bakery - All Rights Reserved
       </Typography>
     </Box>
   );

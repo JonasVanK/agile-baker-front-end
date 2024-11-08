@@ -7,6 +7,9 @@ import Footer from './components/Footer';
 import AdminLogin from './pages/AdminLogin';
 import LandingPage from './pages/LandingPage';
 import AdminDashboard from './pages/AdminDashboard';
+import CustomerOrderPage from './pages/CustomerOrderPage';
+import PaymentPage from './pages/PaymentPage';
+import AccessibilityStatement from './pages/AccessibilityStatement';
 import {
   BrowserRouter as Router,
   Route,
@@ -37,24 +40,39 @@ function App() {
           {/* Main Content Section */}
           <main role="main" style={{ flexGrow: 1, padding: '16px' }}>
             <Routes>
-              {!user && (
+              {/* Public Route for Accessibility Statement */}
+              <Route
+                path="/toegankelijkheidsverklaring"
+                element={<AccessibilityStatement />}
+              />
+
+              {/* Authentication-based routes */}
+              {!user ? (
                 <Route
                   path="/"
                   element={<AdminLogin onLogin={handleLogin} />}
                 />
-              )}
-              {user && (
+              ) : (
                 <>
+                  {/* Routes accessible to all logged-in users */}
                   <Route path="/landing" element={<LandingPage />} />
+                  <Route path="/order" element={<CustomerOrderPage />} />
+                  <Route path="/payment" element={<PaymentPage />} />
+
+                  {/* Admin-only route */}
                   {user === 'admin' && (
                     <Route
                       path="/admin-dashboard"
                       element={<AdminDashboard />}
                     />
                   )}
+
+                  {/* Redirect root path to landing page for logged-in users */}
                   <Route path="/" element={<Navigate to="/landing" />} />
                 </>
               )}
+
+              {/* Fallback route for all undefined paths */}
               <Route path="*" element={<Navigate to="/" />} />
             </Routes>
           </main>

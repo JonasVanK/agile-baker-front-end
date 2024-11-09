@@ -16,6 +16,7 @@ import {
   Routes,
   Navigate,
 } from 'react-router-dom';
+import OrderStartPage from './pages/OrderStartPage';
 
 function App() {
   const [user, setUser] = useState(null);
@@ -56,7 +57,7 @@ function App() {
                 <>
                   {/* Routes accessible to all logged-in users */}
                   <Route path="/landing" element={<LandingPage />} />
-                  <Route path="/order" element={<CustomerOrderPage />} />
+                  <Route path="/bestelling" element={<OrderStartPage />} />
                   <Route path="/payment" element={<PaymentPage />} />
 
                   {/* Admin-only route */}

@@ -20,13 +20,25 @@ const FormContainer = styled(Box)({
 
 const OrderStartPage = () => {
   const navigate = useNavigate();
-
+  const [error, setError] = React.useState(false);
   const [name, setName] = React.useState('');
+  const [nameError, setNameError] = React.useState('');
   const [date, setDate] = React.useState(null);
+  const [dateError, setDateError] = React.useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    navigate('#');
+    setError(false);
+    if (name === '') {
+      setNameError('Vul de naam van de klant in.');
+      setError(true);
+    } else {
+      setNameError('');
+    }
+
+    if (!error) {
+      navigate('#');
+    }
   };
 
   return (
@@ -49,11 +61,14 @@ const OrderStartPage = () => {
             value={name}
             onChange={(e) => setName(e.target.value)}
             color="black"
+            error={!!nameError}
+            helperText={nameError}
           />
           <Button
             type="submit"
             variant="contained"
-            sx={{ marginTop: 2, backgroundColor: '#673AB7', color: 'white' }}
+            color="secondary"
+            sx={{ marginTop: 2 }}
             fullWidth
           >
             Klaar
@@ -62,7 +77,9 @@ const OrderStartPage = () => {
       </FormContainer>
       <Button
         variant="contained"
-        sx={{ marginTop: '10%', backgroundColor: '#673AB7', color: 'white' }}
+        color="secondary"
+        sx={{ marginTop: '10%' }}
+        onClick={() => navigate('/landing')}
       >
         Terug
       </Button>

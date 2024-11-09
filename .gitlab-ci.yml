@@ -45,7 +45,6 @@ build_image:
     - dev
     - staging
     - production
-    - "59"
     
 merge_request:
   stage: merge-request

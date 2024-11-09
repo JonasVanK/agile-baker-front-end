@@ -7,16 +7,16 @@ stages:
 linter:
   stage: lint
   image: ubuntu
-  # tags:
-  #   - "bakkerijRunnerStaging"
+  tags:
+    - "bakkerijRunner"
   script:
     - exit 0
 
 code_test:
   stage: code-test
   image: node:latest
-  # tags:
-  #   - "bakkerijRunnerStaging"
+  tags:
+    - "bakkerijRunner"
   before_script:
     - npm install
   script:
@@ -30,13 +30,11 @@ code_test:
       junit:
         - junit.xml
 
-# Building the docker image for frontend and push it to the Gitlab container repository.
-# It only runs when triggered from the 'dev' branch.
 build_image:
   stage: deploy
   image: docker:27.1
-  # tags:
-  #   - "bakkerijRunnerStaging"
+  tags:
+    - "bakkerijRunner"
   services:
     - docker:27.1-dind
   script:
@@ -47,6 +45,7 @@ build_image:
     - dev
     - staging
     - production
+    - "59"
     
 merge_request:
   stage: merge-request

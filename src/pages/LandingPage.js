@@ -1,5 +1,6 @@
+// src/pages/LandingPage.js
 import React from 'react';
-import { Box, Button, Stack } from '@mui/material';
+import { Box, Button, Stack, Typography } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 
@@ -7,19 +8,29 @@ const LandingContainer = styled(Box)({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
-  justifyContent: 'center',
   backgroundColor: '#ffffff',
+  justifyContent: 'flex-start', // Align items to the top
 });
 
-const ActionButton = styled(Button)({
-  width: '100%',
-  padding: '80px', // Adjusted padding for better responsiveness
-  fontSize: '1.5rem',
-});
+const ActionButton = styled(Button)(({ theme }) => ({
+  width: '50%',
+  padding: theme.spacing(3), // Adjust padding to fit buttons better
+  fontSize: '1rem',
+  [theme.breakpoints.down('sm')]: {
+    padding: theme.spacing(2),
+    fontSize: '0.875rem',
+  },
+}));
 
-const Logo = styled('img')({
-  marginBottom: '20px', // Reduced spacing to bring logo and buttons closer
-});
+const Logo = styled('img')(({ theme }) => ({
+  marginBottom: theme.spacing(2),
+  width: '60%', // Scales the logo for better fit
+  maxWidth: '150px',
+  [theme.breakpoints.up('sm')]: {
+    width: '50%',
+    maxWidth: '200px',
+  },
+}));
 
 const LandingPage = () => {
   const navigate = useNavigate();
@@ -27,10 +38,20 @@ const LandingPage = () => {
   return (
     <LandingContainer>
       <Logo src="/images/logo.png" alt="Bakery Logo" />
+      <Typography
+        variant="h1"
+        sx={{ fontWeight: 'bold', mb: 4, mt: 2, fontSize: '2rem' }}
+      >
+        Vzw Kompas
+      </Typography>
       <Stack
-        spacing={3}
+        spacing={2}
         alignItems="center"
-        sx={{ width: '100%', maxWidth: { xs: '80%', sm: '60%', md: '50%' } }}
+        sx={{
+          width: '100%',
+          maxWidth: { xs: '90%', sm: '70%', md: '60%' },
+          flexGrow: 1,
+        }}
       >
         <ActionButton
           onClick={() => navigate('/afhalen')}

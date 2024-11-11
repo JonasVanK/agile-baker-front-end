@@ -42,7 +42,7 @@ const AdminLogin = ({ onLogin }) => {
   return (
     <LoginContainer>
       <Typography
-        variant="h3"
+        variant="h1"
         sx={{
           fontWeight: 'bold',
           mb: { xs: 5, sm: 10 },
@@ -62,6 +62,7 @@ const AdminLogin = ({ onLogin }) => {
             margin="normal"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            color="black"
           />
           <TextField
             id="password"
@@ -72,6 +73,7 @@ const AdminLogin = ({ onLogin }) => {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            color="black"
           />
           <Button
             type="submit"

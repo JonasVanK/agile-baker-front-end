@@ -40,7 +40,7 @@ const LandingPage = () => {
       <Logo src="/images/logo.png" alt="Bakery Logo" />
       <Typography
         variant="h1"
-        sx={{ fontWeight: 'bold', mb: 4, mt: 2, fontSize: '2rem' }}
+        sx={{ fontWeight: 'bold', mb: 4, mt: 2, fontSize: '4rem' }}
       >
         Vzw Kompas
       </Typography>

@@ -44,6 +44,7 @@ const AdminLogin = ({ onLogin }) => {
       <Typography
         variant="h1"
         sx={{
+          fontSize: '4rem',
           fontWeight: 'bold',
           mb: { xs: 5, sm: 10 },
           mt: { xs: 3, sm: 10 },

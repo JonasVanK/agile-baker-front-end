@@ -1,4 +1,5 @@
 import { createTheme } from '@mui/material/styles';
+import { nlNL } from '@mui/x-date-pickers/locales';
 
 const theme = createTheme({
   palette: {
@@ -12,6 +13,7 @@ const theme = createTheme({
   typography: {
     fontFamily: 'Roboto, Arial', // Use default fonts
   },
+  nlNL, // x-date-pickers translations
 });
 
 export default theme;

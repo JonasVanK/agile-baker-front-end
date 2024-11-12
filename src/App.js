@@ -16,6 +16,7 @@ import {
   Routes,
   Navigate,
 } from 'react-router-dom';
+import OrderStartPage from './pages/OrderStartPage';
 
 function App() {
   const [user, setUser] = useState(null);
@@ -55,6 +56,10 @@ function App() {
               ) : (
                 <>
                   <Route path="/landing" element={<LandingPage />} />
+                  <Route path="/bestelling" element={<OrderStartPage />} />
+                  <Route path="/payment" element={<PaymentPage />} />
+
+                  {/* Admin-only route */}
                   {user === 'admin' && (
                     <Route
                       path="/admin-dashboard"

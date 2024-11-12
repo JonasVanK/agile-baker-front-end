@@ -5,7 +5,6 @@ import { styled } from '@mui/system';
 import { StaticDatePicker } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { nlNL } from '@mui/x-date-pickers/locales';
 import dayjs from 'dayjs';
 
 const OrderStartContainer = styled(Box)({
@@ -29,7 +28,7 @@ const OrderStartPage = () => {
   const [name, setName] = React.useState('');
   const [nameError, setNameError] = React.useState('');
   const [date, setDate] = React.useState(dayjs().add(1, 'd'));
-  const [dateError, setDateError] = React.useState('');
+  // const [dateError, setDateError] = React.useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -42,10 +41,10 @@ const OrderStartPage = () => {
     }
 
     if (date === null) {
-      setDateError('Duid een datum aan.');
+      // setDateError('Duid een datum aan.');
       setError(true);
     } else {
-      setDateError(null);
+      // setDateError(null);
     }
 
     if (!error) {
@@ -57,7 +56,7 @@ const OrderStartPage = () => {
     <OrderStartContainer>
       <Typography
         variant="h1"
-        sx={{ fontSize: 50, marginBottom: 4, marginTop: 0 }}
+        sx={{ fontSize: 50, marginBottom: 4, marginTop: 4 }}
       >
         Bestelling maken
       </Typography>
@@ -75,6 +74,7 @@ const OrderStartPage = () => {
             color="black"
             error={!!nameError}
             helperText={nameError}
+            sx={{ marginBottom: 4 }}
           />
           <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="nl">
             <StaticDatePicker
@@ -85,13 +85,14 @@ const OrderStartPage = () => {
               disablePast
               localeText={{ clearButtonLabel: 'Empty' }}
               onChange={(e) => setDate(e)}
+              sx={{ marginBottom: 0 }}
             />
           </LocalizationProvider>
           <Button
             type="submit"
             variant="contained"
             color="secondary"
-            sx={{ marginTop: 2 }}
+            sx={{ marginTop: 0, paddingTop: 3, paddingBottom: 3 }}
             fullWidth
           >
             Klaar
@@ -101,7 +102,7 @@ const OrderStartPage = () => {
       <Button
         variant="contained"
         color="secondary"
-        sx={{ marginTop: '2%' }}
+        sx={{ marginTop: '2%', padding: 3 }}
         onClick={() => navigate('/landing')}
       >
         Terug

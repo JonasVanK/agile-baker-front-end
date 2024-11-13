@@ -38,7 +38,6 @@ function App() {
               flexDirection: 'column',
             }}
           >
-            {/*<Box component="div">*/}
             <Routes>
               {/* Accessibility Statement accessible to everyone */}
               <Route
@@ -70,7 +69,6 @@ function App() {
               )}
               <Route path="*" element={<Navigate to="/" />} />
             </Routes>
-            {/*</Box>*/}
           </main>
           <Footer /> {/* Footer for all pages */}
         </body>

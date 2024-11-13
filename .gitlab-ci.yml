@@ -3,7 +3,8 @@ stages:
   - code-test
   - deploy
   - merge-request
-  
+  - deploy-to-plesk
+
 linter:
   stage: lint
   image: ubuntu
@@ -52,3 +53,21 @@ merge_request:
     - exit 0
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
+deploy_to_plesk:
+  stage: deploy-to-plesk
+  script:
+    - 'command -v ssh-agent >/dav/null || (apt-get update -y && apt-get install openssh-client -y )'
+    - eval $(ssh-agent -s)
+    - chmod 400 "$PLESK_SSH_KEY"
+    - ssh-add "$PLESK_SSH_KEY"
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+
+    - npm install
+    - npm run build
+
+    - ssh -o StrictHostKeyChecking=no $PLESK_SSH_USERNAME@cloudplesk02.ikdoeict.be "rm -rf $PLESK_DIRECTORY*"
+    - scp -o StrictHostKeyChecking=no -r ./build/* $PLESK_SSH_USERNAME@cloudplesk02.ikdoeict.be:$PLESK_DIRECTORY
+  rules:
+    - if: $CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == '66'

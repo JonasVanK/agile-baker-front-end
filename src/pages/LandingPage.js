@@ -21,9 +21,6 @@ const ActionButton = styled(Button)(() => ({
 }));
 
 const Logo = styled('img')(({ theme }) => ({
-  // display: 'flex',
-  // alignItems: 'center',
-  // justifyContent: 'center',
   marginBottom: theme.spacing(2),
   width: '60%', // Scales the logo for better fit
   maxWidth: '150px',

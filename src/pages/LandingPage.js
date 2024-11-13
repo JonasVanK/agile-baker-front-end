@@ -54,13 +54,6 @@ const LandingPage = () => {
           flexGrow: 1,
           width: '100%',
         }}
-        // spacing={2}
-        // alignItems="center"
-        // sx={{
-        //   width: '100%',
-        //   maxWidth: { xs: '90%', sm: '70%', md: '60%' },
-        //   flexGrow: 1,
-        // }}
       >
         <ActionButton
           onClick={() => navigate('/afhalen')}

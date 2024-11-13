@@ -56,11 +56,13 @@ merge_request:
 
 deploy_to_plesk:
   stage: deploy-to-plesk
+  image: node:23
   script:
     - 'command -v ssh-agent >/dav/null || (apt-get update -y && apt-get install openssh-client -y )'
     - eval $(ssh-agent -s)
     - chmod 400 "$PLESK_SSH_KEY"
-    - ssh-add "$PLESK_SSH_KEY"
+    - openssl enc -base64 -d -in "$PLESK_SSH_KEY" > id_rsa
+    - ssh-add id_rsa
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
 

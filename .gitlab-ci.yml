@@ -60,7 +60,7 @@ deploy_to_plesk:
   script:
     - 'command -v ssh-agent >/dav/null || (apt-get update -y && apt-get install openssh-client -y )'
     - eval $(ssh-agent -s)
-    - echo $PLESK_SSH_KEY > id_ed25519base64
+    - echo $PLESK_SSH_KEY > id_ed25519Base64
     - openssl enc -base64 -d -in id_ed25519Base64 > id_ed25519
     - chmod 400 id_ed25519
     - ssh-add id_ed25519

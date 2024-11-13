@@ -1,6 +1,6 @@
 // src/pages/LandingPage.js
 import React from 'react';
-import { Box, Button, Stack, Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 
@@ -9,20 +9,21 @@ const LandingContainer = styled(Box)({
   flexDirection: 'column',
   alignItems: 'center',
   backgroundColor: '#ffffff',
-  justifyContent: 'flex-start', // Align items to the top
+  justifyContent: 'center', // Align items to the top
+  // height: '100vh',
+  flexGrow: 1,
 });
 
-const ActionButton = styled(Button)(({ theme }) => ({
-  width: '50%',
-  padding: theme.spacing(3), // Adjust padding to fit buttons better
-  fontSize: '1rem',
-  [theme.breakpoints.down('sm')]: {
-    padding: theme.spacing(2),
-    fontSize: '0.875rem',
-  },
+const ActionButton = styled(Button)(() => ({
+  flexGrow: 1,
+  width: '75%',
+  fontSize: '2rem',
 }));
 
 const Logo = styled('img')(({ theme }) => ({
+  // display: 'flex',
+  // alignItems: 'center',
+  // justifyContent: 'center',
   marginBottom: theme.spacing(2),
   width: '60%', // Scales the logo for better fit
   maxWidth: '150px',
@@ -44,14 +45,22 @@ const LandingPage = () => {
       >
         Vzw Kompas
       </Typography>
-      <Stack
-        spacing={2}
-        alignItems="center"
-        sx={{
-          width: '100%',
-          maxWidth: { xs: '90%', sm: '70%', md: '60%' },
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: '3%',
           flexGrow: 1,
+          width: '100%',
         }}
+        // spacing={2}
+        // alignItems="center"
+        // sx={{
+        //   width: '100%',
+        //   maxWidth: { xs: '90%', sm: '70%', md: '60%' },
+        //   flexGrow: 1,
+        // }}
       >
         <ActionButton
           onClick={() => navigate('/afhalen')}
@@ -74,7 +83,7 @@ const LandingPage = () => {
         >
           Overzicht
         </ActionButton>
-      </Stack>
+      </div>
     </LandingContainer>
   );
 };

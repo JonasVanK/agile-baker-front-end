@@ -79,11 +79,12 @@ const AdminLogin = ({ onLogin }) => {
           <Button
             type="submit"
             variant="contained"
+            color="secondary"
             sx={{
               mt: 2,
-              width: { xs: '100%', sm: '75%' },
-              backgroundColor: '#673AB7',
-              color: 'white',
+              width: { xs: '100%', sm: '100%' },
+              pt: 1.5,
+              pb: 1.5,
             }}
           >
             Log In

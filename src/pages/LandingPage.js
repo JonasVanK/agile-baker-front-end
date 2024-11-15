@@ -1,5 +1,6 @@
+// src/pages/LandingPage.js
 import React from 'react';
-import { Box, Button, Stack } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 
@@ -7,15 +8,17 @@ const LandingContainer = styled(Box)({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
-  justifyContent: 'center',
   backgroundColor: '#ffffff',
+  justifyContent: 'center', // Align items to the top
+  // height: '100vh',
+  flexGrow: 1,
 });
 
-const ActionButton = styled(Button)({
-  width: '100%',
-  padding: '80px', // Adjusted padding for better responsiveness
-  fontSize: '1.5rem',
-});
+const ActionButton = styled(Button)(() => ({
+  flexGrow: 1,
+  width: '75%',
+  fontSize: '2rem',
+}));
 
 const LandingPage = () => {
   const navigate = useNavigate();
@@ -48,7 +51,7 @@ const LandingPage = () => {
         >
           Overzicht
         </ActionButton>
-      </Stack>
+      </div>
     </LandingContainer>
   );
 };

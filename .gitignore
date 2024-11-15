@@ -10,7 +10,7 @@ logs
 
 node_modules
 bower_components
-build
+**/*build*
 
 *.sublime*
 
@@ -22,3 +22,7 @@ sketch
 .idea/workspace.xml
 
 junit.xml
+build/asset-manifest.json
+build/index.html
+build/static/css/main.def844ba.css
+build/static/css/main.def844ba.css.map

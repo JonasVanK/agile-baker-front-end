@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Grid, Typography } from '@mui/material';
-import ProductCard from '../components/ProductCard';
-import Cart from '../components/Cart';
+import ProductCard from './ProductCard';
+import Cart from './Cart';
 
 // Example products
 const products = [

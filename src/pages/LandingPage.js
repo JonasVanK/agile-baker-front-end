@@ -17,16 +17,11 @@ const ActionButton = styled(Button)({
   fontSize: '1.5rem',
 });
 
-const Logo = styled('img')({
-  marginBottom: '20px', // Reduced spacing to bring logo and buttons closer
-});
-
 const LandingPage = () => {
   const navigate = useNavigate();
 
   return (
     <LandingContainer>
-      <Logo src="/images/logo.png" alt="Bakery Logo" />
       <Stack
         spacing={3}
         alignItems="center"

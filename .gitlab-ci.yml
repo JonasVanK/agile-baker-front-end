@@ -7,11 +7,15 @@ stages:
 
 linter:
   stage: lint
-  image: ubuntu
+  image: node:23
   tags:
     - "bakkerijRunner"
   script:
-    - exit 0
+    - npm install
+    - npm run lint:ci
+  artifacts:
+    reports:
+      codequality: gl-codequality.json
 
 code_test:
   stage: code-test

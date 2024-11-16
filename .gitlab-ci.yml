@@ -9,7 +9,6 @@ stages:
   - lint
   - code-test
   - build
-  - merge-request
   - deploy-to-plesk
 
 linter:
@@ -47,7 +46,7 @@ code_test:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && '$CI_COMMIT_BRANCH =~ /^[0-9]+.*/'
 
 build_image:
-  stage: deploy
+  stage: build
   image: $DOCKER_IMAGE
   tags:
     - $RUNNER_TAG

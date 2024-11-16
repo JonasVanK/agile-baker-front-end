@@ -6,9 +6,8 @@ variables:
 
 stages:
   - lint
-  - code-test
-  - test
   - build
+  - test
   - deploy-to-plesk
 
 
@@ -16,6 +15,7 @@ include:
   - template: Jobs/SAST.latest.gitlab-ci.yml
     rules:
       - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && '$CI_COMMIT_BRANCH =~ /^[0-9]+.*/'
+  - template: Jobs/Container-Scanning.gitlab-ci.yml
 
 linter:
   stage: lint
@@ -32,7 +32,7 @@ linter:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && '$CI_COMMIT_BRANCH =~ /^[0-9]+.*/'
 
 code_test:
-  stage: code-test
+  stage: test
   image: $NODE_IMAGE
   tags:
     - $RUNNER_TAG
@@ -62,6 +62,12 @@ build_image:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker build -t $IMAGE_NAME --build-arg BRANCH=$CI_COMMIT_BRANCH .
     - docker push  $IMAGE_NAME
+  rules:
+    - if: $CI_PIPELINE_SOURCE != 'merge_request_event' && ($CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'staging' || $CI_COMMIT_BRANCH == 'production')
+
+container_scanning:
+  variables:
+    CS_IMAGE: $IMAGE_NAME
   rules:
     - if: $CI_PIPELINE_SOURCE != 'merge_request_event' && ($CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'staging' || $CI_COMMIT_BRANCH == 'production')
 

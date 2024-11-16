@@ -28,7 +28,8 @@
     "eject": "react-scripts eject",
     "test:ci": "npm run test -- --testResultsProcessor=jest-junit --watchAll=false --ci --coverage --passWithNoTests",
     "lint": "eslint . --ext .js,.jsx",
-    "lint:fix": "eslint . --ext .js,.jsx --fix"
+    "lint:fix": "eslint . --ext .js,.jsx --fix",
+    "lint:ci": "eslint . --ext .js,.jsx --format gitlab"
   },
   "eslintConfig": {
     "extends": [
@@ -51,6 +52,7 @@
   "devDependencies": {
     "eslint": "^8.57.1",
     "eslint-config-prettier": "^9.1.0",
+    "eslint-formatter-gitlab": "^5.1.0",
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-prettier": "^5.2.1",

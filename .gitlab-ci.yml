@@ -7,9 +7,10 @@ variables:
 stages:
   - lint
   - code-test
+  - test
   - build
   - deploy-to-plesk
-  - test
+
 
 include:
   - template: Jobs/SAST.gitlab-ci.yml

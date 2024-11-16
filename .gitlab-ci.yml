@@ -9,6 +9,7 @@ stages:
   - code-test
   - build
   - deploy-to-plesk
+  - test
 
 include:
   - template: Jobs/SAST.gitlab-ci.yml

@@ -4,12 +4,14 @@ variables:
   RUNNER_TAG: "bakkerijRunner"
   IMAGE_NAME: registry.gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend/$CI_COMMIT_BRANCH
 
-
 stages:
   - lint
   - code-test
   - build
   - deploy-to-plesk
+
+include:
+  - template: Jobs/SAST.gitlab-ci.yml
 
 linter:
   stage: lint

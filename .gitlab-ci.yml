@@ -4,12 +4,18 @@ variables:
   RUNNER_TAG: "bakkerijRunner"
   IMAGE_NAME: registry.gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend/$CI_COMMIT_BRANCH
 
-
 stages:
   - lint
   - code-test
+  - test
   - build
   - deploy-to-plesk
+
+
+include:
+  - template: Jobs/SAST.latest.gitlab-ci.yml
+    rules:
+      - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && '$CI_COMMIT_BRANCH =~ /^[0-9]+.*/'
 
 linter:
   stage: lint

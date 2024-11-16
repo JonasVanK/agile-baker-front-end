@@ -13,6 +13,8 @@ stages:
 
 include:
   - template: Jobs/SAST.gitlab-ci.yml
+    rules:
+      - $CI_PIPELINE_SOURCE == 'merge_request_event' && '$CI_COMMIT_BRANCH =~ /^[0-9]+.*/'
 
 linter:
   stage: lint

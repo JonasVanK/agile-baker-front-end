@@ -114,24 +114,24 @@ src/
 
 ## Development Workflow
 1. Linting and Formatting:
-    ```bash
-    npm run lint
-    npm run format
-    ```
+```bash
+npm run lint
+npm run format
+```
 2. Testing:
-    ```bash
-    npm test
-    ```
+```bash
+npm test
+```
 3. Commits:
-    ```plaintext
-    feat: add functionality to manage orders
-    fix: resolve login redirection issue
-    ```
+```plaintext
+feat: add functionality to manage orders
+fix: resolve login redirection issue 
+```
 4. Running the Application:
-    ```bash
-    npm start
-    npm run build
-    ```
+```bash
+npm start
+npm run build
+ ```
    
 ## Contributing Guidelines
 

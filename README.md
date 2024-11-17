@@ -1,93 +1,162 @@
-# frontend
+# Bakery Management System - Frontend
 
+This project is the frontend implementation of the Bakery Management System. It is built using **React** with **Material-UI** for responsive and consistent UI design. The system allows admins and users to manage orders, pickups, and accessibility statements.
 
+---
 
-## Getting started
+## Table of Contents
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+1. [Features](#features)
+2. [Setup Instructions](#setup-instructions)
+3. [Environment Variables](#environment-variables)
+4. [File Structure](#file-structure)
+5. [Key Pages and Components](#key-pages-and-components)
+6. [Development Workflow](#development-workflow)
+7. [Contributing Guidelines](#contributing-guidelines)
+8. [Acknowledgements](#acknowledgements)
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+## Features
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+- **Admin Login**: Secure login for admins.
+- **Order Management**: Create, view, and manage orders.
+- **Product Pickup**: Displays products available for pickup.
+- **Accessibility Statement**: Dedicated page for compliance information.
+- **Responsive Design**: Fully optimized for desktop, tablet, and mobile views.
+- **GraphQL Integration**: Efficient data fetching using GraphQL.
 
+---
+
+## Setup Instructions
+
+### Prerequisites
+- Node.js (>=16.x)
+- npm (>=8.x)
+- PostgreSQL backend server (connected via GraphQL)
+
+### Installation
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://gitlab.com/your-repo-name.git
+   cd your-repo-name
+   npm install
+    ```
+
+2. **Set up environment variables::**:
+```bash
+REACT_APP_API_URL=http://localhost:4000
+REACT_APP_GRAPHQL_ENDPOINT=/graphql
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend.git
-git branch -M dev
-git push -uf origin dev
+
+2. **Start the application:**:  
+```bash
+npm start
 ```
 
-## Integrate with your tools
+## Environment Variables
 
-- [ ] [Set up project integrations](https://gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend/-/settings/integrations)
+| Variable                  | Description                  | Example                |
+|---------------------------|------------------------------|------------------------|
+| `REACT_APP_API_URL`       | URL of the backend server    | `http://localhost:4000` |
+| `REACT_APP_GRAPHQL_ENDPOINT` | Endpoint for GraphQL queries | `/graphql`             |
 
-## Collaborate with your team
+## File Structure
+    
+```plaintext
+src/
+├── components/
+│   ├── Header.js          # Header with navigation
+│   ├── Footer.js          # Footer with links
+├── pages/
+│   ├── AccessibilityStatement.js # Accessibility statement page
+│   ├── AdminDashboard.js         # Admin-specific dashboard
+│   ├── AdminLogin.js             # Login page for admins
+│   ├── LandingPage.js            # Entry point for users
+│   ├── OrderStartPage.js         # Start a new order
+│   ├── PickUpPage.js             # Display products for pickup
+├── App.js                # Main application component
+├── App.css               # Global styles
+├── index.js              # Entry point for React
+├── theme.js              # Material-UI theme customization
+```
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+## Key Pages and Components
 
-## Test and Deploy
+### Pages
 
-Use the built-in continuous integration in GitLab.
+1. __AdminLogin__
+   - __Path__: ```/```
+   - Allows admins to log in.
+2. __LandingPage__
+   - __Path__: ```/landing```
+   - Entry page with options to navigate to orders, pickup, or overview.
+3. __PickUpPage__
+   - __Path__: ```/afhalen```
+   - __GraphQL Query:__
+   ```graphql 
+     query { 
+       getProductsByDayOfWeek(day_of_week: "monday") {
+         id
+         product_name
+         price
+         image
+       }
+     }
+     ```
+4. __AccessibilityStatement__
+   - __Path__: ```/toegankelijkheidsverklaring```
+   - Displays compliance details with a button to navigate back.
+5. __AdminDashboard__
+   - __Path__: ```/admin-dashboard```
+   - Provides options to manage products and view orders.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## Development Workflow
+1. Linting and Formatting:
+    ```bash
+    npm run lint
+    npm run format
+    ```
+2. Testing:
+    ```bash
+    npm test
+    ```
+3. Commits:
+    ```plaintext
+    feat: add functionality to manage orders
+    fix: resolve login redirection issue
+    ```
+4. Running the Application:
+    ```bash
+    npm start
+    npm run build
+    ```
+   
+## Contributing Guidelines
 
-***
+### Feature Branch Workflow:
 
-# Editing this README
+```bash
+git checkout -b feature/your-feature-name
+git push origin feature/your-feature-name
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### Pull Requests:
 
-## Suggestions for a good README
+Submit a merge request and include:
+- Description of the feature or fix.
+- Screenshots or logs for reference.
+- Review Process:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Ensure all tests pass before requesting a merge.
+Address feedback promptly.
 
-## Name
-Choose a self-explaining name for your project.
+## Acknowledgements
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Special thanks to the team for their contributions:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- **UI Design**: Material-UI framework.
+- **Backend Integration**: GraphQL and PostgreSQL setup.
+- **Team Collaboration**: GitLab CI/CD and Agile workflows.
+- For detailed documentation about the backend, refer to the README.md in the [backend repository](https://gitlab.com/your-repo-name/backend).

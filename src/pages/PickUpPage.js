@@ -19,41 +19,68 @@ const PickUpContainer = styled(Box)(({ theme }) => ({
   backgroundColor: theme.palette.background.default,
 }));
 
-const ProductCard = styled(Paper)(({ theme }) => ({
+const OrderCard = styled(Paper)(({ theme }) => ({
   width: '100%',
-  maxWidth: '400px',
+  maxWidth: '600px',
   padding: theme.spacing(2),
   marginBottom: theme.spacing(2),
   display: 'flex',
   flexDirection: 'column',
-  alignItems: 'center',
 }));
 
-const ProductImage = styled('img')({
-  width: '100%',
-  height: 'auto',
-  borderRadius: '8px',
-  marginBottom: '16px',
-});
-
 const PickUpPage = () => {
-  const [products, setProducts] = useState([]);
+  const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
-    const fetchProducts = async () => {
+    const fetchOrdersByDate = async () => {
       try {
-        // Use the API URL from the .env file
+        const today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
+
+        const query = `
+          query {
+            getOrdersByDate(date: "${today}") {
+              id
+              price
+              payed
+              completed
+              order_date
+              products {
+                id
+                product_name
+                price
+                image
+                amount
+              }
+            }
+          }
+        `;
+
         const response = await fetch(
-          `${process.env.REACT_APP_API_URL}/pickups`
+          `${process.env.REACT_APP_API_URL}/graphql`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({ query }),
+          }
         );
+
         if (!response.ok) {
-          throw new Error('Failed to fetch products');
+          throw new Error('Failed to fetch orders');
         }
-        const data = await response.json();
-        setProducts(data);
+
+        const result = await response.json();
+
+        if (result.errors) {
+          throw new Error('GraphQL query failed');
+        }
+
+        setOrders(result.data.getOrdersByDate);
         setLoading(false);
       } catch (err) {
         console.error(err);
@@ -62,7 +89,7 @@ const PickUpPage = () => {
       }
     };
 
-    fetchProducts();
+    fetchOrdersByDate().then((r) => r.json());
   }, []);
 
   if (loading) {
@@ -70,7 +97,7 @@ const PickUpPage = () => {
       <PickUpContainer>
         <CircularProgress />
         <Typography variant="h6" sx={{ mt: 2 }}>
-          Loading products...
+          Loading orders...
         </Typography>
       </PickUpContainer>
     );
@@ -80,7 +107,7 @@ const PickUpPage = () => {
     return (
       <PickUpContainer>
         <Typography variant="h6" color="error">
-          Failed to load products. Please try again later.
+          Failed to load orders. Please try again later.
         </Typography>
         <Button variant="contained" onClick={() => navigate('/landing')}>
           Go Back
@@ -92,19 +119,37 @@ const PickUpPage = () => {
   return (
     <PickUpContainer>
       <Typography variant="h3" sx={{ mb: 4 }}>
-        Pick Up Your Products
+        Orders for {new Date().toLocaleDateString()}
       </Typography>
-      {products.map((product) => (
-        <ProductCard key={product.id}>
-          <ProductImage src={product.image} alt={product.product_name} />
-          <Typography variant="h6">{product.product_name}</Typography>
-          <Typography variant="body1">${product.price.toFixed(2)}</Typography>
-        </ProductCard>
+      {orders.map((order) => (
+        <OrderCard key={order.id}>
+          <Typography variant="h6">Order ID: {order.id}</Typography>
+          <Typography variant="body1">
+            Total Price: ${order.price.toFixed(2)}
+          </Typography>
+          <Typography variant="body1">
+            Status: {order.completed ? 'Completed' : 'Pending'}
+          </Typography>
+          <Typography variant="body1">Date: {order.order_date}</Typography>
+          <Box sx={{ mt: 2 }}>
+            <Typography variant="subtitle1">Products:</Typography>
+            {order.products.map((product) => (
+              <Box
+                key={product.id}
+                sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}
+              >
+                <Typography>{product.product_name}</Typography>
+                <Typography>${product.price.toFixed(2)}</Typography>
+              </Box>
+            ))}
+          </Box>
+        </OrderCard>
       ))}
       <Button
         variant="contained"
         color="secondary"
         onClick={() => navigate('/landing')}
+        sx={{ mt: 4 }}
       >
         Go Back
       </Button>

@@ -8,6 +8,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import AdminLogin from './pages/AdminLogin';
 import LandingPage from './pages/LandingPage';
+import PickUpPage from './pages/PickUpPage';
 import AdminDashboard from './pages/AdminDashboard';
 import AccessibilityStatement from './pages/AccessibilityStatement';
 import {
@@ -55,7 +56,7 @@ function App() {
                 <>
                   <Route path="/landing" element={<LandingPage />} />
                   <Route path="/bestelling" element={<OrderStartPage />} />
-                  <Route path="/payment" />
+                  <Route path="/afhalen" element={<PickUpPage />} />
 
                   {/* Admin-only route */}
                   {user === 'admin' && (

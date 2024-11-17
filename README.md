@@ -38,11 +38,11 @@ This project is the frontend implementation of the Bakery Management System. It 
 ### Installation
 
 1. **Clone the repository**:
-   ```bash
-   git clone https://gitlab.com/your-repo-name.git
-   cd your-repo-name
-   npm install
-    ```
+```bash
+git clone https://gitlab.com/your-repo-name.git
+cd your-repo-name
+npm install
+ ```
 
 2. **Set up environment variables::**:
 ```bash

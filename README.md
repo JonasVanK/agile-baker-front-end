@@ -96,14 +96,14 @@ src/
    - __Path__: ```/afhalen```
    - __GraphQL Query:__
 ```graphql 
-   query { 
-     getProductsByDayOfWeek(day_of_week: "monday") {
-       id
-       product_name
-       price
-       image
-     }
+query { 
+   getProductsByDayOfWeek(day_of_week: "monday") {
+     id
+     product_name
+     price
+     image
    }
+}
 ```
 4. __AccessibilityStatement__
    - __Path__: ```/toegankelijkheidsverklaring```

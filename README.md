@@ -147,7 +147,8 @@ git push origin feature/your-feature-name
 Submit a merge request and include:
 - Description of the feature or fix.
 - Screenshots or logs for reference.
-- Review Process:
+
+### Review Process:
 
 Ensure all tests pass before requesting a merge.
 Address feedback promptly.
@@ -159,4 +160,4 @@ Special thanks to the team for their contributions:
 - **UI Design**: Material-UI framework.
 - **Backend Integration**: GraphQL and PostgreSQL setup.
 - **Team Collaboration**: GitLab CI/CD and Agile workflows.
-- For detailed documentation about the backend, refer to the README.md in the [backend repository](https://gitlab.com/your-repo-name/backend).
+- For detailed documentation about the backend, refer to the README.md in the [backend repository](https://gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/backend).

@@ -50,17 +50,17 @@ REACT_APP_API_URL=http://localhost:4000
 REACT_APP_GRAPHQL_ENDPOINT=/graphql
 ```
 
-2. **Start the application:**:  
+3. **Start the application:**:  
 ```bash
 npm start
 ```
 
 ## Environment Variables
 
-| Variable                  | Description                  | Example                |
-|---------------------------|------------------------------|------------------------|
-| `REACT_APP_API_URL`       | URL of the backend server    | `http://localhost:4000` |
-| `REACT_APP_GRAPHQL_ENDPOINT` | Endpoint for GraphQL queries | `/graphql`             |
+| Variable                     | Description                  | Example                 |
+|------------------------------|------------------------------|-------------------------|
+| `REACT_APP_API_URL`          | URL of the backend server    | `http://localhost:4000` |
+| `REACT_APP_GRAPHQL_ENDPOINT` | Endpoint for GraphQL queries | `/graphql`              |
 
 ## File Structure
     
@@ -95,16 +95,16 @@ src/
 3. __PickUpPage__
    - __Path__: ```/afhalen```
    - __GraphQL Query:__
-   ```graphql 
-     query { 
-       getProductsByDayOfWeek(day_of_week: "monday") {
-         id
-         product_name
-         price
-         image
-       }
+```graphql 
+   query { 
+     getProductsByDayOfWeek(day_of_week: "monday") {
+       id
+       product_name
+       price
+       image
      }
-     ```
+   }
+```
 4. __AccessibilityStatement__
    - __Path__: ```/toegankelijkheidsverklaring```
    - Displays compliance details with a button to navigate back.

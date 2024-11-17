@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Box, Button, TextField, Typography } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
+import { useTheme } from '@mui/material/styles';
 
 const LoginContainer = styled(Box)({
   display: 'flex',
@@ -25,6 +26,7 @@ const AdminLogin = ({ onLogin }) => {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
+  const theme = useTheme(); // Get the theme for accessing colors
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -50,7 +52,10 @@ const AdminLogin = ({ onLogin }) => {
           mt: { xs: 3, sm: 10 },
         }}
       >
-        Vzw Kompas
+        {/* Break down "Vzw Kompas" to style specific letters */}V
+        <span style={{ color: theme.palette.secondary.main }}>z</span>w K
+        <span style={{ color: theme.palette.secondary.main }}>o</span>mp
+        <span style={{ color: theme.palette.secondary.main }}>a</span>s
       </Typography>
 
       <FormContainer>

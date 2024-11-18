@@ -2,10 +2,11 @@ import React from 'react';
 import { Box, Button, TextField, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { styled } from '@mui/system';
-import { StaticDatePicker } from '@mui/x-date-pickers';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs/AdapterDayjs';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+// import { StaticDatePicker } from '@mui/x-date-pickers';
+// import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs/AdapterDayjs';
+// import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs from 'dayjs';
+import CustomWeekPicker from '../components/WeekPicker';
 
 const OrderStartContainer = styled(Box)({
   display: 'flex',
@@ -76,18 +77,7 @@ const OrderStartPage = () => {
             helperText={nameError}
             sx={{ marginBottom: 4 }}
           />
-          <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="nl">
-            <StaticDatePicker
-              label="test"
-              orientation="landscape"
-              value={date}
-              view={'day'}
-              disablePast
-              localeText={{ clearButtonLabel: 'Empty' }}
-              onChange={(e) => setDate(e)}
-              sx={{ marginBottom: 0 }}
-            />
-          </LocalizationProvider>
+          <CustomWeekPicker onDaySelect={(day) => setDate(day)} />
           <Button
             type="submit"
             variant="contained"

@@ -1,5 +1,5 @@
 variables:
-  NODE_IMAGE: node:23
+  NODE_IMAGE: node:23.1.0
   DOCKER_IMAGE: docker:27.1
   RUNNER_TAG: "bakkerijRunner"
   IMAGE_NAME: registry.gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend/$CI_COMMIT_BRANCH

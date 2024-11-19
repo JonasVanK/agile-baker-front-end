@@ -63,6 +63,8 @@ build_image:
     - echo "$KEY_PEM" > key.txt
     - openssl enc -base64 -d -in cert.txt> cert.pem
     - openssl enc -base64 -d -in key.txt> key.pem
+    - head -n 1 cert.pem
+    - head -n 1 key.pem
   script:
     - cp .env.example .env
     - sed -i "s|^REACT_APP_API_URL=.*|REACT_APP_API_URL=$BACKEND_URL|" .env

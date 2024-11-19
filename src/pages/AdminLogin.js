@@ -25,19 +25,40 @@ const FormContainer = styled(Box)({
 const AdminLogin = ({ onLogin }) => {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
   const navigate = useNavigate();
-  const theme = useTheme(); // Get the theme for accessing colors
+  const theme = useTheme();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    if (name === 'admin' && password === 'admin123') {
-      onLogin('admin');
-      navigate('/landing');
-    } else if (name === 'user' && password === 'user123') {
-      onLogin('user');
-      navigate('/landing');
-    } else {
-      alert('Invalid credentials');
+    setError('');
+    try {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ username: name, password }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Login failed');
+      }
+
+      const data = await response.json();
+
+      localStorage.setItem('token', data.accesToken);
+
+      if (data.isAdmin) {
+        onLogin('admin');
+        navigate('/landing');
+      } else if (!data.isAdmin) {
+        onLogin('user');
+        navigate('/landing');
+      } else {
+        setError('Unauthorized role');
+      }
+    } catch (err) {
+      setError(err.message || 'Something went wrong');
     }
   };
 
@@ -81,6 +102,11 @@ const AdminLogin = ({ onLogin }) => {
             onChange={(e) => setPassword(e.target.value)}
             color="black"
           />
+          {error && (
+            <Typography color="error" variant="body2">
+              {error}
+            </Typography>
+          )}
           <Button
             type="submit"
             variant="contained"

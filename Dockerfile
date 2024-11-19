@@ -19,6 +19,21 @@ RUN npm run build
 # Stage 2: Use Nginx to serve the files generated from the frontend build
 FROM nginx:1.27.2
 
+COPY cert.pem /etc/nginx/certs/certificate.crt
+COPY  key.pem /etc/nginx/certs/certificate.key
+
+RUN echo "server { \
+    listen 443 ssl; \
+    server_name example.com; \
+    ssl_certificate /etc/nginx/certs/certificate.crt; \
+    ssl_certificate_key /etc/nginx/certs/certificate.key; \
+    location / { \
+        root /usr/share/nginx/html; \
+        index index.html index.htm; \
+    } \
+}" > /etc/nginx/conf.d/default.conf
+
+
 # Set the working directory to Nginx's default
 WORKDIR /usr/share/nginx/html
 

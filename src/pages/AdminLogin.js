@@ -3,6 +3,7 @@ import { Box, Button, TextField, Typography } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@mui/material/styles';
+import { jwtDecode } from 'jwt-decode';
 
 const LoginContainer = styled(Box)({
   display: 'flex',
@@ -33,10 +34,10 @@ const AdminLogin = ({ onLogin }) => {
     e.preventDefault();
     setError('');
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}login`, {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
+        credentials: 'include', // Ensures cookies are sent
         body: JSON.stringify({ username: name, password }),
       });
 
@@ -44,18 +45,16 @@ const AdminLogin = ({ onLogin }) => {
         throw new Error('Login failed');
       }
 
-      const data = await response.json();
+      const { accesToken } = await response.json();
+      const decodedToken = jwtDecode(accesToken);
 
-      localStorage.setItem('token', data.accesToken);
-
-      if (data.isAdmin) {
+      const isAdmin = decodedToken.isAdmin; // Extract isAdmin from token
+      if (isAdmin) {
         onLogin('admin');
         navigate('/landing');
-      } else if (!data.isAdmin) {
+      } else {
         onLogin('user');
         navigate('/landing');
-      } else {
-        setError('Unauthorized role');
       }
     } catch (err) {
       setError(err.message || 'Something went wrong');
@@ -73,7 +72,7 @@ const AdminLogin = ({ onLogin }) => {
           mt: { xs: 3, sm: 10 },
         }}
       >
-        {/* Break down "Vzw Kompas" to style specific letters */}V
+        {/* BLIJF VAN DEZE V AF danku */}V
         <span style={{ color: theme.palette.secondary.main }}>z</span>w K
         <span style={{ color: theme.palette.secondary.main }}>o</span>mp
         <span style={{ color: theme.palette.secondary.main }}>a</span>s

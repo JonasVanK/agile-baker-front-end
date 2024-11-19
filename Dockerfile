@@ -43,8 +43,8 @@ RUN rm -rf ./*
 # Copy the built files from the previous stage
 COPY --from=build /app/build/ .
 
-# Expose port 80
-EXPOSE 80
+# Expose port 443
+EXPOSE 443
 
 # Start Nginx
 CMD ["nginx", "-g", "daemon off;"]

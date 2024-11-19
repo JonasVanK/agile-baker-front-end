@@ -1,5 +1,5 @@
 variables:
-  NODE_IMAGE: node:23
+  NODE_IMAGE: node:23.1.0
   DOCKER_IMAGE: docker:27.1
   RUNNER_TAG: "bakkerijRunner"
   IMAGE_NAME: registry.gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend/$CI_COMMIT_BRANCH
@@ -59,6 +59,8 @@ build_image:
   services:
     - $DOCKER_IMAGE-dind
   script:
+    - cp .env.example .env
+    - sed -i "s|^REACT_APP_API_URL=.*|REACT_APP_API_URL=$BACKEND_URL|" .env
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker build -t $IMAGE_NAME --build-arg BRANCH=$CI_COMMIT_BRANCH .
     - docker push  $IMAGE_NAME
@@ -77,6 +79,8 @@ deploy_to_plesk:
   tags:
     - $RUNNER_TAG
   script:
+    - cp .env.example .env
+    - sed -i "s|^REACT_APP_API_URL=.*|REACT_APP_API_URL=$BACKEND_URL|" .env
     - 'command -v ssh-agent >/dev/null || (apt-get update -y && apt-get install openssh-client -y )'
     - eval $(ssh-agent -s)
     - echo $PLESK_SSH_KEY > id_ed25519Base64

@@ -1,8 +1,7 @@
-// src/App.js
-
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ThemeProvider } from '@mui/material/styles';
 import { CssBaseline } from '@mui/material';
+import { jwtDecode } from 'jwt-decode';
 import theme from './theme';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -11,6 +10,7 @@ import LandingPage from './pages/LandingPage';
 import PickUpPage from './pages/PickUpPage';
 import AdminDashboard from './pages/AdminDashboard';
 import AccessibilityStatement from './pages/AccessibilityStatement';
+
 import {
   BrowserRouter as Router,
   Route,
@@ -21,17 +21,33 @@ import OrderStartPage from './pages/OrderStartPage';
 
 function App() {
   const [user, setUser] = useState(null);
+  useEffect(() => {
+    // Check if a token exists and decode it
+    const token = document.cookie
+      .split('; ')
+      .find((row) => row.startsWith('accessToken='));
+    if (token) {
+      try {
+        const decodedToken = jwtDecode(token.split('=')[1]);
+        setUser(decodedToken.isAdmin);
+      } catch (err) {
+        console.error('Invalid token:', err);
+      }
+    }
+  }, []);
 
   const handleLogin = (username) => setUser(username);
-  const handleLogout = () => setUser(null);
+  const handleLogout = () => {
+    setUser(null);
+    localStorage.removeItem('token');
+  };
 
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Router>
         <body>
-          <Header user={user} onLogout={handleLogout} />{' '}
-          {/* Header for all pages */}
+          <Header user={user} onLogout={handleLogout} />
           <main
             style={{
               padding: '16px',
@@ -40,13 +56,10 @@ function App() {
             }}
           >
             <Routes>
-              {/* Accessibility Statement accessible to everyone */}
               <Route
                 path="/toegankelijkheidsverklaring"
                 element={<AccessibilityStatement />}
               />
-
-              {/* Routes based on user authentication */}
               {!user ? (
                 <Route
                   path="/"
@@ -71,7 +84,7 @@ function App() {
               <Route path="*" element={<Navigate to="/" />} />
             </Routes>
           </main>
-          <Footer /> {/* Footer for all pages */}
+          <Footer />
         </body>
       </Router>
     </ThemeProvider>

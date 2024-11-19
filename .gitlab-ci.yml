@@ -79,6 +79,8 @@ deploy_to_plesk:
   tags:
     - $RUNNER_TAG
   script:
+    - cp .env.example .env
+    - sed -i "s|^REACT_APP_API_URL=.*|REACT_APP_API_URL=$BACKEND_URL|" .env
     - 'command -v ssh-agent >/dev/null || (apt-get update -y && apt-get install openssh-client -y )'
     - eval $(ssh-agent -s)
     - echo $PLESK_SSH_KEY > id_ed25519Base64

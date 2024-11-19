@@ -61,8 +61,8 @@ build_image:
   before_script:
     - echo "$CERT_PEM" > cert.txt
     - echo "$KEY_PEM" > key.txt
-    - openssl enc -base64 -d -in cert.txt> cert.pem
-    - openssl enc -base64 -d -in key.txt> key.pem
+    - openssl enc -base64 -d -in cert.txt -out cert.pem
+    - openssl enc -base64 -d -in key.txt -out key.pem
     - head -n 1 cert.pem
   script:
     - cp .env.example .env

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ThemeProvider } from '@mui/material/styles';
 import { CssBaseline } from '@mui/material';
+import { jwtDecode } from 'jwt-decode';
 import theme from './theme';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -8,6 +9,7 @@ import AdminLogin from './pages/AdminLogin';
 import LandingPage from './pages/LandingPage';
 import AdminDashboard from './pages/AdminDashboard';
 import AccessibilityStatement from './pages/AccessibilityStatement';
+
 import {
   BrowserRouter as Router,
   Route,
@@ -18,13 +20,18 @@ import OrderStartPage from './pages/OrderStartPage';
 
 function App() {
   const [user, setUser] = useState(null);
-
   useEffect(() => {
-    // Check if a token exists and validate it
-    const token = localStorage.getItem('token');
+    // Check if a token exists and decode it
+    const token = document.cookie
+      .split('; ')
+      .find((row) => row.startsWith('accessToken='));
     if (token) {
-      // Optionally validate the token with the backend
-      setUser('user'); // Replace with decoded role from token
+      try {
+        const decodedToken = jwtDecode(token.split('=')[1]);
+        setUser(decodedToken.isAdmin);
+      } catch (err) {
+        console.error('Invalid token:', err);
+      }
     }
   }, []);
 

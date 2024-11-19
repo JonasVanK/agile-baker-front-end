@@ -2,15 +2,13 @@ import React, { useState } from 'react';
 import {
   addDays,
   addWeeks,
-  endOfWeek,
   format,
   isToday,
   startOfISOWeek,
-  startOfWeek,
   subWeeks,
   isSameDay,
 } from 'date-fns';
-import { Box, Button, Stack, Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import { styled } from '@mui/system';
 
 const WeekPickerContainer = styled(Box)({
@@ -42,7 +40,6 @@ const CustomWeekPicker = ({ onDaySelect }) => {
     startOfISOWeek(new Date())
   );
   const [selectedDate, setSelectedDate] = useState(null);
-  const today = new Date();
 
   const handlePreviousWeek = () => {
     setCurrentWeekStart((prev) => subWeeks(prev, 1));

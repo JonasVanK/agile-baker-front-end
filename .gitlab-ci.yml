@@ -59,6 +59,8 @@ build_image:
   services:
     - $DOCKER_IMAGE-dind
   script:
+    - cp .env.example .env
+    - sed -i "s|^REACT_APP_API_URL=.*|REACT_APP_API_URL=$BACKEND_URL|" .env
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker build -t $IMAGE_NAME --build-arg BRANCH=$CI_COMMIT_BRANCH .
     - docker push  $IMAGE_NAME

@@ -32,11 +32,12 @@ const AdminLogin = ({ onLogin }) => {
     e.preventDefault();
     setError('');
     try {
+      const lowercaseUsername = name.toLowerCase(); // Ensure username is lowercase
       const response = await fetch(`${process.env.REACT_APP_API_URL}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify({ username: name, password }),
+        body: JSON.stringify({ username: lowercaseUsername, password }),
       });
 
       if (!response.ok) {

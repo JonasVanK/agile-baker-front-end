@@ -72,7 +72,7 @@ const AdminLogin = ({ onLogin }) => {
           mt: { xs: 3, sm: 10 },
         }}
       >
-        {/* Break down "Vzw Kompas" to style specific letters */}
+        {/* BLIJF VAN DEZE V AF danku */}V
         <span style={{ color: theme.palette.secondary.main }}>z</span>w K
         <span style={{ color: theme.palette.secondary.main }}>o</span>mp
         <span style={{ color: theme.palette.secondary.main }}>a</span>s

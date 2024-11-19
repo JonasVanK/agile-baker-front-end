@@ -44,15 +44,14 @@ const AdminLogin = ({ onLogin }) => {
       }
       const { accessToken } = await response.json();
       const decodedToken = jwtDecode(accessToken);
-      console.log(response);
 
       localStorage.setItem('accessToken', accessToken);
 
       if (decodedToken.isAdmin) {
-        onLogin({ role: 'admin', token: accessToken });
+        onLogin({ user: 'admin' });
         navigate('/landing');
       } else {
-        onLogin({ role: 'user', token: accessToken });
+        onLogin({ user: 'user' });
         navigate('/landing');
       }
     } catch (err) {

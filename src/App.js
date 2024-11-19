@@ -33,7 +33,9 @@ function App() {
     }
   }, []);
 
-  const handleLogin = (username) => setUser(username);
+  const handleLogin = (userData) => {
+    setUser(userData.user); // Sets 'admin' or 'user'
+  };
   const handleLogout = () => {
     setUser(null);
     localStorage.removeItem('token');

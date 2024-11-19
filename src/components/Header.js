@@ -1,5 +1,5 @@
 import React from 'react';
-import { AppBar, Toolbar, Typography, Button, Box } from '@mui/material';
+import { AppBar, Toolbar, Button, Box } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 
 const Header = ({ user, onLogout }) => {
@@ -18,12 +18,23 @@ const Header = ({ user, onLogout }) => {
           py: { xs: 1, sm: 2 },
         }}
       >
-        <Typography
-          variant="h6"
-          sx={{ flexGrow: 1, textAlign: { xs: 'center', sm: 'left' } }}
-        >
-          Bakery Website
-        </Typography>
+        {/* Wrapper Box to push buttons to the right */}
+        <Box sx={{ display: 'flex', alignItems: 'center', flexGrow: 1 }}>
+          <Box
+            component="img"
+            src="/images/Logo-main.png"
+            alt="Bakery Logo"
+            sx={{
+              height: { xs: 40, sm: 50 }, // Adjusts logo height for responsiveness
+              width: 'auto',
+              cursor: 'pointer',
+              textAlign: { xs: 'center', sm: 'left' },
+              mb: { xs: 1, sm: 0 },
+            }}
+            onClick={() => navigate('/')} // Navigate to home on click
+          />
+        </Box>
+
         {user && (
           <Box
             sx={{

@@ -1,6 +1,6 @@
 // src/pages/LandingPage.js
 import React from 'react';
-import { Box, Button, Typography } from '@mui/material';
+import { Box, Button, Stack } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 
@@ -20,37 +20,15 @@ const ActionButton = styled(Button)(() => ({
   fontSize: '2rem',
 }));
 
-const Logo = styled('img')(({ theme }) => ({
-  marginBottom: theme.spacing(2),
-  width: '60%', // Scales the logo for better fit
-  maxWidth: '150px',
-  [theme.breakpoints.up('sm')]: {
-    width: '50%',
-    maxWidth: '200px',
-  },
-}));
-
 const LandingPage = () => {
   const navigate = useNavigate();
 
   return (
     <LandingContainer>
-      <Logo src="/images/logo.png" alt="Bakery Logo" />
-      <Typography
-        variant="h1"
-        sx={{ fontWeight: 'bold', mb: 4, mt: 2, fontSize: '4rem' }}
-      >
-        Vzw Kompas
-      </Typography>
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: '3%',
-          flexGrow: 1,
-          width: '100%',
-        }}
+      <Stack
+        spacing={3}
+        alignItems="center"
+        sx={{ width: '100%', maxWidth: { xs: '80%', sm: '60%', md: '50%' } }}
       >
         <ActionButton
           onClick={() => navigate('/afhalen')}
@@ -73,7 +51,7 @@ const LandingPage = () => {
         >
           Overzicht
         </ActionButton>
-      </div>
+      </Stack>
     </LandingContainer>
   );
 };

@@ -47,10 +47,10 @@ const AdminLogin = ({ onLogin }) => {
 
       localStorage.setItem('token', data.accesToken);
 
-      if (data.userRole === 'admin') {
+      if (data.isAdmin) {
         onLogin('admin');
         navigate('/landing');
-      } else if (data.userRole === 'user') {
+      } else if (!data.isAdmin) {
         onLogin('user');
         navigate('/landing');
       } else {

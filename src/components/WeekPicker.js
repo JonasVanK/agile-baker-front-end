@@ -107,7 +107,7 @@ const CustomWeekPicker = ({ onDaySelect }) => {
                     }),
               }}
             >
-              {format(day, 'eee')}
+              {format(day, 'eeeeee')}
             </Typography>
             <Button
               variant={isSameDay(day, selectedDate) ? 'contained' : 'outlined'}

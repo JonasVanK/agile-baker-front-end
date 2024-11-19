@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Box, Button, TextField, Typography } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
-import { useTheme } from '@mui/material/styles';
 import { jwtDecode } from 'jwt-decode';
 
 const LoginContainer = styled(Box)({
@@ -28,32 +27,32 @@ const AdminLogin = ({ onLogin }) => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
-  const theme = useTheme();
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
     try {
+      const lowercaseUsername = name.toLowerCase(); // Ensure username is lowercase
       const response = await fetch(`${process.env.REACT_APP_API_URL}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include', // Ensures cookies are sent
-        body: JSON.stringify({ username: name, password }),
+        credentials: 'include',
+        body: JSON.stringify({ username: lowercaseUsername, password }),
       });
 
       if (!response.ok) {
         throw new Error('Login failed');
       }
+      const { accessToken } = await response.json();
+      const decodedToken = jwtDecode(accessToken);
 
-      const { accesToken } = await response.json();
-      const decodedToken = jwtDecode(accesToken);
+      localStorage.setItem('accessToken', accessToken);
 
-      const isAdmin = decodedToken.isAdmin; // Extract isAdmin from token
-      if (isAdmin) {
-        onLogin('admin');
+      if (decodedToken.isAdmin) {
+        onLogin({ user: 'admin' });
         navigate('/landing');
       } else {
-        onLogin('user');
+        onLogin({ user: 'user' });
         navigate('/landing');
       }
     } catch (err) {
@@ -72,10 +71,7 @@ const AdminLogin = ({ onLogin }) => {
           mt: { xs: 3, sm: 10 },
         }}
       >
-        {/* BLIJF VAN DEZE V AF danku */}V
-        <span style={{ color: theme.palette.secondary.main }}>z</span>w K
-        <span style={{ color: theme.palette.secondary.main }}>o</span>mp
-        <span style={{ color: theme.palette.secondary.main }}>a</span>s
+        Vzw <span style={{ color: '#673AB7' }}>Kompas</span>
       </Typography>
 
       <FormContainer>
@@ -88,7 +84,7 @@ const AdminLogin = ({ onLogin }) => {
             margin="normal"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            color="black"
+            color="secondary"
           />
           <TextField
             id="password"
@@ -99,7 +95,7 @@ const AdminLogin = ({ onLogin }) => {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            color="black"
+            color="secondary"
           />
           {error && (
             <Typography color="error" variant="body2">
@@ -110,12 +106,7 @@ const AdminLogin = ({ onLogin }) => {
             type="submit"
             variant="contained"
             color="secondary"
-            sx={{
-              mt: 2,
-              width: { xs: '100%', sm: '100%' },
-              pt: 1.5,
-              pb: 1.5,
-            }}
+            sx={{ mt: 2 }}
           >
             Log In
           </Button>

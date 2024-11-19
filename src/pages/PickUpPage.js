@@ -1,0 +1,198 @@
+import React, { useEffect, useState } from 'react';
+import {
+  Box,
+  Typography,
+  Paper,
+  CircularProgress,
+  Button,
+} from '@mui/material';
+import { styled } from '@mui/system';
+import { useNavigate } from 'react-router-dom';
+
+const PickUpContainer = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  minHeight: '100vh',
+  padding: theme.spacing(2),
+  backgroundColor: theme.palette.background.default,
+}));
+
+const OrderCard = styled(Paper)(({ theme }) => ({
+  width: '100%',
+  maxWidth: '600px',
+  padding: theme.spacing(2),
+  marginBottom: theme.spacing(2),
+  display: 'flex',
+  flexDirection: 'column',
+}));
+
+const PickUpPage = () => {
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const navigate = useNavigate();
+
+  const fetchWithToken = async (query) => {
+    try {
+      const accessToken = localStorage.getItem('accessToken');
+
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/graphql`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({ query }),
+        credentials: 'include',
+      });
+
+      if (response.status === 401) {
+        const newAccessToken = await refreshAccessToken();
+        if (newAccessToken) {
+          return fetchWithToken(query);
+        } else {
+          throw new Error('Unable to refresh token');
+        }
+      }
+
+      const result = await response.json();
+      if (result.errors) {
+        throw new Error('GraphQL query failed');
+      }
+
+      return result.data;
+    } catch (err) {
+      console.error(err);
+      throw err;
+    }
+  };
+
+  const refreshAccessToken = async () => {
+    try {
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL}/refresh-token`,
+        {
+          method: 'POST',
+          credentials: 'include',
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Failed to refresh token');
+      }
+
+      const { accessToken } = await response.json();
+      localStorage.setItem('accessToken', accessToken);
+      return accessToken;
+    } catch (err) {
+      console.error('Error refreshing token:', err);
+      navigate('/');
+      return null;
+    }
+  };
+
+  useEffect(() => {
+    const fetchOrdersByDate = async () => {
+      try {
+        const today = new Date().toISOString().split('T')[0];
+        const query = `
+          query {
+            getOrdersByDate(date: "${today}") {
+              id
+              price
+              payed
+              completed
+              order_date
+              products {
+                id
+                product_name
+                price
+                image
+                amount
+              }
+            }
+          }
+        `;
+
+        const data = await fetchWithToken(query);
+        setOrders(data.getOrdersByDate);
+        setLoading(false);
+      } catch (err) {
+        console.error(err);
+        setError(true);
+        setLoading(false);
+      }
+    };
+
+    fetchOrdersByDate();
+  }, [fetchWithToken]);
+
+  if (loading) {
+    return (
+      <PickUpContainer>
+        <CircularProgress />
+        <Typography variant="h6" sx={{ mt: 2 }}>
+          Loading orders...
+        </Typography>
+      </PickUpContainer>
+    );
+  }
+
+  if (error) {
+    return (
+      <PickUpContainer>
+        <Typography variant="h6" color="error">
+          Failed to load orders. Please try again later.
+        </Typography>
+        <Button variant="contained" onClick={() => navigate('/landing')}>
+          Go Back
+        </Button>
+      </PickUpContainer>
+    );
+  }
+
+  return (
+    <PickUpContainer>
+      <Typography variant="h3" sx={{ mb: 4 }}>
+        Orders for {new Date().toLocaleDateString()}
+      </Typography>
+      {orders.map((order) => (
+        <OrderCard key={order.id}>
+          <Typography variant="h6">Order ID: {order.id}</Typography>
+          <Typography variant="body1">
+            Total Price: ${order.price.toFixed(2)}
+          </Typography>
+          <Typography variant="body1">
+            Status: {order.completed ? 'Completed' : 'Pending'}
+          </Typography>
+          <Typography variant="body1">Date: {order.order_date}</Typography>
+          <Box sx={{ mt: 2 }}>
+            <Typography variant="subtitle1">Products:</Typography>
+            {order.products.map((product) => (
+              <Box
+                key={product.id}
+                sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}
+              >
+                <Typography>{product.product_name}</Typography>
+                <Typography>${product.price.toFixed(2)}</Typography>
+              </Box>
+            ))}
+          </Box>
+        </OrderCard>
+      ))}
+      <Button
+        variant="contained"
+        color="secondary"
+        onClick={() => navigate('/landing')}
+        sx={{ mt: 4 }}
+      >
+        Go Back
+      </Button>
+    </PickUpContainer>
+  );
+};
+
+export default PickUpPage;

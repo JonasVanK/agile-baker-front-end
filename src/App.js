@@ -7,6 +7,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import AdminLogin from './pages/AdminLogin';
 import LandingPage from './pages/LandingPage';
+import PickUpPage from './pages/PickUpPage';
 import AdminDashboard from './pages/AdminDashboard';
 import AccessibilityStatement from './pages/AccessibilityStatement';
 
@@ -21,21 +22,20 @@ import OrderStartPage from './pages/OrderStartPage';
 function App() {
   const [user, setUser] = useState(null);
   useEffect(() => {
-    // Check if a token exists and decode it
-    const token = document.cookie
-      .split('; ')
-      .find((row) => row.startsWith('accessToken='));
+    const token = localStorage.getItem('accessToken');
     if (token) {
       try {
-        const decodedToken = jwtDecode(token.split('=')[1]);
-        setUser(decodedToken.isAdmin);
+        const decodedToken = jwtDecode(token);
+        setUser({ role: decodedToken.isAdmin ? 'admin' : 'user', token });
       } catch (err) {
         console.error('Invalid token:', err);
       }
     }
   }, []);
 
-  const handleLogin = (username) => setUser(username);
+  const handleLogin = (userData) => {
+    setUser(userData.user); // Sets 'admin' or 'user'
+  };
   const handleLogout = () => {
     setUser(null);
     localStorage.removeItem('token');
@@ -68,6 +68,9 @@ function App() {
                 <>
                   <Route path="/landing" element={<LandingPage />} />
                   <Route path="/bestelling" element={<OrderStartPage />} />
+                  <Route path="/afhalen" element={<PickUpPage />} />
+
+                  {/* Admin-only route */}
                   {user === 'admin' && (
                     <Route
                       path="/admin-dashboard"

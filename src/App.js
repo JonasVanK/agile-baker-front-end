@@ -22,14 +22,11 @@ import OrderStartPage from './pages/OrderStartPage';
 function App() {
   const [user, setUser] = useState(null);
   useEffect(() => {
-    // Check if a token exists and decode it
-    const token = document.cookie
-      .split('; ')
-      .find((row) => row.startsWith('accessToken='));
+    const token = localStorage.getItem('accessToken');
     if (token) {
       try {
-        const decodedToken = jwtDecode(token.split('=')[1]);
-        setUser(decodedToken.isAdmin);
+        const decodedToken = jwtDecode(token);
+        setUser({ role: decodedToken.isAdmin ? 'admin' : 'user', token });
       } catch (err) {
         console.error('Invalid token:', err);
       }

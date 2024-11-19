@@ -1,5 +1,8 @@
 import { createTheme } from '@mui/material/styles';
-import { nlNL } from '@mui/x-date-pickers/locales';
+import { nlBE } from 'date-fns/locale';
+import { setDefaultOptions } from 'date-fns';
+
+setDefaultOptions({ locale: nlBE });
 
 const theme = createTheme({
   palette: {
@@ -9,11 +12,13 @@ const theme = createTheme({
     secondary: {
       main: '#6200EE', // Yellow for highlights
     },
+    black: {
+      main: '#000000',
+    },
   },
   typography: {
     fontFamily: 'Roboto, Arial', // Use default fonts
   },
-  nlNL, // x-date-pickers translations
 });
 
 export default theme;

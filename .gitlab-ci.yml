@@ -59,8 +59,8 @@ build_image:
   services:
     - $DOCKER_IMAGE-dind
   before_script:
-  - echo "$CERT_PEM" | base64 -d > cert.pem
-  - echo "$KEY_PEM" | base64 -d > key.pem
+    - echo "$CERT_PEM" | base64 -d > cert.pem
+    - echo "$KEY_PEM" | base64 -d > key.pem
   script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker build -t $IMAGE_NAME --build-arg BRANCH=$CI_COMMIT_BRANCH .

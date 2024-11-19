@@ -63,6 +63,8 @@ build_image:
     - echo "$KEY_PEM" > key.txt
     - openssl enc -base64 -d -in cert.txt> cert.pem
     - openssl enc -base64 -d -in key.txt> key.pem
+    - head -n 1 cert.pem
+    - head -n 1 key.pem
   script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker build -t $IMAGE_NAME --build-arg BRANCH=$CI_COMMIT_BRANCH .

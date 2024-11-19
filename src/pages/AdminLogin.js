@@ -42,17 +42,17 @@ const AdminLogin = ({ onLogin }) => {
       if (!response.ok) {
         throw new Error('Login failed');
       }
-      const { accesToken } = await response.json();
-      const decodedToken = jwtDecode(accesToken);
+      const { accessToken } = await response.json();
+      const decodedToken = jwtDecode(accessToken);
       console.log(response);
 
-      localStorage.setItem('accessToken', accesToken);
+      localStorage.setItem('accessToken', accessToken);
 
       if (decodedToken.isAdmin) {
-        onLogin({ role: 'admin', token: accesToken });
+        onLogin({ role: 'admin', token: accessToken });
         navigate('/landing');
       } else {
-        onLogin({ role: 'user', token: accesToken });
+        onLogin({ role: 'user', token: accessToken });
         navigate('/landing');
       }
     } catch (err) {

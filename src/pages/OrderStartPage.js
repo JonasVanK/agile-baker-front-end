@@ -2,7 +2,6 @@ import React from 'react';
 import { Box, Button, TextField, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { styled } from '@mui/system';
-import dayjs from 'dayjs';
 import CustomWeekPicker from '../components/WeekPicker';
 import { Helmet } from 'react-helmet';
 
@@ -23,31 +22,30 @@ const FormContainer = styled(Box)({
 
 const OrderStartPage = () => {
   const navigate = useNavigate();
-  const [error, setError] = React.useState(false);
   const [name, setName] = React.useState('');
   const [nameError, setNameError] = React.useState('');
-  const [date, setDate] = React.useState(dayjs().add(1, 'd'));
-  // const [dateError, setDateError] = React.useState('');
+  const [date, setDate] = React.useState(null);
+  const [dateError, setDateError] = React.useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setError(false);
+    let error = false;
     if (name === '') {
       setNameError('Vul de naam van de klant in.');
-      setError(true);
+      error = true;
     } else {
       setNameError('');
     }
 
     if (date === null) {
-      // setDateError('Duid een datum aan.');
-      setError(true);
+      setDateError('Duid een datum aan.');
+      error = true;
     } else {
-      // setDateError(null);
+      setDateError(null);
     }
 
     if (!error) {
-      navigate('#');
+      navigate('/bestelling/selecteer');
     }
   };
 
@@ -80,6 +78,7 @@ const OrderStartPage = () => {
             autoComplete="name"
           />
           <CustomWeekPicker onDaySelect={(day) => setDate(day)} />
+          <Typography color="error">{dateError}</Typography>
           <Button
             type="submit"
             variant="contained"

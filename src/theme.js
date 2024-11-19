@@ -15,6 +15,9 @@ const theme = createTheme({
     black: {
       main: '#000000',
     },
+    error: {
+      main: '#f44336',
+    },
   },
   typography: {
     fontFamily: 'Roboto, Arial', // Use default fonts

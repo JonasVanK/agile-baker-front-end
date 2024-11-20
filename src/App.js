@@ -45,44 +45,46 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Router>
-        <Header user={user} onLogout={handleLogout} />
-        <main
-          style={{
-            padding: '16px',
-            display: 'flex',
-            flexDirection: 'column',
-          }}
-        >
-          <Routes>
-            <Route
-              path="/toegankelijkheidsverklaring"
-              element={<AccessibilityStatement />}
-            />
-            {!user ? (
+        <div className="container">
+          <Header user={user} onLogout={handleLogout} />
+          <main
+            style={{
+              padding: '16px',
+              display: 'flex',
+              flexDirection: 'column',
+            }}
+          >
+            <Routes>
               <Route
-                path="/"
-                element={<AdminLogin onLogin={handleLogin} />}
+                path="/toegankelijkheidsverklaring"
+                element={<AccessibilityStatement />}
               />
-            ) : (
-              <>
-                <Route path="/landing" element={<LandingPage />} />
-                <Route path="/bestelling" element={<OrderStartPage />} />
-                <Route path="/afhalen" element={<PickUpPage />} />
+              {!user ? (
+                <Route
+                  path="/"
+                  element={<AdminLogin onLogin={handleLogin} />}
+                />
+              ) : (
+                <>
+                  <Route path="/landing" element={<LandingPage />} />
+                  <Route path="/bestelling" element={<OrderStartPage />} />
+                  <Route path="/afhalen" element={<PickUpPage />} />
 
-                {/* Admin-only route */}
-                {user === 'admin' && (
-                  <Route
-                    path="/admin-dashboard"
-                    element={<AdminDashboard />}
-                  />
-                )}
-                <Route path="/" element={<Navigate to="/landing" />} />
-              </>
-            )}
-            <Route path="*" element={<Navigate to="/" />} />
-          </Routes>
-        </main>
-        <Footer />
+                  {/* Admin-only route */}
+                  {user === 'admin' && (
+                    <Route
+                      path="/admin-dashboard"
+                      element={<AdminDashboard />}
+                    />
+                  )}
+                  <Route path="/" element={<Navigate to="/landing" />} />
+                </>
+              )}
+              <Route path="*" element={<Navigate to="/" />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
       </Router>
     </ThemeProvider>
   );

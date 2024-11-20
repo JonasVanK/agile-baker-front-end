@@ -66,7 +66,7 @@ build_image:
   #   - head -n 1 cert.pem
   #   - head -n 1 cert.txt
   script:
-    - echo "YmFzZTY0" > test64.txt
+    - echo "$TEST_PEM" > test64.txt
     - openssl enc -base64 -d -in test64.txt -out test.txt
     - cat test64.txt
     - cat test.txt

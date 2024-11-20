@@ -59,12 +59,14 @@ build_image:
   services:
     - $DOCKER_IMAGE-dind
   before_script:
-    - echo "$CERT_PEM" > cert.txt
-    - echo "$KEY_PEM" > key.txt
-    - openssl enc -base64 -d -in cert.txt -out cert.pem
-    - openssl enc -base64 -d -in key.txt -out key.pem
-    - chmod 755 key.pem
-    - chmod 755 cert.pem
+    # - echo "$CERT_PEM" > cert.txt
+    # - echo "$KEY_PEM" > key.txt
+    # - openssl enc -base64 -d -in cert.txt -out cert.pem
+    # - openssl enc -base64 -d -in key.txt -out key.pem
+    # - chmod 755 key.pem
+    # - chmod 755 cert.pem
+    - echo "$TEST" > test.txt
+    - openssl enc -base64 -d -in test.txt -out test.pem
   script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker build -t $IMAGE_NAME --build-arg BRANCH=$CI_COMMIT_BRANCH .

@@ -26,7 +26,7 @@ function App() {
     if (token) {
       try {
         const decodedToken = jwtDecode(token);
-        setUser({ role: decodedToken.isAdmin ? 'admin' : 'user', token });
+        setUser(decodedToken.isAdmin ? 'admin' : 'user');
       } catch (err) {
         console.error('Invalid token:', err);
       }

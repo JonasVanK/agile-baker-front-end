@@ -8,6 +8,7 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet';
 
 const PickUpContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
@@ -166,6 +167,9 @@ const PickUpPage = () => {
 
   return (
     <PickUpContainer>
+      <Helmet>
+        <title>Afhalen | Vwz kompas</title>
+      </Helmet>
       <Typography variant="h3" sx={{ mb: 4 }}>
         Orders for {new Date().toLocaleDateString()}
       </Typography>

@@ -2,6 +2,7 @@
 import React from 'react';
 import { Typography, Box, Button, Link } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet';
 
 const AccessibilityStatement = () => {
   const navigate = useNavigate();
@@ -17,6 +18,9 @@ const AccessibilityStatement = () => {
         boxShadow: 3,
       }}
     >
+      <Helmet>
+        <title>Home | Vzw kompas</title>
+      </Helmet>
       <Typography variant="h4" gutterBottom>
         Toegankelijkheidsverklaring
       </Typography>

@@ -11,7 +11,7 @@ const Header = ({ user, onLogout }) => {
   };
 
   return (
-    <>
+    <nav>
       {/* Skip link for accessibility */}
       <Link
         href="#main-content"
@@ -88,7 +88,7 @@ const Header = ({ user, onLogout }) => {
           )}
         </Toolbar>
       </AppBar>
-    </>
+    </nav>
   );
 };
 

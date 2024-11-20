@@ -20,6 +20,16 @@ const PickUpContainer = styled(Box)(({ theme }) => ({
   backgroundColor: theme.palette.background.default,
 }));
 
+const visuallyHidden = {
+  position: 'absolute',
+  width: '1px',
+  height: '1px',
+  overflow: 'hidden',
+  clip: 'rect(0 0 0 0)',
+  whiteSpace: 'nowrap',
+  border: 0,
+};
+
 const OrderCard = styled(Paper)(({ theme }) => ({
   width: '100%',
   maxWidth: '600px',
@@ -180,43 +190,50 @@ const PickUpPage = () => {
         Orders for {new Date().toLocaleDateString()}
       </Typography>
       {orders.map((order) => (
-        <OrderCard key={order.id}>
-          <Typography
-            variant="h2"
-            sx={{
-              fontSize: { xs: '1.5rem', sm: '2rem' }, // Adjust font size for different screen sizes
-            }}
-          >
-            Order ID: {order.id}
-          </Typography>
-          <Typography variant="body1">
-            Total Price: ${order.price.toFixed(2)}
-          </Typography>
-          <Typography variant="body1">
-            Status: {order.completed ? 'Completed' : 'Pending'}
-          </Typography>
-          <Typography variant="body1">Date: {order.order_date}</Typography>
-          <Box sx={{ mt: 2 }}>
+        <article key={order.id}>
+          <OrderCard>
             <Typography
-              variant="h3"
+              variant="h2"
               sx={{
-                fontSize: { xs: '1rem', sm: '1.5rem' },
+                fontSize: { xs: '1.5rem', sm: '2rem' }, // Adjust font size for different screen sizes
               }}
             >
-              Products:
+              Order ID: {order.id}
             </Typography>
-            {order.products.map((product) => (
-              <Box
-                key={product.id}
-                sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}
+            <Typography variant="body1">
+              Total Price: ${order.price.toFixed(2)}
+            </Typography>
+            <Typography variant="body1">
+              Status: {order.completed ? 'Completed' : 'Pending'}
+            </Typography>
+            <Typography variant="body1">Date: {order.order_date}</Typography>
+            <Box sx={{ mt: 2 }}>
+              <Typography
+                variant="h3"
+                sx={{
+                  fontSize: { xs: '1rem', sm: '1.5rem' },
+                }}
               >
-                <Typography>{product.product_name}</Typography>
-                <Typography>${product.price.toFixed(2)}</Typography>
-                <Typography>Amount: {product.amount}</Typography>
-              </Box>
-            ))}
-          </Box>
-        </OrderCard>
+                Products
+                <span style={visuallyHidden}>for order {order.id}</span>:
+              </Typography>
+              {order.products.map((product) => (
+                <Box
+                  key={product.id}
+                  sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    mb: 1,
+                  }}
+                >
+                  <Typography>{product.product_name}</Typography>
+                  <Typography>${product.price.toFixed(2)}</Typography>
+                  <Typography>Amount: {product.amount}</Typography>
+                </Box>
+              ))}
+            </Box>
+          </OrderCard>
+        </article>
       ))}
       <Button
         variant="contained"

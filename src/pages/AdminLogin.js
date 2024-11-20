@@ -89,7 +89,7 @@ const AdminLogin = ({ onLogin }) => {
             value={name}
             onChange={(e) => setName(e.target.value)}
             color="secondary"
-            autoComplete="true"
+            autoComplete="name"
           />
           <TextField
             id="password"
@@ -101,7 +101,7 @@ const AdminLogin = ({ onLogin }) => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             color="secondary"
-            autoComplete="true"
+            autoComplete="password"
           />
           {error && (
             <Typography color="error" variant="body2">

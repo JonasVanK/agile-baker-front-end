@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { styled } from '@mui/system';
 import dayjs from 'dayjs';
 import CustomWeekPicker from '../components/WeekPicker';
+import { Helmet } from 'react-helmet';
 
 const OrderStartContainer = styled(Box)({
   display: 'flex',
@@ -52,6 +53,9 @@ const OrderStartPage = () => {
 
   return (
     <OrderStartContainer>
+      <Helmet>
+        <title>Bestelling | Vwz kompas</title>
+      </Helmet>
       <Typography
         variant="h1"
         sx={{ fontSize: 50, marginBottom: 4, marginTop: 4 }}
@@ -73,6 +77,7 @@ const OrderStartPage = () => {
             error={!!nameError}
             helperText={nameError}
             sx={{ marginBottom: 4 }}
+            autoComplete="name"
           />
           <CustomWeekPicker onDaySelect={(day) => setDate(day)} />
           <Button

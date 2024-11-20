@@ -197,7 +197,14 @@ const PickUpPage = () => {
           </Typography>
           <Typography variant="body1">Date: {order.order_date}</Typography>
           <Box sx={{ mt: 2 }}>
-            <Typography variant="subtitle1">Products:</Typography>
+            <Typography
+              variant="h3"
+              sx={{
+                fontSize: { xs: '1rem', sm: '1.5rem' },
+              }}
+            >
+              Products:
+            </Typography>
             {order.products.map((product) => (
               <Box
                 key={product.id}
@@ -205,6 +212,7 @@ const PickUpPage = () => {
               >
                 <Typography>{product.product_name}</Typography>
                 <Typography>${product.price.toFixed(2)}</Typography>
+                <Typography>Amount: {product.amount}</Typography>
               </Box>
             ))}
           </Box>

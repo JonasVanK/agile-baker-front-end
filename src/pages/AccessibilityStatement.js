@@ -7,7 +7,16 @@ const AccessibilityStatement = () => {
   const navigate = useNavigate();
 
   return (
-    <Box sx={{ p: { xs: 2, sm: 3 }, maxWidth: 800, mx: 'auto' }}>
+    <Box
+      sx={{
+        p: { xs: 2, sm: 3 },
+        maxWidth: 800,
+        mx: 'auto',
+        backgroundColor: 'white',
+        borderRadius: 2,
+        boxShadow: 3,
+      }}
+    >
       <Typography variant="h4" gutterBottom>
         Toegankelijkheidsverklaring
       </Typography>
@@ -42,40 +51,50 @@ const AccessibilityStatement = () => {
         Nalevingsstatus
       </Typography>
       <Typography variant="body1" sx={{ mb: 2 }}>
-        Deze website is volledig compliant zoals hieronder beschreven. Dit
-        betekent dat we alle relevante toegankelijkheidscriteria hebben
-        geïmplementeerd om een optimale gebruikerservaring te garanderen.
+        Deze website is grotendeels compliant zoals hieronder beschreven.
+        Verbeteringen zijn doorgevoerd op basis van recente analyses en audits.
       </Typography>
 
       <Typography variant="h5" gutterBottom sx={{ mt: 4 }}>
-        Toegankelijkheidsonderzoek
+        Interne en externe audits
       </Typography>
       <Typography variant="body1" sx={{ mb: 2 }}>
-        Er is een interne toegankelijkheidsaudit uitgevoerd. Deze audit was een
-        diepgaande analyse en omvatte testen met hulpmiddelen zoals Axe
-        DevTools, Lighthouse, en handmatige inspectie.
-      </Typography>
-      <Typography variant="body1" sx={{ mb: 2 }}>
-        De volgende methoden zijn gebruikt om de toegankelijkheid van deze site
-        te beoordelen:
+        Een uitgebreide interne toegankelijkheidsaudit is uitgevoerd. Hiervoor
+        zijn de volgende tools en methoden gebruikt:
       </Typography>
       <ul>
         <li>
           <Typography variant="body1" sx={{ mb: 1 }}>
-            Automatische testen met Axe DevTools en Lighthouse
+            SEO-optimalisatie
           </Typography>
         </li>
         <li>
           <Typography variant="body1" sx={{ mb: 1 }}>
-            Handmatige inspectie
+            <Link
+              href="https://validator.w3.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              color="secondary"
+            >
+              W3C Validator
+            </Link>{' '}
+            voor HTML-validatie
           </Typography>
         </li>
         <li>
           <Typography variant="body1" sx={{ mb: 1 }}>
-            Visuele inspectie
+            Axe DevTools voor toegankelijkheidsscores
+          </Typography>
+        </li>
+        <li>
+          <Typography variant="body1" sx={{ mb: 1 }}>
+            Google Lighthouse voor prestatie- en toegankelijkheidsanalyse
           </Typography>
         </li>
       </ul>
+      <Typography variant="body1" sx={{ mb: 2 }}>
+        De laatste audit vond plaats op <strong>20 november 2024</strong>.
+      </Typography>
 
       <Typography variant="h5" gutterBottom sx={{ mt: 4 }}>
         Contactgegevens
@@ -106,32 +125,48 @@ const AccessibilityStatement = () => {
         Verbeteringsplan
       </Typography>
       <Typography variant="body1" sx={{ mb: 2 }}>
-        We blijven voortdurend werken aan het verbeteren van de toegankelijkheid
-        van onze website. Onze toekomstige plannen omvatten:
+        Onze website heeft de volgende verbeteringen ondergaan of gepland staan:
       </Typography>
       <ul>
         <li>
           <Typography variant="body1" sx={{ mb: 1 }}>
-            SEO-optimalisatie
+            Implementatie van JWT-authenticatie voor beveiligde toegang
           </Typography>
         </li>
         <li>
           <Typography variant="body1" sx={{ mb: 1 }}>
-            W3C-validatie
+            Een visueel toegankelijk dashboard voor zowel gebruikers als
+            beheerders
           </Typography>
         </li>
         <li>
           <Typography variant="body1" sx={{ mb: 1 }}>
-            Regelmatige toegankelijkheidsaudits
+            Optimalisatie van de <strong>PickUpPage</strong> en andere paginas
+            om beter gegevensbeheer mogelijk te maken
+          </Typography>
+        </li>
+        <li>
+          <Typography variant="body1" sx={{ mb: 1 }}>
+            Het toevoegen van gestructureerde data voor SEO-doeleinden
+          </Typography>
+        </li>
+        <li>
+          <Typography variant="body1" sx={{ mb: 1 }}>
+            Compatibiliteit met desktop, tablet en mobiel voor alle
+            functionaliteiten
           </Typography>
         </li>
       </ul>
 
-      <Typography variant="body1" sx={{ mb: 2 }}>
-        Deze verklaring is op 08/11/2024 opgesteld.
+      <Typography variant="h5" gutterBottom sx={{ mt: 4 }}>
+        Herzieningen
       </Typography>
       <Typography variant="body1" sx={{ mb: 2 }}>
-        De laatste herziening van de verklaring vond plaats op 08/11/2024.
+        Deze verklaring is opgesteld op <strong>08/11/2024</strong>.
+      </Typography>
+      <Typography variant="body1" sx={{ mb: 2 }}>
+        De laatste herziening van de verklaring vond plaats op{' '}
+        <strong>20/11/2024</strong>.
       </Typography>
 
       {/* Back Button */}

@@ -24,7 +24,7 @@ COPY  key.pem /etc/nginx/certs/certificate.key
 
 RUN echo "server { \
     listen 443 ssl; \
-    server_name example.com; \
+    server_name bakkerij2; \
     ssl_certificate /etc/nginx/certs/certificate.crt; \
     ssl_certificate_key /etc/nginx/certs/certificate.key; \
     location / { \

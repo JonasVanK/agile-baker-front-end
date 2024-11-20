@@ -71,6 +71,7 @@ const OrderStartPage = () => {
           <TextField
             id="name"
             label="Naam klant"
+            autoComplete="name"
             variant="outlined"
             fullWidth
             margin="normal"

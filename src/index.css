@@ -19,7 +19,7 @@ code {
   height: 100vh; /* Full viewport height for vertical centering */
 }
 
-body {
+.container {
   margin: 0;
   display: flex;
   flex-direction: column;

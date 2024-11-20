@@ -22,16 +22,16 @@ FROM nginx:1.27.2
 COPY cert.pem /etc/nginx/certs/certificate.crt
 COPY  key.pem /etc/nginx/certs/certificate.key
 
-# RUN echo "server { \
-#     listen 443 ssl; \
-#     server_name bakkerij2; \
-#     ssl_certificate /etc/nginx/certs/certificate.crt; \
-#     ssl_certificate_key /etc/nginx/certs/certificate.key; \
-#     location / { \
-#         root /usr/share/nginx/html; \
-#         index index.html index.htm; \
-#     } \
-# }" > /etc/nginx/conf.d/default.conf
+RUN echo "server { \
+    listen 443 ssl; \
+    server_name bakkerij2; \
+    ssl_certificate /etc/nginx/certs/certificate.crt; \
+    ssl_certificate_key /etc/nginx/certs/certificate.key; \
+    location / { \
+        root /usr/share/nginx/html; \
+        index index.html index.htm; \
+    } \
+}" > /etc/nginx/conf.d/default.conf
 
 
 # Set the working directory to Nginx's default

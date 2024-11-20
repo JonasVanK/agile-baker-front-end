@@ -38,7 +38,7 @@ const PickUpPage = () => {
   const refreshAccessToken = useCallback(async () => {
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/refresh-token`,
+        `${process.env.REACT_APP_API_URL}/refresh-tokens`,
         {
           method: 'POST',
           credentials: 'include',
@@ -170,12 +170,25 @@ const PickUpPage = () => {
       <Helmet>
         <title>Afhalen | Vwz kompas</title>
       </Helmet>
-      <Typography variant="h3" sx={{ mb: 4 }}>
+      <Typography
+        variant="h1"
+        sx={{
+          mb: 4,
+          fontSize: { xs: '2rem', sm: '3rem' }, // Adjust font size for different screen sizes
+        }}
+      >
         Orders for {new Date().toLocaleDateString()}
       </Typography>
       {orders.map((order) => (
         <OrderCard key={order.id}>
-          <Typography variant="h6">Order ID: {order.id}</Typography>
+          <Typography
+            variant="h2"
+            sx={{
+              fontSize: { xs: '1.5rem', sm: '2rem' }, // Adjust font size for different screen sizes
+            }}
+          >
+            Order ID: {order.id}
+          </Typography>
           <Typography variant="body1">
             Total Price: ${order.price.toFixed(2)}
           </Typography>

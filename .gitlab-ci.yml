@@ -92,6 +92,7 @@ deploy_to_plesk:
 
     - npm install
     - npm run build
+    - cp $HTACCESS ./build/.htaccess
 
     - ssh -o StrictHostKeyChecking=no $PLESK_SSH_USERNAME@cloudplesk02.ikdoeict.be "rm -rf $PLESK_DIRECTORY*"
     - scp -o StrictHostKeyChecking=no -r ./build/* $PLESK_SSH_USERNAME@cloudplesk02.ikdoeict.be:$PLESK_DIRECTORY

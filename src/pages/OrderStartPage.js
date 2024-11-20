@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Button, TextField, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { styled } from '@mui/system';
 import CustomWeekPicker from '../components/WeekPicker';
+import { format } from 'date-fns';
 
 const OrderStartContainer = styled(Box)({
   display: 'flex',
@@ -21,10 +22,11 @@ const FormContainer = styled(Box)({
 
 const OrderStartPage = () => {
   const navigate = useNavigate();
-  const [name, setName] = React.useState('');
-  const [nameError, setNameError] = React.useState('');
-  const [date, setDate] = React.useState(null);
-  const [dateError, setDateError] = React.useState('');
+  const [name, setName] = useState('');
+  const [nameError, setNameError] = useState('');
+  const [date, setDate] = useState(null);
+  const [day, setDay] = useState(null);
+  const [dateError, setDateError] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -44,6 +46,9 @@ const OrderStartPage = () => {
     }
 
     if (!error) {
+      localStorage.setItem('name', name);
+      localStorage.setItem('date', date);
+      localStorage.setItem('day', day);
       navigate('/bestelling/selecteer');
     }
   };
@@ -72,7 +77,12 @@ const OrderStartPage = () => {
             helperText={nameError}
             sx={{ marginBottom: 4 }}
           />
-          <CustomWeekPicker onDaySelect={(day) => setDate(day)} />
+          <CustomWeekPicker
+            onDaySelect={(day) => {
+              setDate(format(new Date(day), 'dd/MM/yyyy'));
+              setDay(format(new Date(day), 'eeee'));
+            }}
+          />
           <Typography color="error">{dateError}</Typography>
           <Button
             type="submit"

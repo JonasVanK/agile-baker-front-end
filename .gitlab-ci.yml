@@ -58,21 +58,25 @@ build_image:
     - $RUNNER_TAG
   services:
     - $DOCKER_IMAGE-dind
-  before_script:
-    - echo "$CERT_PEM" > cert.txt
-    - echo "$KEY_PEM" > key.txt
-    - openssl enc -base64 -d -in cert.txt -out cert.pem
-    - openssl enc -base64 -d -in key.txt -out key.pem
-    - head -n 1 cert.pem
-    - head -n 1 cert.txt
+  # before_script:
+  #   - echo "$CERT_PEM" > cert.txt
+  #   - echo "$KEY_PEM" > key.txt
+  #   - openssl enc -base64 -d -in cert.txt -out cert.pem
+  #   - openssl enc -base64 -d -in key.txt -out key.pem
+  #   - head -n 1 cert.pem
+  #   - head -n 1 cert.txt
   script:
     - cp .env.example .env
     - sed -i "s|^REACT_APP_API_URL=.*|REACT_APP_API_URL=$BACKEND_URL|" .env
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker build -t $IMAGE_NAME --build-arg BRANCH=$CI_COMMIT_BRANCH .
-    - docker push  $IMAGE_NAME
-  after_script:
-    - rm cert.pem key.pem
+    - echo "YmFzZTY0" > test64.txt
+    - openssl enc -base64 -d -in test64.txt -out test.txt
+    - cat test64.txt
+    - cat test.txt
+    # - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    # - docker build -t $IMAGE_NAME --build-arg BRANCH=$CI_COMMIT_BRANCH .
+    # - docker push  $IMAGE_NAME
+  # after_script:
+  #   - rm cert.pem key.pem
   rules:
     - if: $CI_PIPELINE_SOURCE != 'merge_request_event' && ($CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'staging' || $CI_COMMIT_BRANCH == 'production' || $CI_COMMIT_BRANCH == '61')
 

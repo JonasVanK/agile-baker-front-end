@@ -25,6 +25,8 @@ This project is the frontend implementation of the Bakery Management System. It 
 - **Accessibility Statement**: Dedicated page for compliance information.
 - **Responsive Design**: Fully optimized for desktop, tablet, and mobile views.
 - **GraphQL Integration**: Efficient data fetching using GraphQL.
+- **JWT Authentication**: Login with secure JWT-based token management for access control.
+- **Performance Optimization**: Lighthouse-tested, optimized for best practices, accessibility, and SEO.
 
 ---
 
@@ -69,6 +71,7 @@ src/
 ├── components/
 │   ├── Header.js          # Header with navigation
 │   ├── Footer.js          # Footer with links
+│   ├── WeekPicker.js      # Weekpicker component
 ├── pages/
 │   ├── AccessibilityStatement.js # Accessibility statement page
 │   ├── AdminDashboard.js         # Admin-specific dashboard
@@ -99,9 +102,12 @@ src/
 query { 
    getProductsByDayOfWeek(day_of_week: "monday") {
      id
-     product_name
      price
-     image
+     completed
+     products {
+       product_name
+       price
+     }
    }
 }
 ```

@@ -104,7 +104,7 @@ const PickUpPage = () => {
   useEffect(() => {
     const fetchOrdersByDate = async () => {
       try {
-        const today = new Date().toISOString().split('T')[0];
+        // const today = new Date().toISOString().split('T')[0];
         const query = `
           query {
             getOrders {

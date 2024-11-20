@@ -48,11 +48,11 @@ function App() {
         <div className="container">
           <Header user={user} onLogout={handleLogout} />
           <main
+            id="main-content"
             style={{
               padding: '16px',
               display: 'flex',
               flexDirection: 'column',
-              id: 'main-content',
               tabIndex: '-1',
             }}
           >

@@ -1,6 +1,6 @@
 // src/pages/LandingPage.js
 import React from 'react';
-import { Box, Button, Stack } from '@mui/material';
+import { Box, Button, Stack, Typography } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
@@ -34,6 +34,15 @@ const LandingPage = () => {
         alignItems="center"
         sx={{ width: '100%', maxWidth: { xs: '80%', sm: '60%', md: '50%' } }}
       >
+        <Typography
+          variant="h1"
+          sx={{
+            mb: 4,
+            fontSize: { xs: '2rem', sm: '3rem' }, // Adjust font size for different screen sizes
+          }}
+        >
+          Home
+        </Typography>
         <ActionButton
           onClick={() => navigate('/afhalen')}
           variant="contained"

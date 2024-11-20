@@ -23,9 +23,13 @@ const Header = ({ user, onLogout }) => {
           color: '#6200ee',
           padding: '8px 12px',
           zIndex: 1000,
-          transition: 'top 0.3s',
+          border: '2px solid transparent', // Default border to avoid layout shifts
+          borderRadius: '4px',
+          transition: 'top 0.3s, border-color 0.3s',
           '&:focus': {
-            top: '10px',
+            top: '10px', // Bring into view when focused
+            borderColor: '#6200ee', // Highlight border
+            outline: 'none', // Remove default browser outline
           },
         }}
       >

@@ -45,7 +45,7 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Router>
-        <body>
+        <div className="container">
           <Header user={user} onLogout={handleLogout} />
           <main
             style={{
@@ -84,7 +84,7 @@ function App() {
             </Routes>
           </main>
           <Footer />
-        </body>
+        </div>
       </Router>
     </ThemeProvider>
   );

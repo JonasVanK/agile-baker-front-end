@@ -59,10 +59,10 @@ build_image:
   services:
     - $DOCKER_IMAGE-dind
   before_script:
-    - echo "$TEST1" > cert.txt
-    - echo "$TEST2" > key.txt
-    - openssl enc -base64 -d -in cert.txt -out cert.pem
-    - openssl enc -base64 -d -in key.txt -out key.pem
+    # - echo "$TEST1" > cert.txt
+    # - echo "$TEST2" > key.txt
+    - openssl enc -base64 -d -in $TEST1 -out cert.pem
+    - openssl enc -base64 -d -in $TEST2 -out key.pem
     - chmod 755 key.pem
     - chmod 755 cert.pem
   script:

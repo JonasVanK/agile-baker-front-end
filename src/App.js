@@ -38,7 +38,7 @@ function App() {
   };
   const handleLogout = () => {
     setUser(null);
-    localStorage.removeItem('token');
+    localStorage.removeItem('accessToken');
   };
 
   return (
@@ -52,6 +52,8 @@ function App() {
               padding: '16px',
               display: 'flex',
               flexDirection: 'column',
+              id: 'main-content',
+              tabIndex: '-1',
             }}
           >
             <Routes>

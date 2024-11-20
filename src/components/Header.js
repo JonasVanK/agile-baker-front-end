@@ -1,5 +1,5 @@
 import React from 'react';
-import { AppBar, Toolbar, Button, Box } from '@mui/material';
+import { AppBar, Toolbar, Button, Box, Link } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 
 const Header = ({ user, onLogout }) => {
@@ -11,58 +11,80 @@ const Header = ({ user, onLogout }) => {
   };
 
   return (
-    <AppBar position="static">
-      <Toolbar
+    <>
+      {/* Skip link for accessibility */}
+      <Link
+        href="#main-content"
         sx={{
-          flexDirection: { xs: 'column', sm: 'row' },
-          py: { xs: 1, sm: 2 },
+          position: 'absolute',
+          top: '-40px',
+          left: '10px',
+          backgroundColor: 'white',
+          color: '#6200ee',
+          padding: '8px 12px',
+          zIndex: 1000,
+          transition: 'top 0.3s',
+          '&:focus': {
+            top: '10px',
+          },
         }}
       >
-        {/* Wrapper Box to push buttons to the right */}
-        <Box sx={{ display: 'flex', alignItems: 'center', flexGrow: 1 }}>
-          <Box
-            component="img"
-            src="/images/Logo-main.png"
-            alt="Bakery Logo"
-            sx={{
-              height: { xs: 40, sm: 50 }, // Adjusts logo height for responsiveness
-              width: 'auto',
-              cursor: 'pointer',
-              textAlign: { xs: 'center', sm: 'left' },
-              mb: { xs: 1, sm: 0 },
-            }}
-            onClick={() => navigate('/')} // Navigate to home on click
-          />
-        </Box>
+        Skip to main content
+      </Link>
 
-        {user && (
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: { xs: 'column', sm: 'row' },
-              alignItems: 'center',
-            }}
-          >
-            {user === 'admin' && (
+      <AppBar position="static">
+        <Toolbar
+          sx={{
+            flexDirection: { xs: 'column', sm: 'row' },
+            py: { xs: 1, sm: 2 },
+          }}
+        >
+          {/* Wrapper Box to push buttons to the right */}
+          <Box sx={{ display: 'flex', alignItems: 'center', flexGrow: 1 }}>
+            <Box
+              component="img"
+              src="/images/Logo-main.png"
+              alt="Bakery Logo"
+              sx={{
+                height: { xs: 40, sm: 50 }, // Adjusts logo height for responsiveness
+                width: 'auto',
+                cursor: 'pointer',
+                textAlign: { xs: 'center', sm: 'left' },
+                mb: { xs: 1, sm: 0 },
+              }}
+              onClick={() => navigate('/')} // Navigate to home on click
+            />
+          </Box>
+
+          {user && (
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: { xs: 'column', sm: 'row' },
+                alignItems: 'center',
+              }}
+            >
+              {user === 'admin' && (
+                <Button
+                  color="inherit"
+                  onClick={() => navigate('/admin-dashboard')}
+                  sx={{ my: { xs: 1, sm: 0 }, mx: { sm: 1 } }}
+                >
+                  Admin Dashboard
+                </Button>
+              )}
               <Button
                 color="inherit"
-                onClick={() => navigate('/admin-dashboard')}
-                sx={{ my: { xs: 1, sm: 0 }, mx: { sm: 1 } }}
+                onClick={handleLogoutClick}
+                sx={{ my: { xs: 1, sm: 0 } }}
               >
-                Admin Dashboard
+                Logout
               </Button>
-            )}
-            <Button
-              color="inherit"
-              onClick={handleLogoutClick}
-              sx={{ my: { xs: 1, sm: 0 } }}
-            >
-              Logout
-            </Button>
-          </Box>
-        )}
-      </Toolbar>
-    </AppBar>
+            </Box>
+          )}
+        </Toolbar>
+      </AppBar>
+    </>
   );
 };
 

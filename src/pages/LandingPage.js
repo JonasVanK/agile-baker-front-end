@@ -3,6 +3,7 @@ import React from 'react';
 import { Box, Button, Stack } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet';
 
 const LandingContainer = styled(Box)({
   display: 'flex',
@@ -25,6 +26,9 @@ const LandingPage = () => {
 
   return (
     <LandingContainer>
+      <Helmet>
+        <title>Home | Vzw kompas</title>
+      </Helmet>
       <Stack
         spacing={3}
         alignItems="center"

@@ -3,6 +3,7 @@ import { Box, Button, TextField, Typography } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 import { jwtDecode } from 'jwt-decode';
+import { Helmet } from 'react-helmet';
 
 const LoginContainer = styled(Box)({
   display: 'flex',
@@ -62,6 +63,9 @@ const AdminLogin = ({ onLogin }) => {
 
   return (
     <LoginContainer>
+      <Helmet>
+        <title>Login | Vzw kompas</title>
+      </Helmet>
       <Typography
         variant="h1"
         sx={{
@@ -71,7 +75,7 @@ const AdminLogin = ({ onLogin }) => {
           mt: { xs: 3, sm: 10 },
         }}
       >
-        Vzw <span style={{ color: '#673AB7' }}>Kompas</span>
+        Vzw <span style={{ color: '#6200ee' }}>Kompas</span>
       </Typography>
 
       <FormContainer>
@@ -85,6 +89,7 @@ const AdminLogin = ({ onLogin }) => {
             value={name}
             onChange={(e) => setName(e.target.value)}
             color="secondary"
+            autoComplete="true"
           />
           <TextField
             id="password"
@@ -96,6 +101,7 @@ const AdminLogin = ({ onLogin }) => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             color="secondary"
+            autoComplete="true"
           />
           {error && (
             <Typography color="error" variant="body2">

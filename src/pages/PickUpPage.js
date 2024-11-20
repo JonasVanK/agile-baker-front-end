@@ -107,7 +107,7 @@ const PickUpPage = () => {
         const today = new Date().toISOString().split('T')[0];
         const query = `
           query {
-            getOrdersByDate(date: "${today}") {
+            getOrders {
               id
               price
               payed
@@ -125,7 +125,7 @@ const PickUpPage = () => {
         `;
 
         const data = await fetchWithToken(query);
-        setOrders(data.getOrdersByDate);
+        setOrders(data.getOrders);
         setLoading(false);
       } catch (err) {
         console.error(err);

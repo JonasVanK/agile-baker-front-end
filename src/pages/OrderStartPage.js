@@ -5,7 +5,6 @@ import { styled } from '@mui/system';
 import CustomWeekPicker from '../components/WeekPicker';
 import { format } from 'date-fns';
 import { Helmet } from 'react-helmet';
-import { format } from 'date-fns';
 
 const OrderStartContainer = styled(Box)({
   display: 'flex',
@@ -82,7 +81,6 @@ const OrderStartPage = () => {
             error={!!nameError}
             helperText={nameError}
             sx={{ marginBottom: 4 }}
-            autoComplete="name"
           />
           <CustomWeekPicker
             onDaySelect={(day) => {

@@ -9,6 +9,8 @@ import {
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
+import RefreshAccessToken from '../components/DataBaseConnection';
+import DataBaseConnection from '../components/DataBaseConnection';
 
 const PickUpContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
@@ -45,29 +47,33 @@ const PickUpPage = () => {
   const [error, setError] = useState(false);
   const navigate = useNavigate();
 
-  const refreshAccessToken = useCallback(async () => {
-    try {
-      const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/refresh-tokens`,
-        {
-          method: 'POST',
-          credentials: 'include',
-        }
-      );
+  // const refreshAccessToken = useCallback(async () => {
+  //   try {
+  //     const response = await fetch(
+  //       `${process.env.REACT_APP_API_URL}/refresh-tokens`,
+  //       {
+  //         method: 'POST',
+  //         credentials: 'include',
+  //       }
+  //     );
+  //
+  //     if (!response.ok) {
+  //       throw new Error('Failed to refresh token');
+  //     }
+  //
+  //     const { accessToken } = await response.json();
+  //     localStorage.setItem('accessToken', accessToken);
+  //     return accessToken;
+  //   } catch (err) {
+  //     console.error('Error refreshing token:', err);
+  //     navigate('/');
+  //     return null;
+  //   }
+  // }, [navigate]);
 
-      if (!response.ok) {
-        throw new Error('Failed to refresh token');
-      }
-
-      const { accessToken } = await response.json();
-      localStorage.setItem('accessToken', accessToken);
-      return accessToken;
-    } catch (err) {
-      console.error('Error refreshing token:', err);
-      navigate('/');
-      return null;
-    }
-  }, [navigate]);
+  // useCallback((navigate) => {
+  //   return RefreshAccessToken(navigate);
+  // }, []);
 
   const fetchWithToken = useCallback(
     async (query) => {
@@ -89,7 +95,7 @@ const PickUpPage = () => {
         );
 
         if (response.status === 401) {
-          const newAccessToken = await refreshAccessToken();
+          const newAccessToken = await DataBaseConnection();
           if (newAccessToken) {
             return fetchWithToken(query);
           } else {
@@ -108,7 +114,7 @@ const PickUpPage = () => {
         throw err;
       }
     },
-    [refreshAccessToken]
+    [] //RefreshAccesToken
   );
 
   useEffect(() => {

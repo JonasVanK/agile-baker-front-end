@@ -1,8 +1,18 @@
 import React, { useEffect, useState } from 'react';
-// import { useNavigate } from 'react-router-dom';
-import { Box, Button, Typography } from '@mui/material';
+import {
+  Box,
+  CardActionArea,
+  CardContent,
+  CardMedia,
+  CircularProgress,
+  List,
+  ListItem,
+  Typography,
+  Zoom,
+} from '@mui/material';
 import { styled } from '@mui/system';
 import FetchWithToken from '../components/DataBaseConnection';
+import { TransitionGroup } from 'react-transition-group';
 
 let nextId = 0;
 
@@ -74,45 +84,83 @@ const OrderSelectPage = () => {
     );
   };
 
+  if (loading) {
+    return <CircularProgress />;
+  }
+
   return (
     <OrderSelectContainer>
-      <Typography
-        variant="h1"
-        sx={{ fontSize: 50, marginBottom: 4, marginTop: 4 }}
-      >
-        Bestelling Selecteren
-      </Typography>
+      <Typography variant="h1">Producten Selecteren</Typography>
       <Typography variant="h2">Beschikbare producten</Typography>
-      <Box>
-        {products.map((product) => (
-          <Button
-            key={product.id}
-            vatiant="contained"
-            color="secondary"
-            onClick={() => handleAddButton(product)}
-          >
-            <ProductButtonContent>
-              <Typography variant="body1">{product.product_name}</Typography>
-              <img src={product.image} alt={product.product_name} />
-            </ProductButtonContent>
-          </Button>
-        ))}
-      </Box>
-      <Box>
-        {selectedProducts.map((item) => (
-          <Button
-            key={item.cart_id}
-            vatiant="contained"
-            color="secondary"
-            onClick={() => handleRemoveButton(item.cart_id)}
-          >
-            <ProductButtonContent>
-              <Typography variant="body1">{item.product_name}</Typography>
-              <img src={item.image} alt={item.product_name} />
-            </ProductButtonContent>
-          </Button>
-        ))}
-      </Box>
+      {!error ? (
+        <List
+          sx={{
+            display: 'flex',
+          }}
+        >
+          {products.map((product) => (
+            <ListItem key={product.id}>
+              <CardActionArea onClick={() => handleAddButton(product)}>
+                <CardMedia
+                  component="img"
+                  height="100"
+                  image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY01o-6tSAkFdthiH6ZzRm_h5i7EH9bdCcew&s"
+                  alt={product.product_name}
+                />
+                <CardContent>
+                  <Typography variant="body1">
+                    {product.product_name}
+                  </Typography>
+                </CardContent>
+              </CardActionArea>
+            </ListItem>
+          ))}
+        </List>
+      ) : (
+        <Typography variant="body1" color="error">
+          Er is een probleem met het laden van de producten. Probeer het later
+          nog eens.
+        </Typography>
+      )}
+
+      <List
+        sx={{
+          '&>*': {
+            display: 'flex',
+            flexDirection: 'row',
+            justifyContent: 'center',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            width: '100%',
+          },
+        }}
+      >
+        <TransitionGroup>
+          {selectedProducts.map((item) => (
+            <Zoom in={item} key={item.cart_id}>
+              <ListItem
+                sx={{
+                  width: 125,
+                }}
+              >
+                <CardActionArea
+                  onClick={() => handleRemoveButton(item.cart_id)}
+                >
+                  <CardMedia
+                    component="img"
+                    height="100"
+                    image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY01o-6tSAkFdthiH6ZzRm_h5i7EH9bdCcew&s"
+                    alt={item.product_name}
+                  />
+                  <CardContent>
+                    <Typography variant="body1">{item.product_name}</Typography>
+                  </CardContent>
+                </CardActionArea>
+              </ListItem>
+            </Zoom>
+          ))}
+        </TransitionGroup>
+      </List>
     </OrderSelectContainer>
   );
 };

@@ -59,12 +59,7 @@ const OrderStartPage = () => {
       <Helmet>
         <title>Bestelling | Vwz kompas</title>
       </Helmet>
-      <Typography
-        variant="h1"
-        sx={{ fontSize: 50, marginBottom: 4, marginTop: 4 }}
-      >
-        Bestelling maken
-      </Typography>
+      <Typography variant="h1">Bestelling maken</Typography>
 
       <FormContainer>
         <form onSubmit={handleSubmit}>

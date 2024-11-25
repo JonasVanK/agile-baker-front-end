@@ -23,11 +23,6 @@ const OrderSelectContainer = styled(Box)({
   alignItems: 'center',
 });
 
-const ProductButtonContent = styled(Box)({
-  display: 'flex',
-  flexDirection: 'column',
-});
-
 const OrderSelectPage = () => {
   const [products, setProducts] = useState([]);
   const [selectedProducts, setSelectedProducts] = useState([]);

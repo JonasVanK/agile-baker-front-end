@@ -33,6 +33,17 @@
     "lint:fix": "eslint . --ext .js,.jsx --fix",
     "lint:ci": "eslint . --ext .js,.jsx --format gitlab"
   },
+  "jest": {
+    "coverageReporters": [
+      "html",
+      "text",
+      "lcov"
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.{js,jsx}",
+      "!src/index.js"
+    ]
+  },
   "eslintConfig": {
     "extends": [
       "react-app",
@@ -53,10 +64,9 @@
   },
   "devDependencies": {
     "@babel/preset-env": "^7.26.0",
-    "@babel/preset-react": "^7.25.9",
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.0.1",
     "babel-jest": "^29.7.0",
     "eslint": "^8.57.1",
     "eslint-config-prettier": "^9.1.0",
@@ -66,6 +76,7 @@
     "eslint-plugin-prettier": "^5.2.1",
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-react-hooks": "^5.0.0",
+    "jest": "^27.5.1",
     "jest-junit": "^16.0.0"
   }
 }

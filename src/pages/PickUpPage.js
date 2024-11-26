@@ -48,7 +48,7 @@ const PickUpPage = () => {
   const refreshAccessToken = useCallback(async () => {
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/refresh-tokens`,
+        `${process.env.REACT_APP_API_URL}/refresh-token`,
         {
           method: 'POST',
           credentials: 'include',
@@ -120,7 +120,7 @@ const PickUpPage = () => {
             getOrders {
               id
               price
-              payed
+              paid
               completed
               order_date
               products {

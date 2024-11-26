@@ -100,7 +100,7 @@ const OrderSelectPage = () => {
                   component="img"
                   height="100"
                   image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY01o-6tSAkFdthiH6ZzRm_h5i7EH9bdCcew&s"
-                  alt={product.product_name}
+                  alt={'Afbeelding van het product ' + product.product_name}
                 />
                 <CardContent>
                   <Typography variant="body1">
@@ -145,7 +145,7 @@ const OrderSelectPage = () => {
                     component="img"
                     height="100"
                     image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY01o-6tSAkFdthiH6ZzRm_h5i7EH9bdCcew&s"
-                    alt={item.product_name}
+                    alt={'Afbeelding van het product ' + item.product_name}
                   />
                   <CardContent>
                     <Typography variant="body1">{item.product_name}</Typography>

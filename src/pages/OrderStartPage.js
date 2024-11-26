@@ -43,7 +43,7 @@ const OrderStartPage = () => {
       setDateError('Duid een datum aan.');
       error = true;
     } else {
-      setDateError(null);
+      setDateError('');
     }
 
     if (!error) {

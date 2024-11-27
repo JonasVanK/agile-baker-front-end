@@ -41,3 +41,4 @@ describe('App', () => {
     expect(screen.getByText(/404 Not Found/i)).toBeInTheDocument();
   });
 });
+

@@ -94,3 +94,4 @@ describe('OrderStartPage', () => {
     expect(mockNavigate).toHaveBeenCalledWith('/landing');
   });
 });
+

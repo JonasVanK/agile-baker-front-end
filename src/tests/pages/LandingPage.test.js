@@ -31,3 +31,4 @@ describe('LandingPage', () => {
     expect(mockNavigate).toHaveBeenCalledWith('/order-start');
   });
 });
+

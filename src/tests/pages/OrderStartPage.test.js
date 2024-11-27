@@ -63,3 +63,4 @@ describe('OrderStartPage', () => {
     expect(mockNavigate).toHaveBeenCalledWith('/bestelling/selecteer');
   });
 });
+

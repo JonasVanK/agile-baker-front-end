@@ -30,3 +30,4 @@ describe('Header', () => {
     expect(mockLogout).toHaveBeenCalled();
   });
 });
+

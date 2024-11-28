@@ -1,0 +1,13 @@
+Index: .env
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>REACT_APP_API_URL=\"http://localhost:3000\"
+===================================================================
+diff --git a/.env b/.env
+--- a/.env	
++++ b/.env	
+@@ -1,1 +1,1 @@
+-REACT_APP_API_URL="http://localhost:3000"
+\ No newline at end of file
++REACT_APP_API_URL="http://localhost:3001"
+\ No newline at end of file

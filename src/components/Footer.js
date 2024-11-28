@@ -1,27 +1,31 @@
 import React from 'react';
-import { Typography, Box, Link } from '@mui/material';
+import { Typography, Link, Box } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 
 const Footer = () => {
   return (
     <Box
-      sx={{
+      style={{
         backgroundColor: '#f5f5f5',
-        color: 'black',
+        color: '#000',
         textAlign: 'center',
-        py: { xs: 2, sm: 3 },
-        mt: { xs: 3, sm: 5 },
+        padding: '1rem',
+        marginTop: '2rem',
       }}
     >
-      <Typography variant="body2">
+      {/* Accessible Text */}
+      <Typography variant="body2" component="p">
         © 2024 Bakery - All Rights Reserved
       </Typography>
-      <Typography variant="body2" sx={{ mt: 1 }}>
+
+      {/* High-Contrast Accessible Link */}
+      <Typography variant="body2" component="p" sx={{ mt: 1 }}>
         <Link
-          component={RouterLink} // Use React Router link
+          component={RouterLink}
           to="/toegankelijkheidsverklaring"
-          underline="always" // Underlined to indicate it’s clickable
-          color="inherit"
+          underline="always"
+          color="secondary"
+          aria-label="Toegankelijkheidsverklaring - Accessibility Statement"
         >
           Toegankelijkheidsverklaring
         </Link>

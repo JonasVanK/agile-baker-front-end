@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Box,
   Typography,
@@ -9,6 +9,7 @@ import {
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
+import FetchWithToken from '../components/DataBaseConnection';
 
 const PickUpContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
@@ -45,72 +46,6 @@ const PickUpPage = () => {
   const [error, setError] = useState(false);
   const navigate = useNavigate();
 
-  const refreshAccessToken = useCallback(async () => {
-    try {
-      const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/refresh-token`,
-        {
-          method: 'POST',
-          credentials: 'include',
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error('Failed to refresh token');
-      }
-
-      const { accessToken } = await response.json();
-      localStorage.setItem('accessToken', accessToken);
-      return accessToken;
-    } catch (err) {
-      console.error('Error refreshing token:', err);
-      navigate('/');
-      return null;
-    }
-  }, [navigate]);
-
-  const fetchWithToken = useCallback(
-    async (query) => {
-      try {
-        const accessToken = localStorage.getItem('accessToken');
-
-        const response = await fetch(
-          `${process.env.REACT_APP_API_URL}/graphql`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-              Authorization: `Bearer ${accessToken}`,
-            },
-            body: JSON.stringify({ query }),
-            credentials: 'include',
-          }
-        );
-
-        if (response.status === 401) {
-          const newAccessToken = await refreshAccessToken();
-          if (newAccessToken) {
-            return fetchWithToken(query);
-          } else {
-            throw new Error('Unable to refresh token');
-          }
-        }
-
-        const result = await response.json();
-        if (result.errors) {
-          throw new Error('GraphQL query failed');
-        }
-
-        return result.data;
-      } catch (err) {
-        console.error(err);
-        throw err;
-      }
-    },
-    [refreshAccessToken]
-  );
-
   useEffect(() => {
     const fetchOrdersByDate = async () => {
       try {
@@ -134,7 +69,7 @@ const PickUpPage = () => {
           }
         `;
 
-        const data = await fetchWithToken(query);
+        const data = await FetchWithToken(query);
         setOrders(data.getOrders);
         setLoading(false);
       } catch (err) {
@@ -145,7 +80,7 @@ const PickUpPage = () => {
     };
 
     fetchOrdersByDate();
-  }, [fetchWithToken]);
+  }, []);
 
   if (loading) {
     return (

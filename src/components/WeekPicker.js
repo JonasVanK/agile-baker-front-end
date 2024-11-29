@@ -54,7 +54,7 @@ const CustomWeekPicker = ({ onDaySelect }) => {
   );
 
   const handleDaySelect = (day) => {
-    setSelectedDate(day);
+    setSelectedDate(day.toISOString());
     onDaySelect(day);
   };
 

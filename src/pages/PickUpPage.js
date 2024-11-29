@@ -55,7 +55,7 @@ const PickUpPage = () => {
             getOrders {
               id
               price
-              payed
+              paid
               completed
               order_date
               products {

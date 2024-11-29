@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ThemeProvider } from '@mui/material/styles';
 import { CssBaseline } from '@mui/material';
-import { jwtDecode } from 'jwt-decode'; // Ensure this import is correct.
+import { jwtDecode } from 'jwt-decode';
 import theme from './theme';
 import Header from './components/Header';
 import Footer from './components/Footer';

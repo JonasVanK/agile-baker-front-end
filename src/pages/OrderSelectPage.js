@@ -11,7 +11,7 @@ import {
   Zoom,
 } from '@mui/material';
 import { styled } from '@mui/system';
-import FetchWithToken from '../components/DataBaseConnection';
+import { FetchWithToken } from '../services/DataBaseConnection';
 import { TransitionGroup } from 'react-transition-group';
 
 let nextId = 0;

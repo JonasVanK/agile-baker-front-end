@@ -27,7 +27,7 @@ function App() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    const token = localStorage.getItem('accessToken');
+    const token = localStorage.getItem('accessToken'); // Check for stored token
     if (token) {
       try {
         const decodedToken = jwtDecode(token);

@@ -1,5 +1,11 @@
-import React, { useState } from 'react';
-import { Box, Button, TextField, Typography } from '@mui/material';
+import React, { useState, useCallback } from 'react';
+import {
+  Box,
+  Button,
+  TextField,
+  Typography,
+  CircularProgress,
+} from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 import { jwtDecode } from 'jwt-decode';
@@ -27,44 +33,53 @@ const LoginPage = ({ onLogin }) => {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    setError('');
-    try {
-      const lowercaseUsername = name.toLowerCase(); // Ensure username is lowercase
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ username: lowercaseUsername, password }),
-      });
+  const handleLogin = useCallback(
+    async (e) => {
+      e.preventDefault();
+      setError('');
+      setLoading(true);
 
-      if (!response.ok) {
-        throw new Error('Login failed');
+      try {
+        const lowercaseUsername = name.toLowerCase();
+        const response = await fetch(`${process.env.REACT_APP_API_URL}/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ username: lowercaseUsername, password }),
+        });
+
+        if (!response.ok) {
+          throw new Error('Invalid username or password');
+        }
+
+        const { accessToken } = await response.json();
+        const decodedToken = jwtDecode(accessToken);
+
+        localStorage.setItem('accessToken', accessToken);
+
+        if (decodedToken.isAdmin) {
+          onLogin({ user: 'admin' });
+          navigate('/landing');
+        } else {
+          onLogin({ user: 'user' });
+          navigate('/landing');
+        }
+      } catch (err) {
+        setError(err.message || 'An unexpected error occurred');
+      } finally {
+        setLoading(false);
       }
-      const { accessToken } = await response.json();
-      const decodedToken = jwtDecode(accessToken);
-
-      localStorage.setItem('accessToken', accessToken);
-
-      if (decodedToken.isAdmin) {
-        onLogin({ user: 'admin' });
-        navigate('/landing');
-      } else {
-        onLogin({ user: 'user' });
-        navigate('/landing');
-      }
-    } catch (err) {
-      setError(err.message || 'Something went wrong');
-    }
-  };
+    },
+    [name, password, onLogin, navigate]
+  );
 
   return (
     <LoginContainer>
       <Helmet>
-        <title>Login | Vzw kompas</title>
+        <title>Login | Vzw Kompas</title>
       </Helmet>
       <Typography
         variant="h1"
@@ -89,7 +104,7 @@ const LoginPage = ({ onLogin }) => {
             value={name}
             onChange={(e) => setName(e.target.value)}
             color="secondary"
-            autoComplete="name"
+            autoComplete="username"
           />
           <TextField
             id="password"
@@ -101,10 +116,10 @@ const LoginPage = ({ onLogin }) => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             color="secondary"
-            autoComplete="password"
+            autoComplete="current-password"
           />
           {error && (
-            <Typography color="error" variant="body2">
+            <Typography color="error" variant="body2" role="alert">
               {error}
             </Typography>
           )}
@@ -113,8 +128,13 @@ const LoginPage = ({ onLogin }) => {
             variant="contained"
             color="secondary"
             sx={{ mt: 2 }}
+            disabled={loading}
           >
-            Log In
+            {loading ? (
+              <CircularProgress size={24} color="inherit" />
+            ) : (
+              'Log In'
+            )}
           </Button>
         </form>
       </FormContainer>

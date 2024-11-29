@@ -20,7 +20,7 @@ const theme = createTheme({
     },
   },
   typography: {
-    fontFamily: 'Roboto, Arial', // Use default fonts
+    fontFamily: 'Poppins, Arial', // Use default fonts
     h1: {
       fontSize: 50,
       marginBottom: 20,

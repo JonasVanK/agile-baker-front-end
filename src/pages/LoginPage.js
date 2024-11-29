@@ -23,7 +23,7 @@ const FormContainer = styled(Box)({
   padding: '20px',
 });
 
-const AdminLogin = ({ onLogin }) => {
+const LoginPage = ({ onLogin }) => {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -122,4 +122,4 @@ const AdminLogin = ({ onLogin }) => {
   );
 };
 
-export default AdminLogin;
+export default LoginPage;

@@ -1,10 +1,10 @@
-// src/pages/AccessibilityStatement.js
+// src/pages/AccessibilityStatementPage.js
 import React from 'react';
 import { Typography, Box, Button, Link } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 
-const AccessibilityStatement = () => {
+const AccessibilityStatementPage = () => {
   const navigate = useNavigate();
 
   return (
@@ -40,7 +40,7 @@ const AccessibilityStatement = () => {
           <Typography variant="body1" sx={{ mb: 2 }}>
             Website:{' '}
             <Link
-              href="https://www.brood.lucavandenweghe.ikdoeict.be"
+              href="https://www.bakkerij.pjotrbrunain.ikdoeict.be"
               target="_blank"
               rel="noopener noreferrer"
               color="secondary"
@@ -183,4 +183,4 @@ const AccessibilityStatement = () => {
   );
 };
 
-export default AccessibilityStatement;
+export default AccessibilityStatementPage;

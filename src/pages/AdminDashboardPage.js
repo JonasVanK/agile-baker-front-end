@@ -1,9 +1,9 @@
-// src/pages/AdminDashboard.js
+// src/pages/AdminDashboardPage.js
 import React from 'react';
 import { Box, Typography, Button } from '@mui/material';
 import { Helmet } from 'react-helmet';
 
-const AdminDashboard = () => {
+const AdminDashboardPage = () => {
   return (
     <Box sx={{ p: { xs: 2, sm: 3 } }}>
       <Helmet>
@@ -44,4 +44,4 @@ const AdminDashboard = () => {
   );
 };
 
-export default AdminDashboard;
+export default AdminDashboardPage;

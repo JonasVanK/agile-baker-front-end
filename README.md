@@ -73,9 +73,9 @@ src/
 │   ├── Footer.js          # Footer with links
 │   ├── WeekPicker.js      # Weekpicker component
 ├── pages/
-│   ├── AccessibilityStatement.js # Accessibility statement page
-│   ├── AdminDashboard.js         # Admin-specific dashboard
-│   ├── AdminLogin.js             # Login page for admins
+│   ├── AccessibilityStatementPage.js # Accessibility statement page
+│   ├── AdminDashboardPage.js         # Admin-specific dashboard
+│   ├── LoginPage.js             # Login page for admins
 │   ├── LandingPage.js            # Entry point for users
 │   ├── OrderStartPage.js         # Start a new order
 │   ├── PickUpPage.js             # Display products for pickup

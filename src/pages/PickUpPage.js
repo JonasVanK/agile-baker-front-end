@@ -9,7 +9,7 @@ import {
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
-import FetchWithToken from '../components/DataBaseConnection';
+import { FetchWithToken } from '../services/DataBaseConnection';
 
 const PickUpContainer = styled(Box)(({ theme }) => ({
   display: 'flex',

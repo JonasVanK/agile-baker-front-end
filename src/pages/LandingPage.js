@@ -5,24 +5,32 @@ import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 
-const LandingContainer = styled(Box)({
+const LandingContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
-  backgroundColor: '#ffffff',
-  justifyContent: 'center', // Align items to the top
-  // height: '100vh',
+  backgroundColor: theme.palette.background.default,
+  justifyContent: 'center',
   flexGrow: 1,
-});
+  padding: theme.spacing(2),
+}));
 
-const ActionButton = styled(Button)(() => ({
+const ActionButton = styled(Button)(({ theme }) => ({
   flexGrow: 1,
   width: '75%',
-  fontSize: '2rem',
+  fontSize: theme.typography.h6.fontSize,
 }));
 
 const LandingPage = () => {
   const navigate = useNavigate();
+
+  const handleNavigation = (path) => {
+    try {
+      navigate(path);
+    } catch (err) {
+      console.error(`Navigation to ${path} failed:`, err);
+    }
+  };
 
   return (
     <LandingContainer>
@@ -39,28 +47,32 @@ const LandingPage = () => {
           sx={{
             mb: 4,
             fontSize: { xs: '2rem', sm: '3rem' }, // Adjust font size for different screen sizes
+            textAlign: 'center',
           }}
         >
-          Home
+          Welcome to <span style={{ color: '#6200ee' }}>Vzw Kompas</span>
         </Typography>
         <ActionButton
-          onClick={() => navigate('/afhalen')}
+          onClick={() => handleNavigation('/afhalen')}
           variant="contained"
           color="secondary"
+          aria-label="Go to Pick-Up Orders page"
         >
           Afhalen
         </ActionButton>
         <ActionButton
-          onClick={() => navigate('/bestelling')}
+          onClick={() => handleNavigation('/bestelling')}
           variant="contained"
           color="secondary"
+          aria-label="Go to Create Order page"
         >
           Bestelling
         </ActionButton>
         <ActionButton
-          onClick={() => navigate('/overzicht')}
+          onClick={() => handleNavigation('/overzicht')}
           variant="contained"
           color="secondary"
+          aria-label="Go to Overview page"
         >
           Overzicht
         </ActionButton>

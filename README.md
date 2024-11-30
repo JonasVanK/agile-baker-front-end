@@ -72,6 +72,8 @@ src/
 │   ├── Header.js          # Header with navigation
 │   ├── Footer.js          # Footer with links
 │   ├── WeekPicker.js      # Weekpicker component
+│   ├── ProductCard.js      # Product card component
+│   ├── CashierCard.js      # Cashier card component
 ├── services/
 │   ├── DataBaseConnection.js    # GraphQL client setup
 ├── pages/
@@ -82,6 +84,7 @@ src/
 │   ├── OrderStartPage.js              # Start a new order
 │   ├── OrderSelectPage.js             # Select products for order
 │   ├── PickUpPage.js                  # Display products for pickup
+│   ├── OrderCashierPage               # Display products for pickup
 ├── App.js                # Main application component
 ├── App.css               # Global styles
 ├── index.js              # Entry point for React
@@ -126,6 +129,10 @@ query {
 7. __OrderSelectPage__
     - __Path__: ```/order-select```
     - Displays available products for selection.
+8. __OrderCashierPage__
+    - __Path__: ```/order-cashier```
+    - Displays available products for selection.
+    - __GraphQL Query
 
 ### Components
 
@@ -138,6 +145,13 @@ query {
 3. __WeekPicker__
     - __Location__: ```components/WeekPicker.js```
     - Component to select a week for product pickup.
+4. __ProductCard__
+    - __Location__: ```components/ProductCard.js```
+    - Card component to display product details.
+5. __CashierCard__
+    - __Location__: ```components/CashierCard.js```
+    - Card component to display product details.
+
 
 ### Services
 

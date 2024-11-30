@@ -36,9 +36,6 @@ export const FetchWithToken = async (query, additionalHeaders = {}) => {
     }
 
     let accessToken = localStorage.getItem('accessToken');
-    if (!accessToken) {
-      console.warn('Access token not found in local storage');
-    }
 
     const response = await fetch(`${apiUrl}/graphql`, {
       method: 'POST',

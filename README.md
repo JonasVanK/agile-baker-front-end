@@ -54,7 +54,7 @@ REACT_APP_GRAPHQL_ENDPOINT=/graphql
 
 3. **Start the application:**:  
 ```bash
-npm start
+npm run start
 ```
 
 ## Environment Variables
@@ -176,7 +176,7 @@ fix: resolve login redirection issue
 ```
 4. Running the Application:
 ```bash
-npm start
+npm run start
 npm run build
  ```
    

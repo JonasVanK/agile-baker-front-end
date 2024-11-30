@@ -22,6 +22,7 @@ const AccessibilityStatement = React.lazy(
 );
 const OrderStartPage = React.lazy(() => import('./pages/OrderStartPage'));
 const OrderSelectPage = React.lazy(() => import('./pages/OrderSelectPage'));
+const OrderCashierPage = React.lazy(() => import('./pages/OrderCashierPage'));
 
 function App() {
   const [user, setUser] = useState(null);
@@ -84,6 +85,10 @@ function App() {
                     <Route
                       path="/bestelling/selecteer"
                       element={<OrderSelectPage />}
+                    />
+                    <Route
+                      path="/bestelling/kassabeheerder"
+                      element={<OrderCashierPage />}
                     />
                     {/* Admin-only route */}
                     {user === 'admin' && (

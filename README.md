@@ -72,13 +72,16 @@ src/
 │   ├── Header.js          # Header with navigation
 │   ├── Footer.js          # Footer with links
 │   ├── WeekPicker.js      # Weekpicker component
+├── services/
+│   ├── DataBaseConnection.js    # GraphQL client setup
 ├── pages/
-│   ├── AccessibilityStatementPage.js # Accessibility statement page
-│   ├── AdminDashboardPage.js         # Admin-specific dashboard
-│   ├── LoginPage.js             # Login page for admins
-│   ├── LandingPage.js            # Entry point for users
-│   ├── OrderStartPage.js         # Start a new order
-│   ├── PickUpPage.js             # Display products for pickup
+│   ├── AccessibilityStatementPage.js  # Accessibility statement page
+│   ├── AdminDashboardPage.js          # Admin-specific dashboard
+│   ├── LoginPage.js                   # Login page for admins
+│   ├── LandingPage.js                 # Entry point for users
+│   ├── OrderStartPage.js              # Start a new order
+│   ├── OrderSelectPage.js             # Select products for order
+│   ├── PickUpPage.js                  # Display products for pickup
 ├── App.js                # Main application component
 ├── App.css               # Global styles
 ├── index.js              # Entry point for React
@@ -117,6 +120,30 @@ query {
 5. __AdminDashboard__
    - __Path__: ```/admin-dashboard```
    - Provides options to manage products and view orders.
+6. __OrderStartPage__
+    - __Path__: ```/order-start```
+    - Allows users to start a new order.
+7. __OrderSelectPage__
+    - __Path__: ```/order-select```
+    - Displays available products for selection.
+
+### Components
+
+1. __Header__
+   - __Location__: ```components/Header.js```
+   - Navigation bar with links to different pages.
+2. __Footer__
+    - __Location__: ```components/Footer.js```
+    - Footer with links to social media and contact information.
+3. __WeekPicker__
+    - __Location__: ```components/WeekPicker.js```
+    - Component to select a week for product pickup.
+
+### Services
+
+1. __DataBaseConnection__
+   - __Location__: ```services/DataBaseConnection.js```
+   - GraphQL client setup with Apollo Client.
 
 ## Development Workflow
 1. Linting and Formatting:

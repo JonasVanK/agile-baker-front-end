@@ -54,7 +54,7 @@ const AccessibilityStatementPage = () => {
               rel="noopener noreferrer"
               color="secondary"
             >
-              https://www.brood.lucavandenweghe.ikdoeict.be
+              https://www.bakkerij.pjotrbrunain.ikdoeict.be
             </Link>
           </Typography>
         </ListItem>

@@ -123,7 +123,6 @@ const OrderSelectPage = () => {
   };
 
   const handleReady = () => {
-    console.log('Selected products:', selectedProducts);
     navigate('/bestelling/kassabeheerder');
   };
 

@@ -11,10 +11,11 @@ const Header = ({ user, onLogout }) => {
   };
 
   return (
-    <nav>
+    <nav aria-label="Main Navigation">
       {/* Skip link for accessibility */}
       <Link
         href="#main-content"
+        role="button"
         sx={{
           position: 'absolute',
           top: '-40px',
@@ -23,20 +24,20 @@ const Header = ({ user, onLogout }) => {
           color: '#6200ee',
           padding: '8px 12px',
           zIndex: 1000,
-          border: '2px solid transparent', // Default border to avoid layout shifts
+          border: '2px solid transparent',
           borderRadius: '4px',
           transition: 'top 0.3s, border-color 0.3s',
           '&:focus': {
-            top: '10px', // Bring into view when focused
-            borderColor: '#6200ee', // Highlight border
-            outline: 'none', // Remove default browser outline
+            top: '10px',
+            borderColor: '#6200ee',
+            outline: 'none',
           },
         }}
       >
         Skip to main content
       </Link>
 
-      <AppBar position="static">
+      <AppBar position="static" sx={{ ariaLabel: 'Header navigation bar' }}>
         <Toolbar
           sx={{
             flexDirection: { xs: 'column', sm: 'row' },
@@ -49,6 +50,9 @@ const Header = ({ user, onLogout }) => {
               component="img"
               src="/images/Logo-main.png"
               alt="Bakery Logo"
+              tabIndex="0"
+              role="link"
+              aria-label="Go to home page"
               sx={{
                 height: { xs: 40, sm: 50 }, // Adjusts logo height for responsiveness
                 width: 'auto',
@@ -57,6 +61,9 @@ const Header = ({ user, onLogout }) => {
                 mb: { xs: 1, sm: 0 },
               }}
               onClick={() => navigate('/')} // Navigate to home on click
+              onKeyPress={(e) => {
+                if (e.key === 'Enter') navigate('/');
+              }}
             />
           </Box>
 
@@ -73,6 +80,7 @@ const Header = ({ user, onLogout }) => {
                   color="inherit"
                   onClick={() => navigate('/admin-dashboard')}
                   sx={{ my: { xs: 1, sm: 0 }, mx: { sm: 1 } }}
+                  aria-label="Go to Admin Dashboard"
                 >
                   Admin Dashboard
                 </Button>
@@ -81,6 +89,7 @@ const Header = ({ user, onLogout }) => {
                 color="inherit"
                 onClick={handleLogoutClick}
                 sx={{ my: { xs: 1, sm: 0 } }}
+                aria-label="Logout"
               >
                 Logout
               </Button>

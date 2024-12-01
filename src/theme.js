@@ -15,9 +15,22 @@ const theme = createTheme({
     black: {
       main: '#000000',
     },
+    error: {
+      main: '#f44336',
+    },
   },
   typography: {
-    fontFamily: 'Roboto, Arial', // Use default fonts
+    fontFamily: 'Poppins, Arial', // Use default fonts
+    h1: {
+      fontSize: 50,
+      marginBottom: 20,
+      marginTop: 20,
+    },
+    h2: {
+      fontSize: 30,
+      marginBottom: 4,
+      marginTop: 4,
+    },
   },
 });
 

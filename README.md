@@ -54,7 +54,7 @@ REACT_APP_GRAPHQL_ENDPOINT=/graphql
 
 3. **Start the application:**:  
 ```bash
-npm start
+npm run start
 ```
 
 ## Environment Variables
@@ -72,13 +72,19 @@ src/
 │   ├── Header.js          # Header with navigation
 │   ├── Footer.js          # Footer with links
 │   ├── WeekPicker.js      # Weekpicker component
+│   ├── ProductCard.js      # Product card component
+│   ├── CashierCard.js      # Cashier card component
+├── services/
+│   ├── DataBaseConnection.js    # GraphQL client setup
 ├── pages/
-│   ├── AccessibilityStatement.js # Accessibility statement page
-│   ├── AdminDashboard.js         # Admin-specific dashboard
-│   ├── AdminLogin.js             # Login page for admins
-│   ├── LandingPage.js            # Entry point for users
-│   ├── OrderStartPage.js         # Start a new order
-│   ├── PickUpPage.js             # Display products for pickup
+│   ├── AccessibilityStatementPage.js  # Accessibility statement page
+│   ├── AdminDashboardPage.js          # Admin-specific dashboard
+│   ├── LoginPage.js                   # Login page for admins
+│   ├── LandingPage.js                 # Entry point for users
+│   ├── OrderStartPage.js              # Start a new order
+│   ├── OrderSelectPage.js             # Select products for order
+│   ├── PickUpPage.js                  # Display products for pickup
+│   ├── OrderCashierPage               # Display products for pickup
 ├── App.js                # Main application component
 ├── App.css               # Global styles
 ├── index.js              # Entry point for React
@@ -117,6 +123,41 @@ query {
 5. __AdminDashboard__
    - __Path__: ```/admin-dashboard```
    - Provides options to manage products and view orders.
+6. __OrderStartPage__
+    - __Path__: ```/order-start```
+    - Allows users to start a new order.
+7. __OrderSelectPage__
+    - __Path__: ```/order-select```
+    - Displays available products for selection.
+8. __OrderCashierPage__
+    - __Path__: ```/order-cashier```
+    - Displays available products for selection.
+    - __GraphQL Query
+
+### Components
+
+1. __Header__
+   - __Location__: ```components/Header.js```
+   - Navigation bar with links to different pages.
+2. __Footer__
+    - __Location__: ```components/Footer.js```
+    - Footer with links to social media and contact information.
+3. __WeekPicker__
+    - __Location__: ```components/WeekPicker.js```
+    - Component to select a week for product pickup.
+4. __ProductCard__
+    - __Location__: ```components/ProductCard.js```
+    - Card component to display product details.
+5. __CashierCard__
+    - __Location__: ```components/CashierCard.js```
+    - Card component to display product details.
+
+
+### Services
+
+1. __DataBaseConnection__
+   - __Location__: ```services/DataBaseConnection.js```
+   - GraphQL client setup with Apollo Client.
 
 ## Development Workflow
 1. Linting and Formatting:
@@ -135,7 +176,7 @@ fix: resolve login redirection issue
 ```
 4. Running the Application:
 ```bash
-npm start
+npm run start
 npm run build
  ```
    

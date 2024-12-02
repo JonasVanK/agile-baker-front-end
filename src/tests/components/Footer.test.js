@@ -21,6 +21,6 @@ describe('Footer', () => {
   it('renders all expected links', () => {
     render(<Footer />);
     const links = screen.getAllByRole('link');
-    expect(links.length).toBeGreaterThan(0); // Ensure at least one link exists
+    expect(links.length).toBeGreaterThan(0); // To ensure at least one link exists
   });
 });

@@ -1,33 +1,60 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import Header from '../../components/Header';
-import { MemoryRouter } from 'react-router-dom';
 import React from 'react';
+import { render, screen, fireEvent } from '@testing-library/react';
+import '@testing-library/jest-dom';
+import { BrowserRouter as Router } from 'react-router-dom';
+import Header from '../../components/Header';
 
 describe('Header', () => {
-  it('renders correctly with admin user', () => {
+  const mockLogout = jest.fn();
+
+  it('renders navigation links', () => {
     render(
-      <MemoryRouter>
-        <Header user="admin" onLogout={jest.fn()} />
-      </MemoryRouter>
+      <Router>
+        <Header user="admin" onLogout={mockLogout} />
+      </Router>
     );
 
-    expect(screen.getByText(/Admin Dashboard/i)).toBeInTheDocument();
-    expect(screen.getByText(/Logout/i)).toBeInTheDocument();
+    // Check for buttons with aria-labels
+    expect(
+      screen.getByRole('button', { name: /admin dashboard/i })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /logout/i })).toBeInTheDocument();
   });
 
-  it('calls logout function when Logout button is clicked', async () => {
-    const mockLogout = jest.fn();
+  it('calls logout when the logout button is clicked', () => {
     render(
-      <MemoryRouter>
+      <Router>
         <Header user="admin" onLogout={mockLogout} />
-      </MemoryRouter>
+      </Router>
     );
 
-    const logoutButton = screen.getByText(/Logout/i);
-    await userEvent.click(logoutButton);
+    const logoutButton = screen.getByRole('button', { name: /logout/i });
+    fireEvent.click(logoutButton);
 
     expect(mockLogout).toHaveBeenCalled();
   });
-});
 
+  it('shows "Admin Dashboard" for admin users', () => {
+    render(
+      <Router>
+        <Header user="admin" onLogout={mockLogout} />
+      </Router>
+    );
+
+    expect(
+      screen.getByRole('button', { name: /admin dashboard/i })
+    ).toBeInTheDocument();
+  });
+
+  it('does not show "Admin Dashboard" for regular users', () => {
+    render(
+      <Router>
+        <Header user="user" onLogout={mockLogout} />
+      </Router>
+    );
+
+    expect(
+      screen.queryByRole('button', { name: /admin dashboard/i })
+    ).not.toBeInTheDocument();
+  });
+});

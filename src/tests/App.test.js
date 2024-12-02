@@ -106,4 +106,3 @@ describe('App Component', () => {
     expect(localStorage.getItem('accessToken')).toBeNull();
   });
 });
-

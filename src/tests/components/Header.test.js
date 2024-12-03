@@ -84,7 +84,9 @@ describe('Header', () => {
       </Router>
     );
 
-    const skipLink = screen.getByRole('button', { name: /skip to main content/i });
+    const skipLink = screen.getByRole('button', {
+      name: /skip to main content/i,
+    });
     expect(skipLink).toBeInTheDocument();
     expect(skipLink).toHaveAttribute('href', '#main-content');
   });

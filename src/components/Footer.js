@@ -5,7 +5,8 @@ import { Link as RouterLink } from 'react-router-dom';
 const Footer = () => {
   return (
     <Box
-      style={{
+      // Converted to use sx instead of style
+      sx={{
         backgroundColor: '#f5f5f5',
         color: '#000',
         textAlign: 'center',

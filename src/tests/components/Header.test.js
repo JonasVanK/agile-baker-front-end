@@ -4,6 +4,12 @@ import '@testing-library/jest-dom';
 import { BrowserRouter as Router } from 'react-router-dom';
 import Header from '../../components/Header';
 
+const mockNavigate = jest.fn();
+jest.mock('react-router-dom', () => ({
+  ...jest.requireActual('react-router-dom'),
+  useNavigate: () => mockNavigate,
+}));
+
 describe('Header', () => {
   const mockLogout = jest.fn();
 
@@ -34,6 +40,19 @@ describe('Header', () => {
     expect(mockLogout).toHaveBeenCalled();
   });
 
+  it('navigates to home when the logo is clicked', () => {
+    render(
+      <Router>
+        <Header user="admin" onLogout={mockLogout} />
+      </Router>
+    );
+
+    const logo = screen.getByAltText(/bakery logo/i);
+    fireEvent.click(logo);
+
+    expect(mockNavigate).toHaveBeenCalledWith('/');
+  });
+
   it('shows "Admin Dashboard" for admin users', () => {
     render(
       <Router>
@@ -57,5 +76,16 @@ describe('Header', () => {
       screen.queryByRole('button', { name: /admin dashboard/i })
     ).not.toBeInTheDocument();
   });
-});
 
+  it('shows skip link for accessibility', () => {
+    render(
+      <Router>
+        <Header user="admin" onLogout={mockLogout} />
+      </Router>
+    );
+
+    const skipLink = screen.getByRole('button', { name: /skip to main content/i });
+    expect(skipLink).toBeInTheDocument();
+    expect(skipLink).toHaveAttribute('href', '#main-content');
+  });
+});

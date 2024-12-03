@@ -1,44 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import {
-  Box,
-  Typography,
-  Paper,
-  CircularProgress,
-  Button,
-} from '@mui/material';
-import { styled } from '@mui/system';
+import { Box, Typography, CircularProgress, Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { FetchWithToken } from '../services/DataBaseConnection';
-
-const PickUpContainer = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  justifyContent: 'center',
-  minHeight: '100vh',
-  padding: theme.spacing(2),
-  backgroundColor: theme.palette.background.default,
-}));
-
-const visuallyHidden = {
-  position: 'absolute',
-  width: '1px',
-  height: '1px',
-  overflow: 'hidden',
-  clip: 'rect(0 0 0 0)',
-  whiteSpace: 'nowrap',
-  border: 0,
-};
-
-const OrderCard = styled(Paper)(({ theme }) => ({
-  width: '100%',
-  maxWidth: '600px',
-  padding: theme.spacing(2),
-  marginBottom: theme.spacing(2),
-  display: 'flex',
-  flexDirection: 'column',
-}));
+import {
+  PickUpContainer,
+  OrderCard,
+  visuallyHidden,
+} from '../components/StyledComponents';
 
 const PickUpPage = () => {
   const [orders, setOrders] = useState([]);
@@ -49,7 +18,6 @@ const PickUpPage = () => {
   useEffect(() => {
     const fetchOrdersByDate = async () => {
       try {
-        // const today = new Date().toISOString().split('T')[0];
         const query = `
           query {
             getOrders {
@@ -68,7 +36,6 @@ const PickUpPage = () => {
             }
           }
         `;
-
         const data = await FetchWithToken(query);
         setOrders(data.getOrders);
         setLoading(false);
@@ -87,7 +54,7 @@ const PickUpPage = () => {
       <PickUpContainer>
         <CircularProgress />
         <Typography variant="h6" sx={{ mt: 2 }}>
-          Loading orders...
+          Bezig met laden van de bestellingen...
         </Typography>
       </PickUpContainer>
     );
@@ -97,7 +64,8 @@ const PickUpPage = () => {
     return (
       <PickUpContainer>
         <Typography variant="h6" color="error">
-          Failed to load orders. Please try again later.
+          Er is een fout opgetreden bij het laden van de bestellingen. Probeer
+          later opnieuw.
         </Typography>
         <Button
           variant="contained"
@@ -113,16 +81,16 @@ const PickUpPage = () => {
   return (
     <PickUpContainer>
       <Helmet>
-        <title>Afhalen | Vwz kompas</title>
+        <title>Afhalen | Vwz Kompas</title>
       </Helmet>
       <Typography
         variant="h1"
         sx={{
           mb: 4,
-          fontSize: { xs: '2rem', sm: '3rem' }, // Adjust font size for different screen sizes
+          fontSize: { xs: '2rem', sm: '3rem' },
         }}
       >
-        Orders for {new Date().toLocaleDateString()}
+        Bestellingen voor {new Date().toLocaleDateString()}
       </Typography>
       {orders.map((order) => (
         <article key={order.id}>
@@ -130,18 +98,18 @@ const PickUpPage = () => {
             <Typography
               variant="h2"
               sx={{
-                fontSize: { xs: '1.5rem', sm: '2rem' }, // Adjust font size for different screen sizes
+                fontSize: { xs: '1.5rem', sm: '2rem' },
               }}
             >
-              Order ID: {order.id}
+              Bestelling ID: {order.id}
             </Typography>
             <Typography variant="body1">
-              Total Price: ${order.price.toFixed(2)}
+              Totale Prijs: €{order.price.toFixed(2)}
             </Typography>
             <Typography variant="body1">
-              Status: {order.completed ? 'Completed' : 'Pending'}
+              Status: {order.completed ? 'Voltooid' : 'In Behandeling'}
             </Typography>
-            <Typography variant="body1">Date: {order.order_date}</Typography>
+            <Typography variant="body1">Datum: {order.order_date}</Typography>
             <Box sx={{ mt: 2 }}>
               <Typography
                 variant="h3"
@@ -149,8 +117,8 @@ const PickUpPage = () => {
                   fontSize: { xs: '1rem', sm: '1.5rem' },
                 }}
               >
-                Products
-                <span style={visuallyHidden}>for order {order.id}</span>:
+                Producten
+                <span style={visuallyHidden}>voor bestelling {order.id}</span>:
               </Typography>
               {order.products.map((product) => (
                 <Box
@@ -162,8 +130,8 @@ const PickUpPage = () => {
                   }}
                 >
                   <Typography>{product.product_name}</Typography>
-                  <Typography>${product.price.toFixed(2)}</Typography>
-                  <Typography>Amount: {product.amount}</Typography>
+                  <Typography>€{product.price.toFixed(2)}</Typography>
+                  <Typography>Aantal: {product.amount}</Typography>
                 </Box>
               ))}
             </Box>

@@ -16,10 +16,6 @@ import {
   Select,
   MenuItem,
   IconButton,
-  // Drawer,
-  // List,
-  // ListItem,
-  // ListItemText,
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { Delete, Edit } from '@mui/icons-material';
@@ -28,14 +24,6 @@ import { Helmet } from 'react-helmet';
 const DashboardContainer = styled(Box)(() => ({
   display: 'flex',
 }));
-
-// const Sidebar = styled(Drawer)(({ theme }) => ({
-//   '& .MuiDrawer-paper': {
-//     width: 240,
-//     backgroundColor: theme.palette.primary.main,
-//     color: theme.palette.primary.contrastText,
-//   },
-// }));
 
 const Content = styled(Box)(({ theme }) => ({
   flexGrow: 1,
@@ -47,7 +35,6 @@ const AdminDashboardPage = () => {
   const [newUsername, setNewUsername] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [validationErrors, setValidationErrors] = useState([]);
-  // const [selectedDifficulty, setSelectedDifficulty] = useState('');
 
   useEffect(() => {
     // Fetch users from backend (mock data for now)
@@ -117,24 +104,6 @@ const AdminDashboardPage = () => {
       <Helmet>
         <title>Dashboard | Vzw Kompas</title>
       </Helmet>
-
-      {/* Sidebar */}
-      {/*<Sidebar variant="permanent">*/}
-      {/*  <List>*/}
-      {/*    <ListItem button>*/}
-      {/*      <ListItemText primary="Dashboard" />*/}
-      {/*    </ListItem>*/}
-      {/*    <ListItem button>*/}
-      {/*      <ListItemText primary="Manage Users" />*/}
-      {/*    </ListItem>*/}
-      {/*    <ListItem button>*/}
-      {/*      <ListItemText primary="Orders" />*/}
-      {/*    </ListItem>*/}
-      {/*    <ListItem button>*/}
-      {/*      <ListItemText primary="Settings" />*/}
-      {/*    </ListItem>*/}
-      {/*  </List>*/}
-      {/*</Sidebar>*/}
 
       {/* Main Content */}
       <Content>

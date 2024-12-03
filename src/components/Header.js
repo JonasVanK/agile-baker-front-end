@@ -1,6 +1,25 @@
 import React from 'react';
 import { AppBar, Toolbar, Button, Box, Link } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { styled } from '@mui/material/styles';
+
+const SkipLink = styled(Link)(({ theme }) => ({
+  position: 'absolute',
+  top: '-40px',
+  left: '10px',
+  backgroundColor: theme.palette.secondary.main, // Use theme for background color
+  color: theme.palette.primary.main, // Use theme for primary color
+  padding: '8px 12px',
+  zIndex: 1000,
+  border: '2px solid transparent',
+  borderRadius: '4px',
+  transition: 'top 0.3s, border-color 0.3s',
+  '&:focus': {
+    top: '10px',
+    borderColor: theme.palette.primary.main, // Use theme for focused border
+    outline: 'none',
+  },
+}));
 
 const Header = ({ user, onLogout }) => {
   const navigate = useNavigate();
@@ -13,29 +32,9 @@ const Header = ({ user, onLogout }) => {
   return (
     <nav aria-label="Main Navigation">
       {/* Skip link for accessibility */}
-      <Link
-        href="#main-content"
-        role="button"
-        sx={{
-          position: 'absolute',
-          top: '-40px',
-          left: '10px',
-          backgroundColor: 'white',
-          color: '#6200ee',
-          padding: '8px 12px',
-          zIndex: 1000,
-          border: '2px solid transparent',
-          borderRadius: '4px',
-          transition: 'top 0.3s, border-color 0.3s',
-          '&:focus': {
-            top: '10px',
-            borderColor: '#6200ee',
-            outline: 'none',
-          },
-        }}
-      >
+      <SkipLink href="#main-content" role="button">
         Skip to main content
-      </Link>
+      </SkipLink>
 
       <AppBar position="static" sx={{ ariaLabel: 'Header navigation bar' }}>
         <Toolbar

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Box,
   CardActionArea,
@@ -10,8 +10,8 @@ import {
   Button,
 } from '@mui/material';
 import { styled } from '@mui/system';
-import { FetchWithToken } from '../services/DataBaseConnection';
 import { useNavigate } from 'react-router-dom';
+import useFetchProducts from '../hooks/useFetchProducts'; // Custom hook abstraction for data fetching
 
 // Bread images from public folder
 const BREAD_IMAGES = [
@@ -63,42 +63,8 @@ const ProductCard = styled(CardActionArea)(({ theme }) => ({
 
 const OrderSelectPage = () => {
   const navigate = useNavigate();
-  const [products, setProducts] = useState([]);
   const [selectedProducts, setSelectedProducts] = useState({});
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    const fetchProductsByDayOfWeek = async () => {
-      try {
-        const query = `
-          query {
-            getProductsByDayOfWeek(day_of_week: "monday") {
-              id
-              product_name
-              price
-              day_of_week
-            }
-          }
-        `;
-        const data = await FetchWithToken(query);
-        const productsWithImages = data.getProductsByDayOfWeek.map(
-          (product, index) => ({
-            ...product,
-            image: BREAD_IMAGES[index % BREAD_IMAGES.length],
-          })
-        );
-        setProducts(productsWithImages);
-        setLoading(false);
-      } catch (err) {
-        console.error(err);
-        setError(true);
-        setLoading(false);
-      }
-    };
-
-    fetchProductsByDayOfWeek();
-  }, []);
+  const { products, loading, error } = useFetchProducts('monday', BREAD_IMAGES);
 
   const handleAddProduct = (product) => {
     setSelectedProducts((prev) => ({
@@ -169,7 +135,6 @@ const OrderSelectPage = () => {
             ))}
           </ProductGrid>
 
-          {/* Selected products section */}
           <SelectedProductsContainer>
             <Typography variant="h2" align="center">
               Geselecteerde producten
@@ -184,7 +149,7 @@ const OrderSelectPage = () => {
                       justifyContent: 'center',
                       alignItems: 'center',
                       gap: 1,
-                      border: '1px solid #grey',
+                      border: '1px solid grey',
                       padding: '10px',
                       borderRadius: '8px',
                     }}
@@ -214,9 +179,6 @@ const OrderSelectPage = () => {
                           }}
                         >
                           Aantal: {product.count}
-                        </Typography>
-                        <Typography variant="caption" align="center">
-                          {/*€{(product.price * product.count).toFixed(2)}*/}
                         </Typography>
                       </CardContent>
                     </ProductCard>

@@ -1,5 +1,6 @@
 // src/components/CashierCard.js
 import React from 'react';
+import PropTypes from 'prop-types';
 import { Card, CardMedia, CardContent, Typography } from '@mui/material';
 
 const CashierCard = ({ cashier, isSelected, onSelect }) => {
@@ -30,6 +31,17 @@ const CashierCard = ({ cashier, isSelected, onSelect }) => {
       </CardContent>
     </Card>
   );
+};
+
+// Added PropTypes for type checking
+CashierCard.propTypes = {
+  cashier: PropTypes.shape({
+    first_name: PropTypes.string.isRequired,
+    last_name: PropTypes.string.isRequired,
+    image: PropTypes.string.isRequired,
+  }).isRequired,
+  isSelected: PropTypes.bool.isRequired,
+  onSelect: PropTypes.func.isRequired,
 };
 
 export default CashierCard;

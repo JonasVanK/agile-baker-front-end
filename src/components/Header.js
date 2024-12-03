@@ -7,7 +7,7 @@ const SkipLink = styled(Link)(({ theme }) => ({
   position: 'absolute',
   top: '-40px',
   left: '10px',
-  backgroundColor: theme.palette.background.paper, // Use theme for background color
+  backgroundColor: theme.palette.secondary.main, // Use theme for background color
   color: theme.palette.primary.main, // Use theme for primary color
   padding: '8px 12px',
   zIndex: 1000,

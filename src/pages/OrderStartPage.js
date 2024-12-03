@@ -3,7 +3,7 @@ import { Box, Button, TextField, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { styled } from '@mui/system';
 import CustomWeekPicker from '../components/WeekPicker';
-import { format } from 'date-fns';
+import { format, parseISO, isBefore, startOfDay } from 'date-fns';
 import { Helmet } from 'react-helmet';
 
 const OrderStartContainer = styled(Box)({
@@ -26,12 +26,13 @@ const OrderStartPage = () => {
   const [name, setName] = useState('');
   const [nameError, setNameError] = useState('');
   const [date, setDate] = useState(null);
-  const [day, setDay] = useState(null);
   const [dateError, setDateError] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
     let error = false;
+
+    // Validate name
     if (name === '') {
       setNameError('Vul de naam van de klant in.');
       error = true;
@@ -39,17 +40,27 @@ const OrderStartPage = () => {
       setNameError('');
     }
 
+    // Validate date
     if (date === null) {
       setDateError('Duid een datum aan.');
       error = true;
     } else {
-      setDateError('');
+      const selectedDate = parseISO(date);
+      const today = startOfDay(new Date());
+      if (isBefore(selectedDate, today)) {
+        setDateError('Je kunt geen bestelling plaatsen in het verleden.');
+        error = true;
+      } else {
+        setDateError('');
+      }
     }
 
     if (!error) {
+      // Save name and date in localStorage
+      const isoDate = format(new Date(date), 'yyyy-MM-dd');
       localStorage.setItem('name', name);
-      localStorage.setItem('date', date);
-      localStorage.setItem('day', day);
+      localStorage.setItem('date', isoDate);
+
       navigate('/bestelling/selecteer');
     }
   };
@@ -79,8 +90,7 @@ const OrderStartPage = () => {
           />
           <CustomWeekPicker
             onDaySelect={(day) => {
-              setDate(format(new Date(day), 'dd/MM/yyyy'));
-              setDay(format(new Date(day), 'eeee'));
+              setDate(format(new Date(day), 'yyyy-MM-dd')); // Store ISO date
             }}
           />
           <Typography color="error">{dateError}</Typography>

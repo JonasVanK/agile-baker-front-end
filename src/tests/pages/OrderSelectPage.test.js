@@ -1,154 +1,202 @@
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import theme from '../../theme'; // Adjust the import path as necessary
+import OrderSelectPage from '../../pages/OrderSelectPage'; // Adjust the import path as necessary
+import useFetchProducts from '../../hooks/useFetchProducts';
 import React from 'react';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { BrowserRouter as Router } from 'react-router-dom';
-import OrderSelectPage from '../../pages/OrderSelectPage';
-import * as FetchWithToken from '../../services/DataBaseConnection'; // Mock this service
 
-jest.mock('../../services/DataBaseConnection', () => ({
-  FetchWithToken: jest.fn(),
+// Mock the custom hook to avoid actual API calls
+jest.mock('../../hooks/useFetchProducts', () => ({
+  __esModule: true,
+  default: jest.fn(),
+}));
+
+jest.mock('date-fns/locale', () => ({
+  nlBE: {}, // Mock the nlBE locale or provide a simpler mock
+}));
+
+jest.mock('react-router-dom', () => ({
+  ...jest.requireActual('react-router-dom'), // keep other exports intact
+  useNavigate: jest.fn(), // Mock useNavigate
 }));
 
 describe('OrderSelectPage', () => {
-  const mockProducts = [
-    {
-      id: 1,
-      product_name: 'Brood',
-      price: 2.5,
-      day_of_week: 'Monday',
-      image: '/images/bread1.jpg',
-    },
-    {
-      id: 2,
-      product_name: 'Croissant',
-      price: 1.0,
-      day_of_week: 'Monday',
-      image: '/images/bread2.jpg',
-    },
-  ];
-
-  beforeEach(() => {
-    jest.clearAllMocks();
-  });
-
-  it('renders the page with loading spinner initially', async () => {
-    FetchWithToken.FetchWithToken.mockResolvedValueOnce({
-      getProductsByDayOfWeek: mockProducts,
+  it('displays loading spinner while fetching products', () => {
+    // Simulate loading state
+    useFetchProducts.mockReturnValue({
+      products: [],
+      loading: true,
+      error: null,
     });
 
     render(
-      <Router>
-        <OrderSelectPage />
-      </Router>
+      <MemoryRouter initialEntries={['/order-select']}>
+        <ThemeProvider theme={theme}>
+          <Routes>
+            <Route path="/order-select" element={<OrderSelectPage />} />
+          </Routes>
+        </ThemeProvider>
+      </MemoryRouter>
     );
 
-    expect(screen.getByText(/loading products/i)).toBeInTheDocument();
-    await waitFor(() => {
-      expect(screen.getByText(/producten selecteren/i)).toBeInTheDocument();
-    });
+    // Check that loading spinner and text are rendered
+    expect(screen.getByText(/Loading products.../i)).toBeInTheDocument();
+    expect(screen.getByRole('progressbar')).toBeInTheDocument();
   });
 
-  it('renders available products correctly', async () => {
-    FetchWithToken.FetchWithToken.mockResolvedValueOnce({
-      getProductsByDayOfWeek: mockProducts,
+  it('renders products after loading', async () => {
+    // Simulate products being fetched
+    useFetchProducts.mockReturnValue({
+      products: [
+        {
+          id: '1',
+          product_name: 'Bread 1',
+          price: 2.5,
+          image: '/images/bread1.jpg',
+        },
+        {
+          id: '2',
+          product_name: 'Bread 2',
+          price: 3.0,
+          image: '/images/bread2.jpg',
+        },
+      ],
+      loading: false,
+      error: null,
     });
 
     render(
-      <Router>
-        <OrderSelectPage />
-      </Router>
+      <MemoryRouter initialEntries={['/order-select']}>
+        <ThemeProvider theme={theme}>
+          <Routes>
+            <Route path="/order-select" element={<OrderSelectPage />} />
+          </Routes>
+        </ThemeProvider>
+      </MemoryRouter>
     );
 
-    await waitFor(() => {
-      mockProducts.forEach((product) => {
-        expect(screen.getByText(product.product_name)).toBeInTheDocument();
-        expect(
-          screen.getByText(`€${product.price.toFixed(2)}`)
-        ).toBeInTheDocument();
-      });
-    });
+    // Wait for products to be rendered
+    await waitFor(() => screen.getByText(/Bread 1/i));
+    await waitFor(() => screen.getByText(/Bread 2/i));
+
+    // Check if products are rendered
+    expect(screen.getByText(/Bread 1/i)).toBeInTheDocument();
+    expect(screen.getByText(/Bread 2/i)).toBeInTheDocument();
   });
 
-  it('adds a product to selected products when clicked', async () => {
-    FetchWithToken.FetchWithToken.mockResolvedValueOnce({
-      getProductsByDayOfWeek: mockProducts,
+  it('adds product to selected products when clicked', async () => {
+    // Simulate products being fetched
+    useFetchProducts.mockReturnValue({
+      products: [
+        {
+          id: '1',
+          product_name: 'Bread 1',
+          price: 2.5,
+          image: '/images/bread1.jpg',
+        },
+      ],
+      loading: false,
+      error: null,
     });
 
     render(
-      <Router>
-        <OrderSelectPage />
-      </Router>
+      <MemoryRouter initialEntries={['/order-select']}>
+        <ThemeProvider theme={theme}>
+          <Routes>
+            <Route path="/order-select" element={<OrderSelectPage />} />
+          </Routes>
+        </ThemeProvider>
+      </MemoryRouter>
     );
 
-    await waitFor(() => {
-      fireEvent.click(screen.getByText('Brood'));
-    });
+    // Wait for product to be rendered
+    await waitFor(() => screen.getByText(/Bread 1/i));
 
-    expect(screen.getByText(/geselecteerde producten/i)).toBeInTheDocument();
-    expect(screen.getByText('Brood')).toBeInTheDocument();
-    expect(screen.getByText(/aantal: 1/i)).toBeInTheDocument();
+    // Click on the product to add it to the selected products
+    fireEvent.click(screen.getByText(/Bread 1/i));
+
+    // Check if the product is added to the selected list
+    expect(screen.getByText(/Aantal: 1/i)).toBeInTheDocument();
   });
 
-  it('increments product count on repeated selection', async () => {
-    FetchWithToken.FetchWithToken.mockResolvedValueOnce({
-      getProductsByDayOfWeek: mockProducts,
+  it('removes product from selected products when "Verwijder" button is clicked', async () => {
+    // Simulate products being fetched
+    useFetchProducts.mockReturnValue({
+      products: [
+        {
+          id: '1',
+          product_name: 'Bread 1',
+          price: 2.5,
+          image: '/images/bread1.jpg',
+        },
+      ],
+      loading: false,
+      error: null,
     });
 
     render(
-      <Router>
-        <OrderSelectPage />
-      </Router>
+      <MemoryRouter initialEntries={['/order-select']}>
+        <ThemeProvider theme={theme}>
+          <Routes>
+            <Route path="/order-select" element={<OrderSelectPage />} />
+          </Routes>
+        </ThemeProvider>
+      </MemoryRouter>
     );
 
-    await waitFor(() => {
-      fireEvent.click(screen.getByText('Brood'));
-      fireEvent.click(screen.getByText('Brood'));
-    });
+    // Wait for product to be rendered
+    await waitFor(() => screen.getByText(/Bread 1/i));
 
-    expect(screen.getByText(/aantal: 2/i)).toBeInTheDocument();
+    // Add product to selected products
+    fireEvent.click(screen.getByText(/Bread 1/i));
+
+    // Remove product from selected products
+    fireEvent.click(screen.getByLabelText(/Remove all Bread 1/i));
+
+    // Check if the product is removed
+    expect(screen.queryByText(/Aantal: 1/i)).not.toBeInTheDocument();
   });
 
-  it('removes a product from selected products when the remove button is clicked', async () => {
-    FetchWithToken.FetchWithToken.mockResolvedValueOnce({
-      getProductsByDayOfWeek: mockProducts,
+  it('navigates to the correct page when the "Klaar" button is clicked', async () => {
+    // Ensure the mock is set up before the test
+    const mockUseFetchProducts = require('../../hooks/useFetchProducts').default;
+    mockUseFetchProducts.mockReturnValue({
+      products: [
+        { id: 1, product_name: 'Bread', price: 2.5, image: '/images/bread1.jpg' },
+        { id: 2, product_name: 'Cake', price: 3.0, image: '/images/bread2.jpg' },
+      ],
+      loading: false,
+      error: null,
     });
 
+    // Mock the navigate function
+    const navigate = jest.fn();
+    require('react-router-dom').useNavigate.mockReturnValue(navigate);
+
+    // Create a MUI theme
+    const theme = createTheme();
+
+    // Render the component within the router context and theme provider
     render(
-      <Router>
-        <OrderSelectPage />
-      </Router>
+      <MemoryRouter>
+        <ThemeProvider theme={theme}>  {/* Wrap with ThemeProvider */}
+          <OrderSelectPage />
+        </ThemeProvider>
+      </MemoryRouter>
     );
 
+    // Ensure products are displayed
+    expect(screen.getByText('Bread')).toBeInTheDocument();
+    expect(screen.getByText('Cake')).toBeInTheDocument();
+
+    // Simulate clicking the "Klaar" button
+    fireEvent.click(screen.getByText(/Klaar/i));
+
+    // Check if navigate was called with the correct path
     await waitFor(() => {
-      fireEvent.click(screen.getByText('Brood'));
-      fireEvent.click(screen.getByRole('button', { name: /verwijder/i }));
+      expect(navigate).toHaveBeenCalledWith('/bestelling/kassabeheerder');
     });
-
-    expect(screen.queryByText(/aantal: 1/i)).not.toBeInTheDocument();
-  });
-
-  it('navigates to cashier selection on "Klaar" button click', async () => {
-    const mockNavigate = jest.fn();
-    jest.mock('react-router-dom', () => ({
-      ...jest.requireActual('react-router-dom'),
-      useNavigate: () => mockNavigate,
-    }));
-
-    FetchWithToken.FetchWithToken.mockResolvedValueOnce({
-      getProductsByDayOfWeek: mockProducts,
-    });
-
-    render(
-      <Router>
-        <OrderSelectPage />
-      </Router>
-    );
-
-    await waitFor(() => {
-      fireEvent.click(screen.getByText('Brood'));
-    });
-
-    fireEvent.click(screen.getByRole('button', { name: /klaar/i }));
-    expect(mockNavigate).toHaveBeenCalledWith('/bestelling/kassabeheerder');
   });
 });

@@ -1,96 +1,158 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import '@testing-library/jest-dom';
-import { BrowserRouter as Router } from 'react-router-dom';
+import { MemoryRouter, Router } from 'react-router-dom';
+import { createMemoryHistory } from 'history';
 import OrderStartPage from '../../pages/OrderStartPage';
+import WeekPicker from '../../components/WeekPicker';
+import '@testing-library/jest-dom';
+
+// Mock localStorage
+// const localStorageMock = (() => {
+//   let store = {};
+//   return {
+//     getItem: jest.fn((key) => store[key] || null),
+//     setItem: jest.fn((key, value) => {
+//       store[key] = value.toString();
+//     }),
+//     clear: jest.fn(() => {
+//       store = {};
+//     }),
+//   };
+// })();
+// Object.defineProperty(window, 'localStorage', { value: localStorageMock });
+
+const localStorageMock = {
+  setItem: jest.fn(),
+  getItem: jest.fn(),
+  clear: jest.fn(),
+};
+
+// Mock CustomWeekPicker component
+jest.mock('../../components/WeekPicker', () => {
+  return function MockWeekPicker({ onDaySelect }) {
+    return (
+      <button
+        data-testid="week-picker"
+        onClick={() => onDaySelect('2024-12-10')} // Pass a future date
+      >
+        Pick a date
+      </button>
+    );
+  };
+});
 
 describe('OrderStartPage', () => {
-  it('renders the page with input fields and buttons', () => {
+  beforeEach(() => {
+    Object.defineProperty(window, 'localStorage', { value: localStorageMock });
+    jest.clearAllMocks();
+  });
+
+  it('renders all elements correctly', () => {
     render(
-      <Router>
+      <MemoryRouter>
         <OrderStartPage />
-      </Router>
+      </MemoryRouter>
     );
 
     expect(screen.getByText(/Bestelling maken/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Naam klant/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /klaar/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /terug/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Klaar/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Terug/i })).toBeInTheDocument();
   });
 
-  it('shows an error if the name field is empty and submit is clicked', async () => {
+  it('shows validation errors on empty submission', () => {
     render(
-      <Router>
+      <MemoryRouter>
         <OrderStartPage />
-      </Router>
+      </MemoryRouter>
     );
 
-    fireEvent.click(screen.getByRole('button', { name: /klaar/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Klaar/i }));
+
     expect(
-      await screen.findByText(/vul de naam van de klant in/i)
+      screen.getByText(/Vul de naam van de klant in./i)
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Duid een datum aan./i)).toBeInTheDocument();
+  });
+
+  it('shows an error when a past date is selected', () => {
+    jest.useFakeTimers().setSystemTime(new Date('2024-12-15').getTime()); // Set "today" for the test
+    render(
+      <MemoryRouter>
+        <OrderStartPage />
+      </MemoryRouter>
+    );
+
+    // Simulate name input
+    fireEvent.change(screen.getByLabelText(/Naam klant/i), {
+      target: { value: 'Test Name' },
+    });
+
+    // Simulate past date selection
+    fireEvent.click(screen.getByTestId('week-picker'));
+    fireEvent.change(screen.getByLabelText(/Naam klant/i), {
+      target: { value: '2023-12-01' },
+    }); // ISO past date
+
+    fireEvent.click(screen.getByRole('button', { name: /Klaar/i }));
+
+    expect(
+      screen.getByText(/Je kunt geen bestelling plaatsen in het verleden./i)
     ).toBeInTheDocument();
   });
 
-  it('shows an error if no date is selected and submit is clicked', async () => {
+  it('saves data and navigates on successful submission', async () => {
+    const history = createMemoryHistory();
+
+    // Render the component with router
     render(
-      <Router>
+      <Router location={history.location} navigator={history}>
         <OrderStartPage />
       </Router>
     );
 
+    // Simulate user entering a name in the input field
     fireEvent.change(screen.getByLabelText(/Naam klant/i), {
-      target: { value: 'John Doe' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: /klaar/i }));
-
-    expect(await screen.findByText(/duid een datum aan/i)).toBeInTheDocument();
-  });
-
-  it('stores name and date in localStorage and navigates when valid', async () => {
-    const mockNavigate = jest.fn();
-    jest.mock('react-router-dom', () => ({
-      ...jest.requireActual('react-router-dom'),
-      useNavigate: () => mockNavigate,
-    }));
-
-    render(
-      <Router>
-        <OrderStartPage />
-      </Router>
-    );
-
-    fireEvent.change(screen.getByLabelText(/Naam klant/i), {
-      target: { value: 'Jane Doe' },
+      target: { value: 'Test Name' },
     });
 
-    // Simulate picking a day
-    fireEvent.click(screen.getByText('Woensdag'));
+    // Mock date picker (simulating user selecting a future date)
+    fireEvent.click(screen.getByTestId('week-picker')); // this should trigger the date selection
 
-    fireEvent.click(screen.getByRole('button', { name: /klaar/i }));
+    // Simulate clicking on the 'Klaar' button to submit the form
+    fireEvent.click(screen.getByRole('button', { name: /Klaar/i }));
 
+    // Wait for async actions to complete and check that the form data is saved to localStorage
     await waitFor(() => {
-      expect(localStorage.getItem('name')).toBe('Jane Doe');
-      expect(localStorage.getItem('date')).toBeDefined(); // Ensures a date is set
-      expect(localStorage.getItem('day')).toBeDefined(); // Ensures the day is set
+      // Assert that localStorage.setItem was called with the expected values
+      expect(localStorageMock.setItem).toHaveBeenCalledWith(
+        'name',
+        'Test Name'
+      );
+      expect(localStorageMock.setItem).toHaveBeenCalledWith(
+        'date',
+        expect.any(String)
+      ); // Check that the date is stored
+      expect(localStorageMock.setItem).toHaveBeenCalledWith(
+        'day',
+        expect.any(String)
+      ); // Ensure the day is stored
     });
 
-    expect(mockNavigate).toHaveBeenCalledWith('/bestelling/selecteer');
+    // Ensure the user is redirected to the correct page after successful form submission
+    expect(history.location.pathname).toBe('/bestelling/selecteer');
   });
 
-  it('navigates back to the landing page when "Terug" is clicked', () => {
-    const mockNavigate = jest.fn();
-    jest.mock('react-router-dom', () => ({
-      ...jest.requireActual('react-router-dom'),
-      useNavigate: () => mockNavigate,
-    }));
-
+  it('navigates to /landing on "Terug" button click', () => {
+    const history = createMemoryHistory();
     render(
-      <Router>
+      <Router location={history.location} navigator={history}>
         <OrderStartPage />
       </Router>
     );
 
-    fireEvent.click(screen.getByRole('button', { name: /terug/i }));
-    expect(mockNavigate).toHaveBeenCalledWith('/landing');
+    fireEvent.click(screen.getByRole('button', { name: /Terug/i }));
+
+    expect(history.location.pathname).toBe('/landing');
   });
 });

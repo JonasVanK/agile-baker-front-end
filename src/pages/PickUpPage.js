@@ -118,7 +118,9 @@ const PickUpPage = () => {
                 }}
               >
                 Producten
-                <span style={visuallyHidden}>voor bestelling {order.id}</span>:
+                <span style={visuallyHidden}>
+                  voor bestelling {order.id}
+                </span>:
               </Typography>
               {order.products.map((product) => (
                 <Box

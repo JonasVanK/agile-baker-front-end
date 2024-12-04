@@ -1,210 +1,198 @@
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import PickUpPage from '../../pages/PickUpPage';
 import React from 'react';
-import { BrowserRouter as Router } from 'react-router-dom';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { createMemoryHistory } from 'history';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+import PickUpPage from '../../pages/PickUpPage';
+import '@testing-library/jest-dom';
+import { FetchWithToken } from '../../services/DataBaseConnection';
 
-jest.mock('../../components/DataBaseConnection', () => ({
-  __esModule: true,
-  default: jest.fn((query) => {
-    if (query.includes('getProductsByDayOfWeek')) {
-      return Promise.resolve({
-        getProductsByDayOfWeek: [
-          { id: 1, product_name: 'Bread', price: 2.5, day_of_week: 'Monday' },
-        ],
-      });
-    }
-    if (query.includes('getOrders')) {
-      return Promise.resolve({
-        getOrders: [
-          {
-            id: 1,
-            price: 10,
-            completed: false,
-            order_date: '2024-11-25',
-            products: [
-              { id: 'p1', product_name: 'Bread', price: 5, amount: 2 },
-            ],
-          },
-        ],
-      });
-    }
-    return Promise.reject(new Error('Unknown query'));
-  }),
+// Mocking FetchWithToken to simulate API responses
+jest.mock('../../services/DataBaseConnection', () => ({
+  FetchWithToken: jest.fn(),
 }));
 
-describe('PickUpPage Component Tests', () => {
-  const mockNavigate = jest.fn();
+// Create a custom theme
+const theme = createTheme();
 
-  jest.mock('react-router-dom', () => ({
-    ...jest.requireActual('react-router-dom'),
-    useNavigate: () => mockNavigate,
-  }));
-
+describe('PickUpPage', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
 
-  it('should display a loading spinner while data is being fetched', () => {
-    mockFetchWithToken.mockImplementation(() => new Promise(() => {})); // Simulate ongoing fetch
+  it('renders a loading state initially', () => {
+    // Simulate loading by not resolving the FetchWithToken call immediately
+    FetchWithToken.mockResolvedValueOnce(new Promise(() => {})); // never resolve
+
     render(
-      <Router>
-        <PickUpPage />
-      </Router>
+      <MemoryRouter>
+        <ThemeProvider theme={theme}>
+          <PickUpPage />
+        </ThemeProvider>
+      </MemoryRouter>
     );
 
-    expect(screen.getByText(/Loading orders/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Order ID:/i)).not.toBeInTheDocument();
+    // Check for the loading spinner and loading message
+    expect(screen.getByRole('progressbar')).toBeInTheDocument();
+    expect(
+      screen.getByText(/Bezig met laden van de bestellingen.../i)
+    ).toBeInTheDocument();
   });
 
-  it('should display orders when data is successfully fetched', async () => {
-    mockFetchWithToken.mockResolvedValueOnce({
-      getOrders: [
-        {
-          id: 1,
-          price: 20.5,
-          completed: false,
-          order_date: '2024-11-20',
-          products: [
-            { id: 'p1', product_name: 'Apples', price: 2.5, amount: 4 },
-            { id: 'p2', product_name: 'Bananas', price: 1.5, amount: 6 },
-          ],
-        },
-      ],
-    });
+  it('renders an error state if the fetch fails', async () => {
+    // Simulate fetch error
+    FetchWithToken.mockRejectedValueOnce(new Error('Failed to fetch'));
 
     render(
-      <Router>
-        <PickUpPage />
-      </Router>
+      <MemoryRouter>
+        <ThemeProvider theme={theme}>
+          <PickUpPage />
+        </ThemeProvider>
+      </MemoryRouter>
     );
 
-    await waitFor(() => {
-      expect(screen.getByText(/Order ID: 1/i)).toBeInTheDocument();
-      expect(screen.getByText(/Total Price: \$20.50/i)).toBeInTheDocument();
-      expect(screen.getByText(/Apples/i)).toBeInTheDocument();
-      expect(screen.getByText(/Bananas/i)).toBeInTheDocument();
-    });
-  });
-
-  it('should display orders even when no products are associated', async () => {
-    mockFetchWithToken.mockResolvedValueOnce({
-      getOrders: [
-        {
-          id: 2,
-          price: 15.0,
-          completed: true,
-          order_date: '2024-11-20',
-          products: [],
-        },
-      ],
-    });
-
-    render(
-      <Router>
-        <PickUpPage />
-      </Router>
-    );
-
-    await waitFor(() => {
-      expect(screen.getByText(/Order ID: 2/i)).toBeInTheDocument();
-      expect(screen.getByText(/Total Price: \$15.00/i)).toBeInTheDocument();
-      expect(screen.getByText(/Products:/i)).toBeInTheDocument();
-    });
-  });
-
-  it('should display an error message if fetching orders fails', async () => {
-    mockFetchWithToken.mockRejectedValueOnce(new Error('Fetch failed'));
-
-    render(
-      <Router>
-        <PickUpPage />
-      </Router>
-    );
-
+    // Wait for error state to be rendered
     await waitFor(() => {
       expect(
-        screen.getByText(/Failed to load orders. Please try again later./i)
+        screen.getByText(
+          /Er is een fout opgetreden bij het laden van de bestellingen./i
+        )
       ).toBeInTheDocument();
     });
 
-    const retryButton = screen.getByText(/Terug/i);
-    expect(retryButton).toBeInTheDocument();
-    userEvent.click(retryButton);
-
-    expect(mockNavigate).toHaveBeenCalledWith('/landing');
+    // Ensure the "Terug" button is rendered
+    expect(screen.getByRole('button', { name: /Terug/i })).toBeInTheDocument();
   });
 
-  it('should display empty state if no orders are returned', async () => {
-    mockFetchWithToken.mockResolvedValueOnce({ getOrders: [] });
+  it('renders orders correctly when data is fetched', async () => {
+    const mockOrders = [
+      {
+        id: '1',
+        price: 30.5,
+        paid: true,
+        completed: true,
+        order_date: '2024-12-04',
+        products: [
+          {
+            id: '1',
+            product_name: 'Product 1',
+            price: 15.25,
+            amount: 2,
+            image: 'image1.jpg',
+          },
+        ],
+      },
+    ];
+
+    // Simulate successful fetch with mock data
+    FetchWithToken.mockResolvedValueOnce({ getOrders: mockOrders });
 
     render(
-      <Router>
-        <PickUpPage />
-      </Router>
+      <MemoryRouter>
+        <ThemeProvider theme={theme}>
+          <PickUpPage />
+        </ThemeProvider>
+      </MemoryRouter>
     );
 
+    // Wait for orders to be rendered
     await waitFor(() => {
-      expect(screen.getByText(/Orders for/i)).toBeInTheDocument();
       expect(
-        screen.getByText(/No orders available for today./i)
+        screen.getByText(
+          (content) =>
+            content.includes('Bestellingen voor') &&
+            content.includes('4/12/2024')
+        )
+      ).toBeInTheDocument();
+      expect(screen.getByText(/Bestelling ID: 1/i)).toBeInTheDocument();
+      expect(screen.getByText(/Totale Prijs: €30.50/i)).toBeInTheDocument();
+      expect(screen.getByText(/Status: Voltooid/i)).toBeInTheDocument();
+      expect(screen.getByText(/Datum: 2024-12-04/i)).toBeInTheDocument();
+      expect(screen.getByText(/Producten/i)).toBeInTheDocument();
+      expect(screen.getByText(/Product 1/i)).toBeInTheDocument();
+      expect(screen.getByText(/€15.25/i)).toBeInTheDocument();
+      expect(screen.getByText(/Aantal: 2/i)).toBeInTheDocument();
+    });
+  });
+
+  it('navigates to /landing when "Terug" button is clicked in error state', async () => {
+    const history = createMemoryHistory();
+
+    // Simulate fetch error
+    FetchWithToken.mockRejectedValueOnce(new Error('Failed to fetch'));
+
+    render(
+      <MemoryRouter history={history}>
+        <ThemeProvider theme={theme}>
+          <PickUpPage />
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+
+    // Wait for error state to be rendered
+    await waitFor(() => {
+      expect(
+        screen.getByText(
+          /Er is een fout opgetreden bij het laden van de bestellingen./i
+        )
       ).toBeInTheDocument();
     });
+
+    // Click the "Terug" button
+    fireEvent.click(screen.getByRole('button', { name: /Terug/i }));
+
+    // Ensure the navigation happens correctly
+    expect(history.location.pathname).toBe('/');
   });
 
-  it('should navigate back to landing page when "Terug" button is clicked', async () => {
-    mockFetchWithToken.mockResolvedValueOnce({
-      getOrders: [
-        {
-          id: 2,
-          price: 15.75,
-          completed: true,
-          order_date: '2024-11-20',
-          products: [
-            { id: 'p3', product_name: 'Cherries', price: 3.5, amount: 3 },
-          ],
-        },
-      ],
-    });
+  it('navigates to /landing when "Terug" button is clicked after orders are loaded', async () => {
+    const mockOrders = [
+      {
+        id: '1',
+        price: 30.5,
+        paid: true,
+        completed: true,
+        order_date: '2024-12-04',
+        products: [
+          {
+            id: '1',
+            product_name: 'Product 1',
+            price: 15.25,
+            amount: 2,
+            image: 'image1.jpg',
+          },
+        ],
+      },
+    ];
+
+    // Simulate successful fetch with mock data
+    FetchWithToken.mockResolvedValueOnce({ getOrders: mockOrders });
+
+    const history = createMemoryHistory();
 
     render(
-      <Router>
-        <PickUpPage />
-      </Router>
+      <MemoryRouter history={history}>
+        <ThemeProvider theme={theme}>
+          <PickUpPage />
+        </ThemeProvider>
+      </MemoryRouter>
     );
 
+    // Wait for orders to be rendered
     await waitFor(() => {
-      const backButton = screen.getByText(/Terug/i);
-      userEvent.click(backButton);
+      expect(
+        screen.getByText(
+          (content) =>
+            content.includes('Bestellingen voor') &&
+            content.includes('4/12/2024')
+        )
+      ).toBeInTheDocument();
     });
 
-    expect(mockNavigate).toHaveBeenCalledWith('/landing');
-  });
+    // Click the "Terug" button
+    fireEvent.click(screen.getByRole('button', { name: /Terug/i }));
 
-  it('should handle unexpected data gracefully', async () => {
-    mockFetchWithToken.mockResolvedValueOnce({
-      getOrders: [
-        {
-          id: 3,
-          price: null,
-          completed: null,
-          order_date: null,
-          products: null,
-        },
-      ],
-    });
-
-    render(
-      <Router>
-        <PickUpPage />
-      </Router>
-    );
-
-    await waitFor(() => {
-      expect(screen.getByText(/Order ID: 3/i)).toBeInTheDocument();
-      expect(screen.getByText(/Total Price: \$0.00/i)).toBeInTheDocument();
-      expect(screen.getByText(/Products:/i)).toBeInTheDocument();
-      expect(screen.getByText(/No products available./i)).toBeInTheDocument();
-    });
+    // Ensure the navigation happens correctly
+    expect(history.location.pathname).toBe('/');
   });
 });

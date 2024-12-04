@@ -3,11 +3,8 @@ import { Box, Typography, CircularProgress, Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { FetchWithToken } from '../services/DataBaseConnection';
-import {
-  PickUpContainer,
-  OrderCard,
-  visuallyHidden,
-} from '../components/StyledComponents';
+import { PickUpContainer } from '../components/StyledComponents';
+import ProductCard from '../components/ProductCard';
 
 const PickUpPage = () => {
   const [orders, setOrders] = useState([]);
@@ -16,7 +13,7 @@ const PickUpPage = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const fetchOrdersByDate = async () => {
+    const fetchOrders = async () => {
       try {
         const query = `
           query {
@@ -30,7 +27,6 @@ const PickUpPage = () => {
                 id
                 product_name
                 price
-                image
                 amount
               }
             }
@@ -46,8 +42,12 @@ const PickUpPage = () => {
       }
     };
 
-    fetchOrdersByDate();
+    fetchOrders();
   }, []);
+
+  const handleSelect = (orderId) => {
+    console.log(`Selected order ID: ${orderId}`);
+  };
 
   if (loading) {
     return (
@@ -90,54 +90,21 @@ const PickUpPage = () => {
           fontSize: { xs: '2rem', sm: '3rem' },
         }}
       >
-        Bestellingen voor {new Date().toLocaleDateString()}
+        Bestellingen lijst
       </Typography>
-      {orders.map((order) => (
-        <article key={order.id}>
-          <OrderCard>
-            <Typography
-              variant="h2"
-              sx={{
-                fontSize: { xs: '1.5rem', sm: '2rem' },
-              }}
-            >
-              Bestelling ID: {order.id}
-            </Typography>
-            <Typography variant="body1">
-              Totale Prijs: €{order.price.toFixed(2)}
-            </Typography>
-            <Typography variant="body1">
-              Status: {order.completed ? 'Voltooid' : 'In Behandeling'}
-            </Typography>
-            <Typography variant="body1">Datum: {order.order_date}</Typography>
-            <Box sx={{ mt: 2 }}>
-              <Typography
-                variant="h3"
-                sx={{
-                  fontSize: { xs: '1rem', sm: '1.5rem' },
-                }}
-              >
-                Producten
-                <span style={visuallyHidden}>voor bestelling {order.id}</span>:
-              </Typography>
-              {order.products.map((product) => (
-                <Box
-                  key={product.id}
-                  sx={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    mb: 1,
-                  }}
-                >
-                  <Typography>{product.product_name}</Typography>
-                  <Typography>€{product.price.toFixed(2)}</Typography>
-                  <Typography>Aantal: {product.amount}</Typography>
-                </Box>
-              ))}
-            </Box>
-          </OrderCard>
-        </article>
-      ))}
+      <Box
+        sx={{
+          width: '100%',
+          maxWidth: '800px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 2,
+        }}
+      >
+        {orders.map((order) => (
+          <ProductCard key={order.id} order={order} onSelect={handleSelect} />
+        ))}
+      </Box>
       <Button
         variant="contained"
         color="secondary"

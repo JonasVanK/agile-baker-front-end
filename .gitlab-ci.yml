@@ -10,6 +10,19 @@ stages:
   - test
   - deploy-to-plesk
 
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == 'dev'
+      variables:
+        BACKEND_URL: $BACKEND_URL_DEV
+    - if: $CI_COMMIT_BRANCH == 'staging'
+      variables:
+        BACKEND_URL: $BACKEND_URL_STAGING
+    - if: $CI_COMMIT_BRANCH == 'production'
+      variables:
+        BACKEND_URL: $BACKEND_URL_PRODUCTION
+    - when: always
+        
 
 include:
   - template: Jobs/SAST.latest.gitlab-ci.yml
@@ -54,7 +67,7 @@ code_test:
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && '$CI_COMMIT_BRANCH =~ /^[0-9]+.*/'
 
-build_image:
+build_image_https:
   stage: build
   image: $DOCKER_IMAGE
   tags:
@@ -72,10 +85,27 @@ build_image:
     - cp .env.example .env
     - sed -i "s|^REACT_APP_API_URL=.*|REACT_APP_API_URL=$BACKEND_URL|" .env
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker build -t $IMAGE_NAME --build-arg BRANCH=$CI_COMMIT_BRANCH .
+    - docker build -t $IMAGE_NAME --build-arg BRANCH=$CI_COMMIT_BRANCH -f Dockerfile-HTTPS .
     - docker push  $IMAGE_NAME
   after_script:
     - rm cert.pem key.pem
+  rules:
+    - if: $CI_PIPELINE_SOURCE != 'merge_request_event' && ($CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'staging' || $CI_COMMIT_BRANCH == 'production')
+
+build_image_http:
+  stage: build
+  image: $DOCKER_IMAGE
+  tags:
+    - $RUNNER_TAG
+  services:
+    - $DOCKER_IMAGE-dind
+  before_script:
+    - cp .env.example .env
+    - sed -i "s|^REACT_APP_API_URL=.*|REACT_APP_API_URL=$BACKEND_URL|" .env
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build -t $IMAGE_NAME --build-arg BRANCH=$CI_COMMIT_BRANCH -f Dockerfile-HTTP .
+    - docker push  $IMAGE_NAME
   rules:
     - if: $CI_PIPELINE_SOURCE != 'merge_request_event' && ($CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'staging' || $CI_COMMIT_BRANCH == 'production')
 

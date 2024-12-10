@@ -194,7 +194,7 @@ const PickUpPageDetails = () => {
         <Button
           variant="contained"
           color="primary"
-          onClick={() => navigate('/PaymentMethodPage')} // Replace with the actual next page route
+          onClick={() => navigate('/bestelling/kassabeheerder')}
           sx={{
             width: '45%',
             padding: '20px 40px',

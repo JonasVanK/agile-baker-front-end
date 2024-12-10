@@ -1,7 +1,7 @@
 import { render, act } from '@testing-library/react';
-import { useState, useEffect } from 'react'; // For using hooks directly in the test
 import useFetchProducts from '../../hooks/useFetchProducts'; // Adjust the path if needed
 import { FetchWithToken } from '../../services/DataBaseConnection'; // Mock the fetch function
+import React from 'react';
 
 // Mock the FetchWithToken function to prevent actual API calls
 jest.mock('../../services/DataBaseConnection', () => ({
@@ -30,7 +30,9 @@ describe('useFetchProducts', () => {
       getProductsByDayOfWeek: [],
     });
 
-    const { getByTestId } = render(<TestComponent dayOfWeek="monday" images={[]} />);
+    const { getByTestId } = render(
+      <TestComponent dayOfWeek="monday" images={[]} />
+    );
 
     expect(getByTestId('loading').textContent).toBe('Loading...');
     expect(getByTestId('error').textContent).toBe('No Error');
@@ -40,7 +42,9 @@ describe('useFetchProducts', () => {
   it('should set error to true when fetch fails', async () => {
     FetchWithToken.mockRejectedValue(new Error('Failed to fetch'));
 
-    const { getByTestId } = render(<TestComponent dayOfWeek="monday" images={[]} />);
+    const { getByTestId } = render(
+      <TestComponent dayOfWeek="monday" images={[]} />
+    );
 
     // Wait for the next update
     await act(async () => {
@@ -63,7 +67,9 @@ describe('useFetchProducts', () => {
       getProductsByDayOfWeek: mockProducts,
     });
 
-    const { getByTestId } = render(<TestComponent dayOfWeek="monday" images={mockImages} />);
+    const { getByTestId } = render(
+      <TestComponent dayOfWeek="monday" images={mockImages} />
+    );
 
     // Wait for the next update
     await act(async () => {
@@ -138,7 +144,9 @@ describe('useFetchProducts', () => {
       getProductsByDayOfWeek: [],
     });
 
-    const { getByTestId } = render(<TestComponent dayOfWeek="monday" images={[]} />);
+    const { getByTestId } = render(
+      <TestComponent dayOfWeek="monday" images={[]} />
+    );
 
     await act(async () => {
       await Promise.resolve();

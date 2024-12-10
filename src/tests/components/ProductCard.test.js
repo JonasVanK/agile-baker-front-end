@@ -5,52 +5,40 @@ import '@testing-library/jest-dom';
 
 describe('ProductCard', () => {
   const mockProduct = {
-    id: 1,
-    product_name: 'Bread',
-    price: 2.5,
-    image: '/images/bread1.jpg',
+    product_name: 'Test Product',
+    price: 19.99,
+    image: '/test-image.jpg',
   };
 
   const mockOnAdd = jest.fn();
 
-  beforeEach(() => {
-    mockOnAdd.mockClear();
+  it('renders product image correctly', () => {
+    render(<ProductCard product={mockProduct} onAdd={mockOnAdd} />);
+    const image = screen.getByAltText(/Afbeelding van Test Product/i);
+    expect(image).toBeInTheDocument();
+    expect(image).toHaveAttribute('src', '/test-image.jpg');
   });
 
-  it('renders the product name, price, and image', () => {
+  it('displays product name and price', () => {
     render(<ProductCard product={mockProduct} onAdd={mockOnAdd} />);
-
-    // Check product name
-    expect(screen.getByText('Bread')).toBeInTheDocument();
-
-    // Check product price
-    expect(screen.getByText('€2.50')).toBeInTheDocument();
-
-    // Check product image
-    const productImage = screen.getByAltText(
-      `Afbeelding van ${mockProduct.product_name}`
-    );
-    expect(productImage).toBeInTheDocument();
-    expect(productImage).toHaveAttribute('src', '/images/bread1.jpg');
+    expect(screen.getByText('Test Product')).toBeInTheDocument();
+    expect(screen.getByText('€19.99')).toBeInTheDocument();
   });
 
-  it('calls onAdd when the card is clicked', () => {
+  it('handles onAdd function when clicked', () => {
     render(<ProductCard product={mockProduct} onAdd={mockOnAdd} />);
-
-    const card = screen.getByRole('button', { name: /add product Bread/i });
-    fireEvent.click(card);
-
+    const cardAction = screen.getByRole('button'); // CardActionArea is rendered as a button by default
+    fireEvent.click(cardAction);
     expect(mockOnAdd).toHaveBeenCalledTimes(1);
     expect(mockOnAdd).toHaveBeenCalledWith(mockProduct);
   });
 
-  it('has accessible button attributes for screen readers', () => {
+  it('has accessible elements', () => {
     render(<ProductCard product={mockProduct} onAdd={mockOnAdd} />);
-
-    const card = screen.getByRole('button', { name: /add product Bread/i });
-    expect(card).toHaveAttribute(
-      'aria-label',
-      `Add product ${mockProduct.product_name}`
-    );
+    expect(
+      screen.getByRole('img', { name: /Afbeelding van Test Product/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText('Test Product')).toBeInTheDocument();
+    expect(screen.getByText('€19.99')).toBeInTheDocument();
   });
 });

@@ -1,5 +1,5 @@
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
-import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import theme from '../../theme'; // Adjust the import path as necessary
 import OrderSelectPage from '../../pages/OrderSelectPage'; // Adjust the import path as necessary
@@ -161,11 +161,22 @@ describe('OrderSelectPage', () => {
 
   it('navigates to the correct page when the "Klaar" button is clicked', async () => {
     // Ensure the mock is set up before the test
-    const mockUseFetchProducts = require('../../hooks/useFetchProducts').default;
+    const mockUseFetchProducts =
+      require('../../hooks/useFetchProducts').default;
     mockUseFetchProducts.mockReturnValue({
       products: [
-        { id: 1, product_name: 'Bread', price: 2.5, image: '/images/bread1.jpg' },
-        { id: 2, product_name: 'Cake', price: 3.0, image: '/images/bread2.jpg' },
+        {
+          id: 1,
+          product_name: 'Bread',
+          price: 2.5,
+          image: '/images/bread1.jpg',
+        },
+        {
+          id: 2,
+          product_name: 'Cake',
+          price: 3.0,
+          image: '/images/bread2.jpg',
+        },
       ],
       loading: false,
       error: null,
@@ -181,7 +192,9 @@ describe('OrderSelectPage', () => {
     // Render the component within the router context and theme provider
     render(
       <MemoryRouter>
-        <ThemeProvider theme={theme}>  {/* Wrap with ThemeProvider */}
+        <ThemeProvider theme={theme}>
+          {' '}
+          {/* Wrap with ThemeProvider */}
           <OrderSelectPage />
         </ThemeProvider>
       </MemoryRouter>

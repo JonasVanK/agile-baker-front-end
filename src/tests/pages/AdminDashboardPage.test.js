@@ -1,64 +1,96 @@
-import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import '@testing-library/jest-dom';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import AdminDashboardPage from '../../pages/AdminDashboardPage';
+import React from 'react';
 
 describe('AdminDashboardPage', () => {
-  it('renders the dashboard title', () => {
-    render(<AdminDashboardPage />);
-    expect(
-      screen.getByRole('heading', { name: /admin dashboard/i })
-    ).toBeInTheDocument();
+  beforeEach(() => {
+    jest.clearAllMocks();
   });
 
-  it('renders the user table', () => {
+  it('renders the Admin Dashboard page correctly', () => {
     render(<AdminDashboardPage />);
-    expect(screen.getByRole('table')).toBeInTheDocument();
+
+    // Check if the page title is displayed
+    expect(screen.getByText('Admin Dashboard')).toBeInTheDocument();
+
+    // Check if the Create a New User section is present
+    expect(screen.getByText('Create a New User')).toBeInTheDocument();
   });
 
-  it('adds a new user with valid data', () => {
+  it('displays mock users in the table', async () => {
     render(<AdminDashboardPage />);
 
-    const usernameInput = screen.getByLabelText(/username/i);
-    const passwordInput = screen.getByLabelText(/password/i);
-    const createButton = screen.getByRole('button', { name: /create user/i });
-
-    fireEvent.change(usernameInput, { target: { value: 'New User' } });
-    fireEvent.change(passwordInput, { target: { value: 'password123' } });
-    fireEvent.click(createButton);
-
-    expect(screen.getByText('New User')).toBeInTheDocument();
+    // Verify that mock users are displayed
+    const rows = await screen.findAllByRole('row');
+    expect(rows).toHaveLength(4); // Includes the header row + 3 mock users
+    expect(screen.getByText('John Doe')).toBeInTheDocument();
+    expect(screen.getByText('Jane Smith')).toBeInTheDocument();
+    expect(screen.getByText('Jim Beam')).toBeInTheDocument();
   });
 
-  it('shows validation errors for invalid input', () => {
+  it('creates a new user when valid inputs are provided', async () => {
     render(<AdminDashboardPage />);
 
-    const createButton = screen.getByRole('button', { name: /create user/i });
-    fireEvent.click(createButton);
+    // Fill in the new user form
+    fireEvent.change(screen.getByLabelText('Username'), {
+      target: { value: 'New User' },
+    });
+    fireEvent.change(screen.getByLabelText('Password'), {
+      target: { value: 'password123' },
+    });
 
-    expect(screen.getByText(/username can't be empty/i)).toBeInTheDocument();
-    expect(
-      screen.getByText(/password must be at least 8 characters/i)
-    ).toBeInTheDocument();
+    // Click the Create User button
+    fireEvent.click(screen.getByText('Create User'));
+
+    // Verify that the new user is added to the table
+    await waitFor(() => {
+      expect(screen.getByText('New User')).toBeInTheDocument();
+    });
   });
 
-  it('deletes a user', () => {
+  it('shows validation errors for invalid inputs when creating a user', async () => {
     render(<AdminDashboardPage />);
 
-    const deleteButton = screen.getAllByRole('button', { name: /delete/i })[0];
-    fireEvent.click(deleteButton);
+    // Leave fields empty and click Create User
+    fireEvent.click(screen.getByText('Create User'));
 
-    expect(screen.queryByText(/john doe/i)).not.toBeInTheDocument();
+    // Verify that validation errors are displayed
+    await waitFor(() => {
+      expect(screen.getByText("Username can't be empty.")).toBeInTheDocument();
+      expect(
+        screen.getByText('Password must be at least 8 characters.')
+      ).toBeInTheDocument();
+    });
   });
 
-  it('updates user difficulty', () => {
+  it('deletes a user when the delete button is clicked', async () => {
     render(<AdminDashboardPage />);
 
-    const dropdown = screen.getAllByRole('button')[0]; // Assuming the dropdown for the first user
-    fireEvent.mouseDown(dropdown);
+    // Click delete button for the first user
+    const deleteButtons = screen.getAllByRole('button', { value: /delete/i });
+    fireEvent.click(deleteButtons[0]);
 
-    const menuItem = screen.getByRole('option', { name: /extra help/i });
+    // Verify that the user is removed from the table
+    await waitFor(() => {
+      expect(screen.queryByText('John Doe')).not.toBeInTheDocument();
+    });
+  });
+
+  it('changes user difficulty when a new value is selected', async () => {
+    render(<AdminDashboardPage />);
+
+    // Find the select for the first user
+    const selects = screen.getAllByRole('button', { value: /Green Thumb/i });
+    fireEvent.mouseDown(selects[0]); // Open the dropdown
+
+    // Select a new difficulty
+    const menuItem = screen.getByText('Extra Help');
     fireEvent.click(menuItem);
 
-    expect(screen.getByText(/extra help/i)).toBeInTheDocument();
+    // Verify that the difficulty has been updated
+    await waitFor(() => {
+      expect(screen.getByText('Extra Help')).toBeInTheDocument();
+    });
   });
 });

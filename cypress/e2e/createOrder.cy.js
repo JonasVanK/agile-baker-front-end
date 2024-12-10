@@ -16,8 +16,7 @@ describe('Happy Path 2: Go to create order page and create a new order', () => {
       .its('localStorage')
       .then((result) => {
         expect(result.getItem('name'), 'stored value').to.equal('TestUser');
-        expect(result.getItem('day'), 'stored value').to.equal('woensdag');
-        expect(result.getItem('date'), 'stored value').to.equal('04/12/2024');
+        expect(result.getItem('date'), 'stored value').to.equal('2024-12-04');
       });
 
     //second page

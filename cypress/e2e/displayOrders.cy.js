@@ -9,7 +9,7 @@ describe('Happy Path 1: Go to order page and show orders of current day', () => 
     cy.get('article')
       .nextUntil('button')
       .get('h2')
-      .should('contain', 'Order ID');
+      .should('contain', 'Bestelling ID');
     cy.get('article').eq(1).get('h2').should('contain', '2');
   });
 });

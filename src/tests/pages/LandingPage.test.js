@@ -1,113 +1,104 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import '@testing-library/jest-dom';
-import { BrowserRouter as Router } from 'react-router-dom';
+import { MemoryRouter } from 'react-router-dom';
+import { ThemeProvider, createTheme } from '@mui/material/styles'; // Import ThemeProvider and createTheme
 import LandingPage from '../../pages/LandingPage';
 
-// Mock the useNavigate hook globally
+// Mock navigate function
+const mockNavigate = jest.fn();
+
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
-  useNavigate: jest.fn(),
+  useNavigate: () => mockNavigate,
 }));
 
+// Create a default theme for testing
+const theme = createTheme();
+
 describe('LandingPage', () => {
-  let mockNavigate;
-
-  beforeEach(() => {
-    mockNavigate = require('react-router-dom').useNavigate;
-    mockNavigate.mockClear(); // Clear previous calls to avoid interference
-  });
-
-  it('renders the header with correct text', () => {
+  it('renders the LandingPage with correct content', () => {
     render(
-      <Router>
-        <LandingPage />
-      </Router>
+      <MemoryRouter>
+        <ThemeProvider theme={theme}>
+          {' '}
+          {/* Wrap in ThemeProvider */}
+          <LandingPage />
+        </ThemeProvider>
+      </MemoryRouter>
     );
 
-    // Check the header text
-    const header = screen.getByText(/Welcome to/i);
-    expect(header).toBeInTheDocument();
-    expect(header).toHaveTextContent('Vzw Kompas');
+    // Check if the title is rendered
+    expect(screen.getByText(/Welcome to Vzw Kompas/i)).toBeInTheDocument();
+
+    // Check the buttons
+    expect(
+      screen.getByRole('button', { name: /Afhalen/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Bestelling/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Overzicht/i })
+    ).toBeInTheDocument();
   });
 
-  it('renders all navigation buttons', () => {
+  it('navigates to the correct page when buttons are clicked', () => {
     render(
-      <Router>
-        <LandingPage />
-      </Router>
+      <MemoryRouter initialEntries={['/']}>
+        <ThemeProvider theme={theme}>
+          {' '}
+          {/* Wrap in ThemeProvider */}
+          <LandingPage />
+        </ThemeProvider>
+      </MemoryRouter>
     );
 
-    // Verify all buttons are rendered with correct labels
-    const buttons = [
-      { name: /afhalen/i, path: '/afhalen' },
-      { name: /bestelling/i, path: '/bestelling' },
-      { name: /overzicht/i, path: '/overzicht' },
-    ];
+    // Simulate button clicks
+    fireEvent.click(screen.getByRole('button', { name: /Afhalen/i }));
+    expect(mockNavigate).toHaveBeenCalledWith('/afhalen');
 
-    buttons.forEach(({ name }) => {
-      expect(screen.getByRole('button', { name })).toBeInTheDocument();
-    });
+    fireEvent.click(screen.getByRole('button', { name: /Bestelling/i }));
+    expect(mockNavigate).toHaveBeenCalledWith('/bestelling');
+
+    fireEvent.click(screen.getByRole('button', { name: /Overzicht/i }));
+    expect(mockNavigate).toHaveBeenCalledWith('/overzicht');
   });
 
-  it('navigates correctly when buttons are clicked', () => {
+  it('sets the correct title using Helmet', () => {
     render(
-      <Router>
-        <LandingPage />
-      </Router>
+      <MemoryRouter>
+        <ThemeProvider theme={theme}>
+          {' '}
+          {/* Wrap in ThemeProvider */}
+          <LandingPage />
+        </ThemeProvider>
+      </MemoryRouter>
     );
 
-    // Test navigation logic
-    const buttons = [
-      { name: /afhalen/i, path: '/afhalen' },
-      { name: /bestelling/i, path: '/bestelling' },
-      { name: /overzicht/i, path: '/overzicht' },
-    ];
-
-    buttons.forEach(({ name, path }) => {
-      fireEvent.click(screen.getByRole('button', { name }));
-      expect(mockNavigate).toHaveBeenCalledWith(path);
-    });
+    // Check if the document title is updated by Helmet
+    expect(document.title).toBe('Home | Vzw kompas');
   });
 
-  it('handles navigation errors gracefully', () => {
-    mockNavigate.mockImplementation(() => {
-      throw new Error('Test navigation error');
-    });
-
+  it('has accessible buttons with proper labels', () => {
     render(
-      <Router>
-        <LandingPage />
-      </Router>
+      <MemoryRouter>
+        <ThemeProvider theme={theme}>
+          {' '}
+          {/* Wrap in ThemeProvider */}
+          <LandingPage />
+        </ThemeProvider>
+      </MemoryRouter>
     );
 
-    // Click a button to trigger the navigation
-    fireEvent.click(screen.getByRole('button', { name: /afhalen/i }));
-
-    // No error should propagate; the app should still render properly
-    expect(screen.getByText(/Welcome to/i)).toBeInTheDocument();
-    // Verify the error is logged to the console
-    expect(console.error).toHaveBeenCalledWith(
-      expect.stringContaining('Navigation to /afhalen failed:')
-    );
-  });
-
-  it('applies the correct styles', () => {
-    const { container } = render(
-      <Router>
-        <LandingPage />
-      </Router>
-    );
-
-    // Check if the container has the expected background
-    expect(container.firstChild).toHaveStyle(
-      'background-color: var(--mui-palette-background-default)'
-    );
-
-    // Check button width
-    const buttons = screen.getAllByRole('button');
-    buttons.forEach((button) => {
-      expect(button).toHaveStyle('width: 75%');
-    });
+    // Check that the buttons have the correct aria-labels for accessibility
+    expect(
+      screen.getByRole('button', { name: /Go to Pick-Up Orders page/i })
+    ).toHaveAttribute('aria-label', 'Go to Pick-Up Orders page');
+    expect(
+      screen.getByRole('button', { name: /Go to Create Order page/i })
+    ).toHaveAttribute('aria-label', 'Go to Create Order page');
+    expect(
+      screen.getByRole('button', { name: /Go to Overview page/i })
+    ).toHaveAttribute('aria-label', 'Go to Overview page');
   });
 });

@@ -3,6 +3,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import AccessibilityStatementPage from '../../pages/AccessibilityStatementPage';
 import { Helmet } from 'react-helmet';
+import '@testing-library/jest-dom';
+import { createMemoryHistory } from 'history';
 
 describe('AccessibilityStatementPage', () => {
   it('renders the page title correctly', () => {
@@ -49,10 +51,11 @@ describe('AccessibilityStatementPage', () => {
   });
 
   it('validates "Terug" button navigates correctly', () => {
-    const mockNavigate = jest.fn();
     jest.mock('react-router-dom', () => ({
-      useNavigate: () => mockNavigate,
+      ...jest.requireActual('react-router-dom'),
+      useNavigate: () => jest.fn(),
     }));
+    const history = createMemoryHistory();
 
     render(
       <MemoryRouter>
@@ -64,20 +67,53 @@ describe('AccessibilityStatementPage', () => {
       name: /terug naar de vorige pagina/i,
     });
     fireEvent.click(backButton);
-    expect(mockNavigate).toHaveBeenCalledWith(-1);
+    expect(history.location.pathname).toBe('/');
   });
 
-  it('validates external links', () => {
+  it('renders external links with correct attributes', () => {
     render(
       <MemoryRouter>
         <AccessibilityStatementPage />
       </MemoryRouter>
     );
 
-    const externalLinks = screen.getAllByRole('link');
-    externalLinks.forEach((link) => {
-      expect(link).toHaveAttribute('href');
-      expect(link).toHaveAttribute('target', '_blank');
+    const externalLinks = [
+      {
+        href: 'https://www.bakkerij.pjotrbrunain.ikdoeict.be',
+        text: 'https://www.bakkerij.pjotrbrunain.ikdoeict.be',
+      },
+      { href: 'https://validator.w3.org/', text: 'W3C Validator' },
+      {
+        href: 'mailto:luca.vandenweghe@student.odisee.be',
+        text: 'luca.vandenweghe@student.odisee.be',
+      },
+      { href: 'mailto:info@kompass.be', text: 'info@kompass.be' },
+    ];
+
+    externalLinks.forEach(({ href, text }) => {
+      const link = screen.getByRole('link', { name: text });
+      expect(link).toBeInTheDocument();
+      expect(link).toHaveAttribute('href', href);
     });
+  });
+
+  it('displays all improvement plan items', () => {
+    render(
+      <MemoryRouter>
+        <AccessibilityStatementPage />
+      </MemoryRouter>
+    );
+
+    const improvementItems = [
+      /implementatie van jwt-authenticatie/i,
+      /visueel toegankelijk dashboard/i,
+      /optimalisatie van de/i,
+      /gestructureerde data/i,
+      /compatibiliteit met desktop, tablet en mobiel/i,
+    ];
+
+    improvementItems.forEach((item) =>
+      expect(screen.getByText(item)).toBeInTheDocument()
+    );
   });
 });

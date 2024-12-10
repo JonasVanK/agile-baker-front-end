@@ -36,17 +36,24 @@ describe('WeekPicker', () => {
 
     // Get today's date and find the matching button
     const today = format(new Date(), 'd');
-    const todayButton = screen.getByText(today);
+    const todayButton = screen.getByRole('button', {
+      name: today,
+    });
+    fireEvent.click(todayButton);
 
     // Ensure the button has a "selected" style
-    expect(todayButton).toHaveStyle('scale: 1.1');
+    expect(todayButton).toHaveStyle('height: 15vh');
   });
 
   it('calls onDaySelect with the correct date when a day is clicked', () => {
     render(<WeekPicker onDaySelect={mockOnDaySelect} />);
 
+    const today = format(new Date(), 'd');
+
     // Simulate selecting a day
-    const dayToSelect = screen.getByText(/^[1-9]|[12][0-9]|3[01]$/); // Select any day button
+    const dayToSelect = screen.getByRole('button', {
+      name: today,
+    }); // Select any day button
     fireEvent.click(dayToSelect);
 
     // Verify the onDaySelect callback was called

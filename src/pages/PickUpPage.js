@@ -139,7 +139,9 @@ const PickUpPage = () => {
         {orders.map((order) => (
           <Box
             key={order.id}
-            onClick={() => console.log(`Selected order ${order.client_name}`)}
+            onClick={() =>
+              navigate('/pickup-details', { state: { orderId: order.id } })
+            }
             sx={{
               display: 'flex',
               justifyContent: 'space-between',

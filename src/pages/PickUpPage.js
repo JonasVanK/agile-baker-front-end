@@ -139,7 +139,9 @@ const PickUpPage = () => {
         {orders.map((order) => (
           <Box
             key={order.id}
-            onClick={() => console.log(`Selected order ${order.client_name}`)}
+            onClick={() =>
+              navigate('/pickup-details', { state: { orderId: order.id } })
+            }
             sx={{
               display: 'flex',
               justifyContent: 'space-between',
@@ -162,11 +164,12 @@ const PickUpPage = () => {
               variant="contained"
               onClick={(e) => {
                 e.stopPropagation(); // Prevent click event from propagating to the row
-                console.log(`Selected order ${order.client_name}`);
+                navigate('/pickup-details', { state: { orderId: order.id } });
               }}
               sx={{
                 backgroundColor: '#6200ea',
                 color: '#fff',
+                padding: '10px 20px',
                 textTransform: 'none',
                 '&:hover': {
                   backgroundColor: '#4500a3',
@@ -184,6 +187,7 @@ const PickUpPage = () => {
         onClick={() => navigate('/landing')}
         sx={{
           mt: 4,
+          padding: '20px 40px',
           backgroundColor: '#6200ea',
           color: '#fff',
           '&:hover': {

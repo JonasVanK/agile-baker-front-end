@@ -19,6 +19,7 @@ const ActionButton = styled(Button)(({ theme }) => ({
   flexGrow: 1,
   width: '75%',
   fontSize: theme.typography.h6.fontSize,
+  padding: '20px 40px',
 }));
 
 const LandingPage = () => {

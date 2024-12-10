@@ -1,30 +1,32 @@
-// src/components/ProductCard.js
 import React from 'react';
-import {
-  CardActionArea,
-  CardMedia,
-  CardContent,
-  Typography,
-} from '@mui/material';
+import { Typography, Button } from '@mui/material';
+import { OrderCard } from './StyledComponents';
 
-const ProductCard = ({ product, onAdd }) => {
+const ProductCard = ({ order, onSelect }) => {
   return (
-    <CardActionArea onClick={() => onAdd(product)}>
-      <CardMedia
-        component="img"
-        height="100"
-        image={product.image}
-        alt={`Afbeelding van ${product.product_name}`}
-      />
-      <CardContent>
-        <Typography variant="body1" align="center">
-          {product.product_name}
-        </Typography>
-        <Typography variant="caption" color="textSecondary" align="center">
-          €{product.price.toFixed(2)}
-        </Typography>
-      </CardContent>
-    </CardActionArea>
+    <OrderCard>
+      <Typography
+        variant="body1"
+        sx={{
+          flex: 1, // Take up available space
+          textAlign: 'left', // Align name to the left
+          fontWeight: 'bold',
+        }}
+      >
+        {order.client_name}
+      </Typography>
+      <Button
+        variant="contained"
+        color="secondary"
+        onClick={onSelect}
+        sx={{
+          minWidth: '120px', // Ensure consistent button size
+          textTransform: 'none', // Keep button text capitalization natural
+        }}
+      >
+        Selecteer
+      </Button>
+    </OrderCard>
   );
 };
 

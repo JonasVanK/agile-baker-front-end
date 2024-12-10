@@ -12,9 +12,9 @@ const PaymentSelectionPage = () => {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'space-between',
-        minHeight: '80vh',
-        padding: 20,
-        backgroundColor: '#f9f9f9',
+        // minHeight: '0vh',
+        padding: { xs: 2, md: 4 }, // Adjust padding for smaller screens
+        backgroundColor: '#ffffff',
       }}
     >
       <Box
@@ -23,7 +23,7 @@ const PaymentSelectionPage = () => {
           flexDirection: 'column',
           gap: 4,
           width: '100%',
-          maxWidth: '400px',
+          maxWidth: '600px', // Wider on larger screens
         }}
       >
         {/* Cash Button */}
@@ -34,7 +34,7 @@ const PaymentSelectionPage = () => {
             flexDirection: 'column',
             justifyContent: 'center',
             alignItems: 'center',
-            padding: 4,
+            padding: { xs: 3, md: 4 }, // Adjust padding for responsiveness
             backgroundColor: '#e0e0e0',
             borderRadius: '8px',
             boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
@@ -45,8 +45,8 @@ const PaymentSelectionPage = () => {
         >
           <Box
             sx={{
-              width: '80px',
-              height: '80px',
+              width: { xs: '60px', md: '80px' }, // Smaller icon for smaller screens
+              height: { xs: '60px', md: '80px' },
               backgroundColor: '#c4c4c4',
               borderRadius: '8px',
               marginBottom: 2,
@@ -62,7 +62,14 @@ const PaymentSelectionPage = () => {
               style={{ width: '90%' }}
             />
           </Box>
-          <Typography variant="h6" sx={{ fontWeight: 'bold', color: '#333' }}>
+          <Typography
+            variant="h6"
+            sx={{
+              fontWeight: 'bold',
+              color: '#333',
+              fontSize: { xs: '1rem', md: '1.2rem' }, // Adjust font size for responsiveness
+            }}
+          >
             Cash
           </Typography>
         </Button>
@@ -75,7 +82,7 @@ const PaymentSelectionPage = () => {
             flexDirection: 'column',
             justifyContent: 'center',
             alignItems: 'center',
-            padding: 4,
+            padding: { xs: 3, md: 4 },
             backgroundColor: '#e0e0e0',
             borderRadius: '8px',
             boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
@@ -86,8 +93,8 @@ const PaymentSelectionPage = () => {
         >
           <Box
             sx={{
-              width: '80px',
-              height: '80px',
+              width: { xs: '60px', md: '80px' },
+              height: { xs: '60px', md: '80px' },
               backgroundColor: '#c4c4c4',
               borderRadius: '8px',
               marginBottom: 2,
@@ -103,7 +110,14 @@ const PaymentSelectionPage = () => {
               style={{ width: '90%', borderRadius: '8px' }}
             />
           </Box>
-          <Typography variant="h6" sx={{ fontWeight: 'bold', color: '#333' }}>
+          <Typography
+            variant="h6"
+            sx={{
+              fontWeight: 'bold',
+              color: '#333',
+              fontSize: { xs: '1rem', md: '1.2rem' },
+            }}
+          >
             Payconiq
           </Typography>
         </Button>
@@ -114,11 +128,11 @@ const PaymentSelectionPage = () => {
         onClick={() => navigate(-1)} // Go back to the previous page
         sx={{
           marginTop: 4,
-          padding: '20px 40px',
+          padding: { xs: '12px 24px', md: '20px 40px' }, // Adjust padding for smaller screens
           backgroundColor: '#6200ea',
           color: '#fff',
           borderRadius: '8px',
-          fontSize: '1rem',
+          fontSize: { xs: '0.8rem', md: '1rem' }, // Adjust font size
           fontWeight: 'bold',
           '&:hover': {
             backgroundColor: '#4500a3',

@@ -114,7 +114,6 @@ container_scanning:
   parallel:
     matrix:
       - IMAGE_NAME: ["$IMAGE_NAME_HTTPS", "$IMAGE_NAME_HTTP"]
-      - DOCKERFILE_PATH: ["Dockerfile-HTTPS", "Dockerfile-HTTP"]
   needs:
     - build_image_http
     - build_image_https

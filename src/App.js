@@ -16,6 +16,7 @@ import {
 const AdminLogin = React.lazy(() => import('./pages/LoginPage'));
 const LandingPage = React.lazy(() => import('./pages/LandingPage'));
 const PickUpPage = React.lazy(() => import('./pages/PickUpPage'));
+const PickUpPageDetails = React.lazy(() => import('./pages/PickUpPageDetails'));
 const AdminDashboard = React.lazy(() => import('./pages/AdminDashboardPage'));
 const AccessibilityStatement = React.lazy(
   () => import('./pages/AccessibilityStatementPage')
@@ -82,6 +83,10 @@ function App() {
                     <Route path="/landing" element={<LandingPage />} />
                     <Route path="/bestelling" element={<OrderStartPage />} />
                     <Route path="/afhalen" element={<PickUpPage />} />
+                    <Route
+                      path="/pickup-details"
+                      element={<PickUpPageDetails />}
+                    />
                     <Route
                       path="/bestelling/selecteer"
                       element={<OrderSelectPage />}

@@ -87,6 +87,9 @@ describe('PickUpPage', () => {
     // Simulate successful fetch with mock data
     FetchWithToken.mockResolvedValueOnce({ getOrders: mockOrders });
 
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2024-12-04T00:00:00Z'));
+
     render(
       <MemoryRouter>
         <ThemeProvider theme={theme}>
@@ -167,6 +170,8 @@ describe('PickUpPage', () => {
 
     // Simulate successful fetch with mock data
     FetchWithToken.mockResolvedValueOnce({ getOrders: mockOrders });
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2024-12-04T00:00:00Z'));
 
     const history = createMemoryHistory();
 

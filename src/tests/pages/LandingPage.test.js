@@ -1,8 +1,9 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ThemeProvider, createTheme } from '@mui/material/styles'; // Import ThemeProvider and createTheme
 import LandingPage from '../../pages/LandingPage';
+import '@testing-library/jest-dom';
 
 // Mock navigate function
 const mockNavigate = jest.fn();
@@ -28,17 +29,23 @@ describe('LandingPage', () => {
     );
 
     // Check if the title is rendered
-    expect(screen.getByText(/Welcome to Vzw Kompas/i)).toBeInTheDocument();
+    expect(
+      screen.getByText((content, element) => {
+        const hasText = (node) => node.textContent === 'Welcome to Vzw Kompas';
+        const node = element?.closest('h1'); // Check the parent `h1` element
+        return hasText(element) && node !== null;
+      })
+    ).toBeInTheDocument();
 
     // Check the buttons
     expect(
-      screen.getByRole('button', { name: /Afhalen/i })
+      screen.getByRole('button', { name: 'Go to Pick-Up Orders page' })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: /Bestelling/i })
+      screen.getByRole('button', { name: 'Go to Create Order page' })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: /Overzicht/i })
+      screen.getByRole('button', { name: 'Go to Overview page' })
     ).toBeInTheDocument();
   });
 
@@ -54,29 +61,35 @@ describe('LandingPage', () => {
     );
 
     // Simulate button clicks
-    fireEvent.click(screen.getByRole('button', { name: /Afhalen/i }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Go to Pick-Up Orders page' })
+    );
     expect(mockNavigate).toHaveBeenCalledWith('/afhalen');
 
-    fireEvent.click(screen.getByRole('button', { name: /Bestelling/i }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Go to Create Order page' })
+    );
     expect(mockNavigate).toHaveBeenCalledWith('/bestelling');
 
-    fireEvent.click(screen.getByRole('button', { name: /Overzicht/i }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Go to Overview page' })
+    );
     expect(mockNavigate).toHaveBeenCalledWith('/overzicht');
   });
 
-  it('sets the correct title using Helmet', () => {
+  it('sets the correct title using Helmet', async () => {
     render(
       <MemoryRouter>
         <ThemeProvider theme={theme}>
-          {' '}
-          {/* Wrap in ThemeProvider */}
           <LandingPage />
         </ThemeProvider>
       </MemoryRouter>
     );
 
-    // Check if the document title is updated by Helmet
-    expect(document.title).toBe('Home | Vzw kompas');
+    // Wait for Helmet to update the document title
+    await waitFor(() => {
+      expect(document.title).toBe('Home | Vzw kompas');
+    });
   });
 
   it('has accessible buttons with proper labels', () => {

@@ -13,7 +13,9 @@ describe('Footer Component', () => {
     );
 
     // Check for the copyright text
-    expect(screen.getByText(/© 2024 Bakery - All Rights Reserved/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/© 2024 Bakery - All Rights Reserved/i)
+    ).toBeInTheDocument();
   });
 
   it('renders the accessibility statement link with correct attributes', () => {
@@ -23,7 +25,9 @@ describe('Footer Component', () => {
       </MemoryRouter>
     );
 
-    const link = screen.getByRole('link', { name: /Toegankelijkheidsverklaring - Accessibility Statement/i });
+    const link = screen.getByRole('link', {
+      name: /Toegankelijkheidsverklaring - Accessibility Statement/i,
+    });
 
     // Ensure the link is present
     expect(link).toBeInTheDocument();
@@ -42,7 +46,9 @@ describe('Footer Component', () => {
       </MemoryRouter>
     );
 
-    const link = screen.getByRole('link', { name: /Toegankelijkheidsverklaring - Accessibility Statement/i });
+    const link = screen.getByRole('link', {
+      name: /Toegankelijkheidsverklaring - Accessibility Statement/i,
+    });
 
     // Check navigation href
     expect(link.getAttribute('href')).toBe('/toegankelijkheidsverklaring');

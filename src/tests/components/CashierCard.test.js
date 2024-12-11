@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import CashierCard from '../../components/CashierCard';
+import '@testing-library/jest-dom';
 
 describe('CashierCard', () => {
   const mockCashier = {

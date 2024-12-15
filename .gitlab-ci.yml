@@ -216,9 +216,9 @@ deploy_to_aws:
       sed -i "s|^\"fargatecpu\".*|\"cpu\": \"$FRONTEND_CPU\",|" task.json
     - >
       sed -i "s|^\"fargatememory\".*|\"memory\": \"$FRONTEND_MEMORY\"|" task.json
-    - cat task.json
-    #- aws ecs register-task-definition --cli-input-json file://./task.json
-    #- aws ecs update-service --cluster $AWS_CLUSTER --service $BACKEND_SERVICE --task-definition $BACKEND_TASK_FAMIY
+    #- cat task.json
+    - aws ecs register-task-definition --cli-input-json file://./task.json
+    - aws ecs update-service --cluster $AWS_CLUSTER --service $FRONTEND_SERVICE --task-definition $FRONTEND_TASK_FAMIY
   rules:
     - when: always
     - if: $CI_COMMIT_BRANCH == 'staging' || $CI_COMMIT_BRANCH == 'production'

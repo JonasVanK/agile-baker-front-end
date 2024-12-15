@@ -1,44 +1,66 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import ProductCard from '../../components/ProductCard';
+import ProductCard from '../../components/ProductCard'; // Adjust path as necessary
 import '@testing-library/jest-dom';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+
+const theme = createTheme();
 
 describe('ProductCard', () => {
-  const mockProduct = {
-    product_name: 'Test Product',
-    price: 19.99,
-    image: '/test-image.jpg',
+  const mockOrder = {
+    client_name: 'John Doe',
   };
 
-  const mockOnAdd = jest.fn();
+  const mockOnSelect = jest.fn();
 
-  it('renders product image correctly', () => {
-    render(<ProductCard product={mockProduct} onAdd={mockOnAdd} />);
-    const image = screen.getByAltText(/Afbeelding van Test Product/i);
-    expect(image).toBeInTheDocument();
-    expect(image).toHaveAttribute('src', '/test-image.jpg');
+  it('renders client name correctly', () => {
+    render(
+      <ThemeProvider theme={theme}>
+        <ProductCard order={mockOrder} onSelect={mockOnSelect} />
+      </ThemeProvider>
+    );
+
+    // Check if the client name is rendered correctly
+    expect(screen.getByText('John Doe')).toBeInTheDocument();
   });
 
-  it('displays product name and price', () => {
-    render(<ProductCard product={mockProduct} onAdd={mockOnAdd} />);
-    expect(screen.getByText('Test Product')).toBeInTheDocument();
-    expect(screen.getByText('€19.99')).toBeInTheDocument();
+  it('renders the Selecteer button', () => {
+    render(
+      <ThemeProvider theme={theme}>
+        <ProductCard order={mockOrder} onSelect={mockOnSelect} />
+      </ThemeProvider>
+    );
+
+    // Check if the "Selecteer" button is present
+    expect(screen.getByRole('button', { name: /Selecteer/i })).toBeInTheDocument();
   });
 
-  it('handles onAdd function when clicked', () => {
-    render(<ProductCard product={mockProduct} onAdd={mockOnAdd} />);
-    const cardAction = screen.getByRole('button'); // CardActionArea is rendered as a button by default
-    fireEvent.click(cardAction);
-    expect(mockOnAdd).toHaveBeenCalledTimes(1);
-    expect(mockOnAdd).toHaveBeenCalledWith(mockProduct);
+  it('calls onSelect when the button is clicked', () => {
+    render(
+      <ThemeProvider theme={theme}>
+        <ProductCard order={mockOrder} onSelect={mockOnSelect} />
+      </ThemeProvider>
+    );
+
+    // Find the button and simulate a click
+    const button = screen.getByRole('button', { name: /Selecteer/i });
+    fireEvent.click(button);
+
+    // Verify that onSelect was called once
+    expect(mockOnSelect).toHaveBeenCalledTimes(1);
   });
 
-  it('has accessible elements', () => {
-    render(<ProductCard product={mockProduct} onAdd={mockOnAdd} />);
-    expect(
-      screen.getByRole('img', { name: /Afbeelding van Test Product/i })
-    ).toBeInTheDocument();
-    expect(screen.getByText('Test Product')).toBeInTheDocument();
-    expect(screen.getByText('€19.99')).toBeInTheDocument();
+  it('should have accessible elements', () => {
+    render(
+      <ThemeProvider theme={theme}>
+        <ProductCard order={mockOrder} onSelect={mockOnSelect} />
+      </ThemeProvider>
+    );
+
+    // Check that the client name is accessible by checking for the text
+    expect(screen.getByText('John Doe')).toBeInTheDocument();
+
+    // Check that the "Selecteer" button is accessible
+    expect(screen.getByRole('button', { name: /Selecteer/i })).toBeInTheDocument();
   });
 });

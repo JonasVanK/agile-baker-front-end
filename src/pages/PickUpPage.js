@@ -176,45 +176,11 @@ const PickUpPage = () => {
                 },
               }}
             >
-              Bestelling ID: {order.id}
-            </Typography>
-            <Typography variant="body1">
-              Totale Prijs: €{order.price.toFixed(2)}
-            </Typography>
-            <Typography variant="body1">
-              Status: {order.completed ? 'Voltooid' : 'In Behandeling'}
-            </Typography>
-            <Typography variant="body1">Datum: {order.order_date}</Typography>
-            <Box sx={{ mt: 2 }}>
-              <Typography
-                variant="h3"
-                sx={{
-                  fontSize: { xs: '1rem', sm: '1.5rem' },
-                }}
-              >
-                Producten
-                <span style={visuallyHidden}>
-                  voor bestelling {order.id}
-                </span>:
-              </Typography>
-              {order.products.map((product) => (
-                <Box
-                  key={product.id}
-                  sx={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    mb: 1,
-                  }}
-                >
-                  <Typography>{product.product_name}</Typography>
-                  <Typography>€{product.price.toFixed(2)}</Typography>
-                  <Typography>Aantal: {product.amount}</Typography>
-                </Box>
-              ))}
-            </Box>
-          </OrderCard>
-        </article>
-      ))}
+              Selecteer
+            </Button>
+          </Box>
+        ))}
+      </Box>
       <Button
         variant="contained"
         color="secondary"

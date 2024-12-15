@@ -102,20 +102,8 @@ describe('PickUpPage', () => {
     // Wait for orders to be rendered
     await waitFor(() => {
       expect(
-        screen.getByText(
-          (content) =>
-            content.includes('Bestellingen voor') &&
-            content.includes('4/12/2024')
-        )
+        screen.getByText((content) => content.includes('Bestellingen'))
       ).toBeInTheDocument();
-      expect(screen.getByText(/Bestelling ID: 1/i)).toBeInTheDocument();
-      expect(screen.getByText(/Totale Prijs: €30.50/i)).toBeInTheDocument();
-      expect(screen.getByText(/Status: Voltooid/i)).toBeInTheDocument();
-      expect(screen.getByText(/Datum: 2024-12-04/i)).toBeInTheDocument();
-      expect(screen.getByText(/Producten/i)).toBeInTheDocument();
-      expect(screen.getByText(/Product 1/i)).toBeInTheDocument();
-      expect(screen.getByText(/€15.25/i)).toBeInTheDocument();
-      expect(screen.getByText(/Aantal: 2/i)).toBeInTheDocument();
     });
   });
 
@@ -184,14 +172,12 @@ describe('PickUpPage', () => {
       </MemoryRouter>
     );
 
-    // Wait for orders to be rendered
     await waitFor(() => {
       expect(
-        screen.getByText(
-          (content) =>
-            content.includes('Bestellingen voor') &&
-            content.includes('4/12/2024')
-        )
+        screen.getByText((content) => content.includes('Bestellingen'))
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText((content) => content.includes('04/12/2024'))
       ).toBeInTheDocument();
     });
 

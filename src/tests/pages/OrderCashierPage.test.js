@@ -159,7 +159,7 @@ describe('OrderCashierPage', () => {
     );
 
     // Check if the navigate function was called
-    expect(mockNavigate).toHaveBeenCalledWith('/landing');
+    expect(mockNavigate).toHaveBeenCalledWith('/PaymentSelectionPage');
   });
 
   it('should disable "Klaar" button if no cashier is selected', async () => {

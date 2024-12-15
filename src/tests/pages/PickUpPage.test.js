@@ -111,7 +111,11 @@ describe('PickUpPage', () => {
     const history = createMemoryHistory();
 
     // Simulate fetch error
-    FetchWithToken.mockRejectedValueOnce(new Error('Failed to fetch'));
+    // FetchWithToken.mockRejectedValueOnce(new Error('Failed to fetch'));
+
+    await expect(
+      FetchWithToken.mockRejectedValueOnce(new Error('Failed to fetch'))
+    ).rejects.toThrow('Failed to fetch');
 
     render(
       <MemoryRouter history={history}>

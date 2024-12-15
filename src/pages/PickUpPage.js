@@ -32,7 +32,6 @@ const PickUpPage = () => {
           }
         `;
         const data = await FetchWithToken(query);
-        console.log('Response from API:', data);
 
         const formattedOrders = data.getOrders.map((order) => ({
           id: order.id,
@@ -44,7 +43,6 @@ const PickUpPage = () => {
         setOrders(formattedOrders);
         setLoading(false);
       } catch (err) {
-        console.error('Error fetching orders:', err);
         setError(true);
         setLoading(false);
       }

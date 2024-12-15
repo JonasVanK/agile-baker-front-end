@@ -37,7 +37,6 @@ const OrderCashierPage = () => {
         setCashiers(cashiersWithFallback);
         setLoading(false);
       } catch (err) {
-        console.error('Error fetching cashiers:', err);
         setLoading(false);
       }
     };

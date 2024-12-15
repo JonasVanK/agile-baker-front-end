@@ -29,7 +29,6 @@ const useFetchProducts = (dayOfWeek, images = []) => {
         setProducts(productsWithImages);
         setLoading(false);
       } catch (err) {
-        console.error('Failed to fetch products:', err);
         setError(true);
         setLoading(false);
       }

@@ -52,7 +52,7 @@ const OrderCashierPage = () => {
   const handleReady = () => {
     if (selectedCashier) {
       localStorage.setItem('selectedCashier', JSON.stringify(selectedCashier));
-      navigate('/landing');
+      navigate('/PaymentSelectionPage');
     }
   };
 

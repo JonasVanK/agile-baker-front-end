@@ -2,7 +2,8 @@ variables:
   NODE_IMAGE: node:23.1.0
   DOCKER_IMAGE: docker:27.1
   RUNNER_TAG: "bakkerijRunner"
-  IMAGE_NAME: registry.gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend/$CI_COMMIT_BRANCH
+  IMAGE_NAME_HTTPS: registry.gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend/https/$CI_COMMIT_BRANCH
+  IMAGE_NAME_HTTP: registry.gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend/http/$CI_COMMIT_BRANCH
 
 stages:
   - lint
@@ -10,6 +11,19 @@ stages:
   - test
   - deploy-to-plesk
 
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == 'dev'
+      variables:
+        BACKEND_URL: $BACKEND_URL_DEV
+    - if: $CI_COMMIT_BRANCH == 'staging'
+      variables:
+        BACKEND_URL: $BACKEND_URL_STAGING
+    - if: $CI_COMMIT_BRANCH == 'production'
+      variables:
+        BACKEND_URL: $BACKEND_URL_PRODUCTION
+    - when: always
+        
 
 include:
   - template: Jobs/SAST.latest.gitlab-ci.yml
@@ -56,7 +70,7 @@ code_test:
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && '$CI_COMMIT_BRANCH =~ /^[0-9]+.*/'
 
-build_image:
+build_image_https:
   stage: build
   image: $DOCKER_IMAGE
   tags:
@@ -74,16 +88,40 @@ build_image:
     - cp .env.example .env
     - sed -i "s|^REACT_APP_API_URL=.*|REACT_APP_API_URL=$BACKEND_URL|" .env
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker build -t $IMAGE_NAME --build-arg BRANCH=$CI_COMMIT_BRANCH .
-    - docker push  $IMAGE_NAME
+    - docker build -t $IMAGE_NAME_HTTPS --build-arg BRANCH=$CI_COMMIT_BRANCH -f Dockerfile-HTTPS .
+    - docker push  $IMAGE_NAME_HTTPS
   after_script:
     - rm cert.pem key.pem
   rules:
     - if: $CI_PIPELINE_SOURCE != 'merge_request_event' && ($CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'staging' || $CI_COMMIT_BRANCH == 'production')
 
+build_image_http:
+  stage: build
+  image: $DOCKER_IMAGE
+  tags:
+    - $RUNNER_TAG
+  services:
+    - $DOCKER_IMAGE-dind
+  before_script:
+    - cp .env.example .env
+    - sed -i "s|^REACT_APP_API_URL=.*|REACT_APP_API_URL=$BACKEND_URL|" .env
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build -t $IMAGE_NAME_HTTP --build-arg BRANCH=$CI_COMMIT_BRANCH -f Dockerfile-HTTP .
+    - docker push  $IMAGE_NAME_HTTP
+  rules:
+    - if: $CI_PIPELINE_SOURCE != 'merge_request_event' && ($CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'staging' || $CI_COMMIT_BRANCH == 'production')
+
 container_scanning:
+  parallel:
+    matrix:
+      - IMAGE_NAME: ["$IMAGE_NAME_HTTPS", "$IMAGE_NAME_HTTP"]
+  needs:
+    - build_image_http
+    - build_image_https
   variables:
     CS_IMAGE: $IMAGE_NAME
+    CS_DOCKERFILE_PATH: $DOCKERFILE_PATH
   rules:
     - if: $CI_PIPELINE_SOURCE != 'merge_request_event' && ($CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'staging' || $CI_COMMIT_BRANCH == 'production')
 

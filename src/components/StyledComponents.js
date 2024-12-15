@@ -1,28 +1,38 @@
-import { Box, Paper } from '@mui/material';
 import { styled } from '@mui/system';
+import { Box, Paper, Button } from '@mui/material';
 
-// Styled Container for pages
+// Outer container for the page
 export const PickUpContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
-  justifyContent: 'center',
+  justifyContent: 'flex-start',
   minHeight: '100vh',
-  padding: theme.spacing(2),
+  padding: theme.spacing(4),
   backgroundColor: theme.palette.background.default,
 }));
 
-// Styled Card for orders
+// Card container
 export const OrderCard = styled(Paper)(({ theme }) => ({
-  width: '100%',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  width: '90%', // Adjust width to make the cards wider
   maxWidth: '600px',
   padding: theme.spacing(2),
   marginBottom: theme.spacing(2),
-  display: 'flex',
-  flexDirection: 'column',
+  boxShadow: theme.shadows[2],
 }));
 
-// Visually Hidden Style for Accessibility
+// Button style
+export const SelectButton = styled(Button)(({ theme }) => ({
+  backgroundColor: theme.palette.primary.main,
+  color: 'white',
+  '&:hover': {
+    backgroundColor: theme.palette.primary.dark,
+  },
+}));
+
 export const visuallyHidden = {
   position: 'absolute',
   width: '1px',

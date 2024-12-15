@@ -16,6 +16,7 @@ import {
 const AdminLogin = React.lazy(() => import('./pages/LoginPage'));
 const LandingPage = React.lazy(() => import('./pages/LandingPage'));
 const PickUpPage = React.lazy(() => import('./pages/PickUpPage'));
+const PickUpPageDetails = React.lazy(() => import('./pages/PickUpPageDetails'));
 const AdminDashboard = React.lazy(() => import('./pages/AdminDashboardPage'));
 const AccessibilityStatement = React.lazy(
   () => import('./pages/AccessibilityStatementPage')
@@ -23,6 +24,9 @@ const AccessibilityStatement = React.lazy(
 const OrderStartPage = React.lazy(() => import('./pages/OrderStartPage'));
 const OrderSelectPage = React.lazy(() => import('./pages/OrderSelectPage'));
 const OrderCashierPage = React.lazy(() => import('./pages/OrderCashierPage'));
+const PaymentSelectionPage = React.lazy(
+  () => import('./pages/PaymentSelectionPage')
+);
 
 function App() {
   const [user, setUser] = useState(null);
@@ -83,12 +87,20 @@ function App() {
                     <Route path="/bestelling" element={<OrderStartPage />} />
                     <Route path="/afhalen" element={<PickUpPage />} />
                     <Route
+                      path="/pickup-details"
+                      element={<PickUpPageDetails />}
+                    />
+                    <Route
                       path="/bestelling/selecteer"
                       element={<OrderSelectPage />}
                     />
                     <Route
                       path="/bestelling/kassabeheerder"
                       element={<OrderCashierPage />}
+                    />
+                    <Route
+                      path="/PaymentSelectionPage"
+                      element={<PaymentSelectionPage />}
                     />
                     {/* Admin-only route */}
                     {user === 'admin' && (

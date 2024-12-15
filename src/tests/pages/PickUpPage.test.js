@@ -18,6 +18,7 @@ const theme = createTheme();
 describe('PickUpPage', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    process.env.REACT_APP_API_URL = 'http://mock-api-url.com'; // Mock API URL for tests
   });
 
   it('renders a loading state initially', () => {

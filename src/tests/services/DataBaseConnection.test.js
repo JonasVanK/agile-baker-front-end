@@ -1,10 +1,15 @@
-import { FetchWithToken, RefreshAccessToken } from '../../services/DataBaseConnection';
+import {
+  FetchWithToken,
+  RefreshAccessToken,
+} from '../../services/DataBaseConnection';
 
 global.fetch = jest.fn();
 
 // Mock the RefreshAccessToken function
 jest.mock('../../services/DataBaseConnection', () => {
-  const originalModule = jest.requireActual('../../services/DataBaseConnection');
+  const originalModule = jest.requireActual(
+    '../../services/DataBaseConnection'
+  );
   return {
     ...originalModule,
     RefreshAccessToken: jest.fn(),

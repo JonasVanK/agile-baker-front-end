@@ -41,11 +41,8 @@ describe('PickUpPage', () => {
   });
 
   it('renders an error state if the fetch fails', async () => {
-    global.fetch = jest
-      .fn()
-      .mockRejectedValueOnce(new Error('Failed to fetch'));
     // Simulate fetch error
-    // FetchWithToken.mockRejectedValueOnce(new Error('Failed to fetch'));
+    FetchWithToken.mockRejectedValueOnce(new Error('Failed to fetch'));
 
     render(
       <MemoryRouter>

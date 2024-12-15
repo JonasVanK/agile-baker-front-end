@@ -77,7 +77,6 @@ aws_data_scrape:
     paths:
       - ./terraform/vars.sh
   rules:
-    - when: always
     - if: $CI_COMMIT_BRANCH == 'staging' || $CI_COMMIT_BRANCH == 'production'
 
 code_test:
@@ -220,5 +219,4 @@ deploy_to_aws:
     - aws ecs register-task-definition --cli-input-json file://./task.json
     - aws ecs update-service --cluster $AWS_CLUSTER --service $FRONTEND_SERVICE --task-definition $FRONTEND_TASK_FAMIY
   rules:
-    - when: always
     - if: $CI_COMMIT_BRANCH == 'staging' || $CI_COMMIT_BRANCH == 'production'

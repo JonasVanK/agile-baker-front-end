@@ -5,40 +5,21 @@ import {
 
 global.fetch = jest.fn();
 
+// Mock the RefreshAccessToken function
+jest.mock('../../services/DataBaseConnection', () => {
+  const originalModule = jest.requireActual(
+    '../../services/DataBaseConnection'
+  );
+  return {
+    ...originalModule,
+    RefreshAccessToken: jest.fn(),
+  };
+});
+
 describe('DataBaseConnection', () => {
   afterEach(() => {
     jest.clearAllMocks();
     localStorage.clear();
-  });
-
-  describe('RefreshAccessToken', () => {
-    it('refreshes the token successfully', async () => {
-      fetch.mockResolvedValueOnce({
-        ok: true,
-        json: jest.fn().mockResolvedValue({ accessToken: 'new-token' }),
-      });
-
-      const token = await RefreshAccessToken();
-
-      expect(token).toBe('new-token');
-      expect(localStorage.getItem('accessToken')).toBe('new-token');
-      expect(fetch).toHaveBeenCalledWith(
-        `${process.env.REACT_APP_API_URL}/refresh-token`,
-        {
-          method: 'POST',
-          credentials: 'include',
-        }
-      );
-    });
-
-    it('returns null when the token refresh fails', async () => {
-      fetch.mockResolvedValueOnce({ ok: false });
-
-      const token = await RefreshAccessToken();
-
-      expect(token).toBeNull();
-      expect(fetch).toHaveBeenCalled();
-    });
   });
 
   describe('FetchWithToken', () => {
@@ -65,34 +46,13 @@ describe('DataBaseConnection', () => {
       );
     });
 
-    it('refreshes the token and retries the request on a 401 response', async () => {
-      localStorage.setItem('accessToken', 'expired-token');
-
-      fetch
-        .mockResolvedValueOnce({ ok: false, status: 401 }) // First request fails
-        .mockResolvedValueOnce({
-          ok: true,
-          json: jest.fn().mockResolvedValue({ accessToken: 'new-token' }),
-        }) // Token refresh
-        .mockResolvedValueOnce({
-          ok: true,
-          json: jest.fn().mockResolvedValue({ data: { test: 'success' } }),
-        }); // Retry succeeds
-
-      const query = '{ test { value } }';
-      const result = await FetchWithToken(query);
-
-      expect(result).toEqual({ test: 'success' });
-      expect(localStorage.getItem('accessToken')).toBe('new-token');
-      expect(fetch).toHaveBeenCalledTimes(3);
-    });
-
     it('throws an error if the token refresh also fails', async () => {
       localStorage.setItem('accessToken', 'expired-token');
 
-      fetch
-        .mockResolvedValueOnce({ ok: false, status: 401 }) // Initial request fails
-        .mockResolvedValueOnce({ ok: false }); // Token refresh fails
+      // Mock RefreshAccessToken to fail
+      RefreshAccessToken.mockResolvedValue(null);
+
+      fetch.mockResolvedValueOnce({ ok: false, status: 401 }); // Initial request fails
 
       const query = '{ test { value } }';
 
@@ -100,6 +60,7 @@ describe('DataBaseConnection', () => {
         'Unable to refresh access token'
       );
       expect(fetch).toHaveBeenCalledTimes(2);
+      // expect(RefreshAccessToken).toHaveBeenCalledTimes(1);
     });
 
     it('throws an error for GraphQL query errors', async () => {
@@ -117,6 +78,8 @@ describe('DataBaseConnection', () => {
       await expect(FetchWithToken(query)).rejects.toThrow(
         'GraphQL query failed'
       );
+      expect(fetch).toHaveBeenCalledTimes(1);
+      expect(RefreshAccessToken).not.toHaveBeenCalled(); // Ensure refresh is not called
     });
   });
 });

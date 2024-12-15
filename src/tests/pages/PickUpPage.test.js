@@ -41,8 +41,11 @@ describe('PickUpPage', () => {
   });
 
   it('renders an error state if the fetch fails', async () => {
+    global.fetch = jest
+      .fn()
+      .mockRejectedValueOnce(new Error('Failed to fetch'));
     // Simulate fetch error
-    FetchWithToken.mockRejectedValueOnce(new Error('Failed to fetch'));
+    // FetchWithToken.mockRejectedValueOnce(new Error('Failed to fetch'));
 
     render(
       <MemoryRouter>
@@ -102,7 +105,11 @@ describe('PickUpPage', () => {
     // Wait for orders to be rendered
     await waitFor(() => {
       expect(
-        screen.getByText((content) => content.includes('Bestellingen voor'))
+        screen.getByText(
+          (content) =>
+            content.includes('Bestellingen voor') &&
+            content.includes('4/12/2024')
+        )
       ).toBeInTheDocument();
       expect(screen.getByText(/Bestelling ID: 1/i)).toBeInTheDocument();
       expect(screen.getByText(/Totale Prijs: €30.50/i)).toBeInTheDocument();
@@ -183,7 +190,11 @@ describe('PickUpPage', () => {
     // Wait for orders to be rendered
     await waitFor(() => {
       expect(
-        screen.getByText((content) => content.includes('Bestellingen voor'))
+        screen.getByText(
+          (content) =>
+            content.includes('Bestellingen voor') &&
+            content.includes('4/12/2024')
+        )
       ).toBeInTheDocument();
     });
 

@@ -32,7 +32,9 @@ describe('ProductCard', () => {
     );
 
     // Check if the "Selecteer" button is present
-    expect(screen.getByRole('button', { name: /Selecteer/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Selecteer/i })
+    ).toBeInTheDocument();
   });
 
   it('calls onSelect when the button is clicked', () => {
@@ -61,6 +63,8 @@ describe('ProductCard', () => {
     expect(screen.getByText('John Doe')).toBeInTheDocument();
 
     // Check that the "Selecteer" button is accessible
-    expect(screen.getByRole('button', { name: /Selecteer/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Selecteer/i })
+    ).toBeInTheDocument();
   });
 });

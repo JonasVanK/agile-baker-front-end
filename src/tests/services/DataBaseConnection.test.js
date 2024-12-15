@@ -16,6 +16,11 @@ jest.mock('../../services/DataBaseConnection', () => {
   };
 });
 
+beforeAll(() => {
+  // Mock the environment variable
+  process.env.REACT_APP_API_URL = 'http://mock-api-url.com';
+});
+
 describe('DataBaseConnection', () => {
   afterEach(() => {
     jest.clearAllMocks();

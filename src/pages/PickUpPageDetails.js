@@ -38,7 +38,6 @@ const PickUpPageDetails = () => {
         `;
 
         const data = await FetchWithToken(query);
-        console.log('Response from API:', data);
 
         if (data.getOrder) {
           // Expand the product list to separate each item based on its quantity
@@ -53,7 +52,6 @@ const PickUpPageDetails = () => {
         }
         setLoading(false);
       } catch (err) {
-        console.error('Error fetching order details:', err);
         setError(true);
         setLoading(false);
       }

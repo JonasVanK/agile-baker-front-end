@@ -3,6 +3,8 @@ module.exports = {
     browser: true,
     es2021: true,
     node: true,
+    jest: true,
+    'cypress/globals': true,
   },
   extends: [
     'eslint:recommended',
@@ -12,6 +14,7 @@ module.exports = {
     'plugin:import/warnings',
     'plugin:react-hooks/recommended',
     'prettier', // Ensures Prettier rules are integrated
+    'plugin:cypress/recommended',
   ],
   parserOptions: {
     ecmaFeatures: {
@@ -20,7 +23,7 @@ module.exports = {
     ecmaVersion: 12,
     sourceType: 'module',
   },
-  plugins: ['react', 'jsx-a11y', 'import', 'prettier'],
+  plugins: ['react', 'jsx-a11y', 'import', 'prettier', 'cypress'],
   rules: {
     // Prettier plugin rules
     'prettier/prettier': ['error', { endOfLine: 'auto' }],

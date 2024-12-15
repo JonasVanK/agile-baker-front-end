@@ -29,7 +29,7 @@ const LandingPage = () => {
     try {
       navigate(path);
     } catch (err) {
-      console.error(`Navigation to ${path} failed:`, err);
+      throw Error(err);
     }
   };
 

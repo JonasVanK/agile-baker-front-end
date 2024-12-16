@@ -1,15 +1,18 @@
 variables:
   NODE_IMAGE: node:23.1.0
   DOCKER_IMAGE: docker:27.1
+  AWS_IMAGE: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:v0.3.11
   RUNNER_TAG: "bakkerijRunner"
-  IMAGE_NAME_HTTPS: registry.gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend/https/$CI_COMMIT_BRANCH
-  IMAGE_NAME_HTTP: registry.gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend/http/$CI_COMMIT_BRANCH
+  IMAGE_NAME_HTTPS: registry.gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend/https/$CI_COMMIT_BRANCH:$CI_COMMIT_SHORT_SHA
+  IMAGE_NAME_HTTP: registry.gitlab.com/ikdoeict/vakken/opo_agile_team_project/projecten/2425/2425_atp_bakkerij2/frontend/http/$CI_COMMIT_BRANCH:$CI_COMMIT_SHORT_SHA
 
 stages:
   - lint
+  - AWS-data-scrape
   - build
   - test
   - deploy-to-plesk
+  - deploy-to-aws
 
 workflow:
   rules:
@@ -47,6 +50,35 @@ linter:
       codequality: gl-codequality.json
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && '$CI_COMMIT_BRANCH =~ /^[0-9]+.*/'
+
+aws_data_scrape:
+  stage: AWS-data-scrape
+  image: ubuntu
+  tags:
+    - $RUNNER_TAG
+  before_script:
+    - cd terraform
+    - apt-get update && apt-get install -y wget unzip 
+    - wget https://releases.hashicorp.com/terraform/1.10.2/terraform_1.10.2_linux_amd64.zip
+    - unzip terraform_1.10.2_linux_amd64.zip
+    - mv terraform /usr/local/bin/
+    - terraform init -backend-config "key=$CI_COMMIT_BRANCH/terraform.tfstate"
+  script:
+    - export FRONTEND_TASK_FAMILY=$(terraform output -raw frontend_task_family)
+    - echo "export FRONTEND_TASK_FAMILY=$FRONTEND_TASK_FAMILY" >> vars.sh
+    - export FRONTEND_SERVICE=$(terraform output -raw frontend_service)
+    - echo "export FRONTEND_SERVICE=$FRONTEND_SERVICE" >> vars.sh
+    - export AWS_CLUSTER=$(terraform output -raw cluster)
+    - echo "export AWS_CLUSTER=$AWS_CLUSTER" >> vars.sh
+    - export CREDENTIALS_ARN=$(terraform output -raw secret_arn)
+    - echo "export CREDENTIALS_ARN=$CREDENTIALS_ARN" >> vars.sh
+    - export EXECUTION_ROLE_ARN=$(terraform output -raw task_role_arn)
+    - echo "export EXECUTION_ROLE_ARN=$EXECUTION_ROLE_ARN" >> vars.sh
+  artifacts:
+    paths:
+      - ./terraform/vars.sh
+  rules:
+    - if: $CI_COMMIT_BRANCH == 'staging' || $CI_COMMIT_BRANCH == 'production'
 
 code_test:
   variables:
@@ -150,3 +182,42 @@ deploy_to_plesk:
     - scp -o StrictHostKeyChecking=no -r ./build/* $PLESK_SSH_USERNAME@cloudplesk02.ikdoeict.be:$PLESK_DIRECTORY
   rules:
     - if: $CI_COMMIT_BRANCH == 'dev'
+
+deploy_to_aws:
+  stage: deploy-to-aws
+  image: $AWS_IMAGE
+  before_script:
+    - . ./terraform/vars.sh
+    - cp ./terraform/frontend_template.json ./task.json
+  script:
+    - >
+      sed -i "s|^\"name\".*|\"name\": \"Frontend\",|" task.json
+    - >
+      sed -i "s|^\"image\".*|\"image\": \"$IMAGE_NAME_HTTPS\",|" task.json
+    - >
+      sed -i "s|^\"credentialsParameter\".*|\"credentialsParameter\": \"$CREDENTIALS_ARN\"|" task.json
+    - >
+      sed -i "s|^\"cpu\".*|\"cpu\": $FRONTEND_CPU,|" task.json
+    - >
+      sed -i "s|^\"memory\".*|\"memory\": $FRONTEND_MEMORY,|" task.json
+    - >
+      sed -i "s|^\"containerPort\".*|\"containerPort\": $FRONTEND_PORT,|" task.json
+    - >
+      sed -i "s|^\"hostPort\".*|\"hostPort\": $FRONTEND_PORT,|" task.json
+    - >
+      sed -i "s|^\"family\".*|\"family\": \"$FRONTEND_TASK_FAMILY\",|" task.json
+    - >
+      sed -i "s|^\"awslogs-region\".*|\"awslogs-region\": \"eu-west-3\",|" task.json
+    - >
+      sed -i "s|^\"executionRoleArn\".*|\"executionRoleArn\": \"$EXECUTION_ROLE_ARN\",|" task.json
+    - >
+      sed -i "s|^\"taskRoleArn\".*|\"taskRoleArn\": \"$EXECUTION_ROLE_ARN\",|" task.json
+    - >
+      sed -i "s|^\"fargatecpu\".*|\"cpu\": \"$FRONTEND_CPU\",|" task.json
+    - >
+      sed -i "s|^\"fargatememory\".*|\"memory\": \"$FRONTEND_MEMORY\"|" task.json
+    #- cat task.json
+    - aws ecs register-task-definition --cli-input-json file://./task.json
+    - aws ecs update-service --cluster $AWS_CLUSTER --service $FRONTEND_SERVICE --task-definition $FRONTEND_TASK_FAMILY
+  rules:
+    - if: $CI_COMMIT_BRANCH == 'staging' || $CI_COMMIT_BRANCH == 'production'

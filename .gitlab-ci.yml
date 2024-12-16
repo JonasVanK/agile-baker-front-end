@@ -184,7 +184,7 @@ deploy_to_plesk:
 
 deploy_to_aws:
   stage: deploy-to-aws
-  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:v0.3.11
   before_script:
     - . ./terraform/vars.sh
     - cp ./terraform/frontend_template.json ./task.json

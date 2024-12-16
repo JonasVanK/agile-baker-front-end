@@ -61,10 +61,10 @@ aws_data_scrape:
     - wget https://releases.hashicorp.com/terraform/1.10.2/terraform_1.10.2_linux_amd64.zip
     - unzip terraform_1.10.2_linux_amd64.zip
     - mv terraform /usr/local/bin/
-    - terraform init
+    - terraform init -backend-config "key=$CI_COMMIT_BRANCH/terraform.tfstate"
   script:
     - export FRONTEND_TASK_FAMILY=$(terraform output -raw frontend_task_family)
-    - echo "export FRONTEND_TASK_FAMIY=$FRONTEND_TASK_FAMILY" >> vars.sh
+    - echo "export FRONTEND_TASK_FAMILY=$FRONTEND_TASK_FAMILY" >> vars.sh
     - export FRONTEND_SERVICE=$(terraform output -raw frontend_service)
     - echo "export FRONTEND_SERVICE=$FRONTEND_SERVICE" >> vars.sh
     - export AWS_CLUSTER=$(terraform output -raw cluster)
@@ -204,7 +204,7 @@ deploy_to_aws:
     - >
       sed -i "s|^\"hostPort\".*|\"hostPort\": $FRONTEND_PORT,|" task.json
     - >
-      sed -i "s|^\"family\".*|\"family\": \"$FRONTEND_TASK_FAMIY\",|" task.json
+      sed -i "s|^\"family\".*|\"family\": \"$FRONTEND_TASK_FAMILY\",|" task.json
     - >
       sed -i "s|^\"awslogs-region\".*|\"awslogs-region\": \"eu-west-3\",|" task.json
     - >
@@ -217,6 +217,6 @@ deploy_to_aws:
       sed -i "s|^\"fargatememory\".*|\"memory\": \"$FRONTEND_MEMORY\"|" task.json
     #- cat task.json
     - aws ecs register-task-definition --cli-input-json file://./task.json
-    - aws ecs update-service --cluster $AWS_CLUSTER --service $FRONTEND_SERVICE --task-definition $FRONTEND_TASK_FAMIY
+    - aws ecs update-service --cluster $AWS_CLUSTER --service $FRONTEND_SERVICE --task-definition $FRONTEND_TASK_FAMILY
   rules:
     - if: $CI_COMMIT_BRANCH == 'staging' || $CI_COMMIT_BRANCH == 'production'

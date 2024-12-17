@@ -15,6 +15,7 @@ import {
 // Lazy-loaded components for improved performance.
 const AdminLogin = React.lazy(() => import('./pages/LoginPage'));
 const LandingPage = React.lazy(() => import('./pages/LandingPage'));
+const OverviewPage = React.lazy(() => import('./pages/OverviewPage'));
 const PickUpPage = React.lazy(() => import('./pages/PickUpPage'));
 const PickUpPageDetails = React.lazy(() => import('./pages/PickUpPageDetails'));
 const AdminDashboard = React.lazy(() => import('./pages/AdminDashboardPage'));
@@ -84,6 +85,7 @@ function App() {
                 ) : (
                   <>
                     <Route path="/landing" element={<LandingPage />} />
+                    <Route path="/overzicht" element={<OverviewPage />} />
                     <Route path="/bestelling" element={<OrderStartPage />} />
                     <Route path="/afhalen" element={<PickUpPage />} />
                     <Route

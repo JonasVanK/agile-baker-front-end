@@ -10,8 +10,15 @@ const OrderFinishPage = () => {
     (total, product) => total + product.price * product.count,
     0
   );
+  const firstName = localStorage.getItem('first_name');
+  const lastName = localStorage.getItem('last_name');
+  const epmloyeeId = JSON.parse(localStorage.getItem('selectedCashier')).id;
+  const simplifiedProducts = products.map((item) => ({
+    id: item.id,
+    count: item.count,
+  }));
 
-  console.log(totalPrice);
+  console.log(products);
 
   // const price = Object.values(products).reduce((total, product) => {
   //   return total + product.price * product.count;

@@ -96,7 +96,7 @@ const OrderStartPage = () => {
             color="black"
             error={!!firstNameError}
             helperText={firstNameError}
-            sx={{ marginBottom: 4 }}
+            sx={{ marginBottom: 1 }}
           />
           <TextField
             id="last_name"

@@ -2,11 +2,13 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Typography, Button } from '@mui/material';
 import { FetchWithToken } from '../services/DataBaseConnection';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import CashierCard from '../components/CashierCard';
 
 const OrderCashierPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { flow } = location.state || {};
   const [cashiers, setCashiers] = useState([]);
   const [selectedCashier, setSelectedCashier] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -51,7 +53,11 @@ const OrderCashierPage = () => {
   const handleReady = () => {
     if (selectedCashier) {
       localStorage.setItem('selectedCashier', JSON.stringify(selectedCashier));
-      navigate('/PaymentSelectionPage');
+      if (flow === 'order') {
+        navigate('/bestelling/afronden');
+      } else {
+        navigate('/PaymentSelectionPage');
+      }
     }
   };
 

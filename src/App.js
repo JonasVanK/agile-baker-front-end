@@ -23,6 +23,7 @@ const AccessibilityStatement = React.lazy(
 );
 const OrderStartPage = React.lazy(() => import('./pages/OrderStartPage'));
 const OrderSelectPage = React.lazy(() => import('./pages/OrderSelectPage'));
+const OrderFinishPage = React.lazy(() => import('./pages/OrderFinishPage'));
 const OrderCashierPage = React.lazy(() => import('./pages/OrderCashierPage'));
 const PaymentSelectionPage = React.lazy(
   () => import('./pages/PaymentSelectionPage')
@@ -97,6 +98,10 @@ function App() {
                     <Route
                       path="/bestelling/kassabeheerder"
                       element={<OrderCashierPage />}
+                    />
+                    <Route
+                      path="/bestelling/afronden"
+                      element={<OrderFinishPage />}
                     />
                     <Route
                       path="/PaymentSelectionPage"

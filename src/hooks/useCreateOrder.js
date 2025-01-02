@@ -13,10 +13,10 @@ const useCreateOrder = (
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    const fetchProducts = async () => {
+    const createOrder = async () => {
       try {
         const query = `
-          query mutation {
+          mutation {
             createOrder(order: {
               price: ${price},
               paid: false,
@@ -27,6 +27,7 @@ const useCreateOrder = (
               employee_id: "${employeeId}",
               products: ${products},
             })
+            { id }
           }
         `;
         await FetchWithToken(query);
@@ -37,7 +38,7 @@ const useCreateOrder = (
       }
     };
 
-    fetchProducts();
+    createOrder();
   });
 
   return { loading, error };

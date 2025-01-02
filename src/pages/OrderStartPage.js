@@ -36,14 +36,14 @@ const OrderStartPage = () => {
 
     // Validate name
     if (firstName === '') {
-      setFirstNameError('Vul de naam van de klant in.');
+      setFirstNameError('Vul de voornaam van de klant in.');
       error = true;
     } else {
       setFirstNameError('');
     }
 
     if (lastName === '') {
-      setLastNameError('Vul de naam van de klant in.');
+      setLastNameError('Vul de achternaam van de klant in.');
       error = true;
     } else {
       setLastNameError('');

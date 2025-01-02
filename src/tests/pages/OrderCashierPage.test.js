@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import OrderCashierPage from '../../pages/OrderCashierPage';
 import { FetchWithToken } from '../../services/DataBaseConnection';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import '@testing-library/jest-dom';
 import React from 'react';
 
@@ -12,12 +12,16 @@ jest.mock('../../services/DataBaseConnection', () => ({
 
 jest.mock('react-router-dom', () => ({
   useNavigate: jest.fn(),
+  useLocation: jest.fn(),
 }));
 
 // Mock localStorage
 beforeEach(() => {
   Storage.prototype.setItem = jest.fn();
   localStorage.clear();
+  useLocation.mockReturnValue({
+    state: { flow: 'order' }, // Default flow value
+  });
 });
 
 describe('OrderCashierPage', () => {
@@ -159,7 +163,7 @@ describe('OrderCashierPage', () => {
     );
 
     // Check if the navigate function was called
-    expect(mockNavigate).toHaveBeenCalledWith('/PaymentSelectionPage');
+    expect(mockNavigate).toHaveBeenCalledWith('/bestelling/afronden');
   });
 
   it('should disable "Klaar" button if no cashier is selected', async () => {

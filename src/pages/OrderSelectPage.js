@@ -89,7 +89,8 @@ const OrderSelectPage = () => {
   };
 
   const handleReady = () => {
-    navigate('/bestelling/kassabeheerder');
+    localStorage.setItem('products', JSON.stringify(selectedProducts));
+    navigate('/bestelling/kassabeheerder', { state: { flow: 'order' } });
   };
 
   if (loading) {

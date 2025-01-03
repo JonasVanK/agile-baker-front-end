@@ -23,8 +23,10 @@ const FormContainer = styled(Box)({
 
 const OrderStartPage = () => {
   const navigate = useNavigate();
-  const [name, setName] = useState('');
-  const [nameError, setNameError] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [firstNameError, setFirstNameError] = useState('');
+  const [lastNameError, setLastNameError] = useState('');
   const [date, setDate] = useState(null);
   const [dateError, setDateError] = useState('');
 
@@ -33,11 +35,18 @@ const OrderStartPage = () => {
     let error = false;
 
     // Validate name
-    if (name === '') {
-      setNameError('Vul de naam van de klant in.');
+    if (firstName === '') {
+      setFirstNameError('Vul de voornaam van de klant in.');
       error = true;
     } else {
-      setNameError('');
+      setFirstNameError('');
+    }
+
+    if (lastName === '') {
+      setLastNameError('Vul de achternaam van de klant in.');
+      error = true;
+    } else {
+      setLastNameError('');
     }
 
     // Validate date
@@ -58,7 +67,8 @@ const OrderStartPage = () => {
     if (!error) {
       // Save name and date in localStorage
       const isoDate = format(new Date(date), 'yyyy-MM-dd');
-      localStorage.setItem('name', name);
+      localStorage.setItem('first_name', firstName);
+      localStorage.setItem('last_name', lastName);
       localStorage.setItem('date', isoDate);
 
       navigate('/bestelling/selecteer');
@@ -75,17 +85,31 @@ const OrderStartPage = () => {
       <FormContainer>
         <form onSubmit={handleSubmit}>
           <TextField
-            id="name"
-            label="Naam klant"
-            autoComplete="name"
+            id="first_name"
+            label="Voornaam klant"
+            autoComplete="first_name"
             variant="outlined"
             fullWidth
             margin="normal"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
             color="black"
-            error={!!nameError}
-            helperText={nameError}
+            error={!!firstNameError}
+            helperText={firstNameError}
+            sx={{ marginBottom: 1 }}
+          />
+          <TextField
+            id="last_name"
+            label="Naam klant"
+            autoComplete="last_name"
+            variant="outlined"
+            fullWidth
+            margin="normal"
+            value={lastName}
+            onChange={(e) => setLastName(e.target.value)}
+            color="black"
+            error={!!lastNameError}
+            helperText={lastNameError}
             sx={{ marginBottom: 4 }}
           />
           <CustomWeekPicker

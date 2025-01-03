@@ -39,7 +39,8 @@ describe('OrderStartPage', () => {
     );
 
     expect(screen.getByText(/Bestelling maken/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Naam klant/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Voornaam klant/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Naam klant/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Klaar/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Terug/i })).toBeInTheDocument();
   });
@@ -54,7 +55,10 @@ describe('OrderStartPage', () => {
     fireEvent.click(screen.getByRole('button', { name: /Klaar/i }));
 
     expect(
-      screen.getByText(/Vul de naam van de klant in./i)
+      screen.getByText(/Vul de voornaam van de klant in./i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Vul de achternaam van de klant in./i)
     ).toBeInTheDocument();
     expect(screen.getByText(/Duid een datum aan./i)).toBeInTheDocument();
   });
@@ -68,13 +72,17 @@ describe('OrderStartPage', () => {
     );
 
     // Simulate name input
-    fireEvent.change(screen.getByLabelText(/Naam klant/i), {
-      target: { value: 'Test Name' },
+    fireEvent.change(screen.getByLabelText(/Voornaam klant/i), {
+      target: { value: 'Test' },
+    });
+
+    fireEvent.change(screen.getByLabelText(/Naam klant/), {
+      target: { value: 'Name' },
     });
 
     // Simulate past date selection
     fireEvent.click(screen.getByTestId('week-picker'));
-    fireEvent.change(screen.getByLabelText(/Naam klant/i), {
+    fireEvent.change(screen.getByLabelText(/Naam klant/), {
       target: { value: '2023-12-01' },
     }); // ISO past date
 
@@ -95,8 +103,12 @@ describe('OrderStartPage', () => {
     );
 
     // Simulate user entering a name in the input field
-    fireEvent.change(screen.getByLabelText(/Naam klant/i), {
-      target: { value: 'Test Name' },
+    fireEvent.change(screen.getByLabelText(/Voornaam klant/i), {
+      target: { value: 'Test' },
+    });
+
+    fireEvent.change(screen.getByLabelText(/Naam klant/), {
+      target: { value: 'Name' },
     });
 
     // Mock date picker (simulating user selecting a future date)

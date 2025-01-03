@@ -209,7 +209,9 @@ describe('OrderSelectPage', () => {
 
     // Check if navigate was called with the correct path
     await waitFor(() => {
-      expect(navigate).toHaveBeenCalledWith('/bestelling/kassabeheerder');
+      expect(navigate).toHaveBeenCalledWith('/bestelling/kassabeheerder', {
+        state: { flow: 'order' },
+      });
     });
   });
 });

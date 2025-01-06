@@ -144,7 +144,10 @@ const OverviewPage = () => {
       } catch (err) {
         console.error('Error fetching orders:', err);
         if (
-          err.message.includes('Failed to fetch orders, no orders to fetch')
+          err.message.includes('Failed to fetch orders, no orders to fetch') ||
+          err.message.includes(
+            'Failed to fetch default orders, no default orders to fetch'
+          )
         ) {
           setNoOrdersMessage('No orders found for this filter.');
         } else {

@@ -136,7 +136,7 @@ const OverviewPage = () => {
           data.getOrdersByDate || data.getDefaultOrdersByDayOfWeek || [];
 
         if (formattedOrders.length === 0) {
-          setNoOrdersMessage('No orders found for this filter.');
+          setNoOrdersMessage('Geen Bestellingen gevonden voor deze filter.');
         }
 
         setOrders(formattedOrders);
@@ -149,7 +149,7 @@ const OverviewPage = () => {
             'Failed to fetch default orders, no default orders to fetch'
           )
         ) {
-          setNoOrdersMessage('No orders found for this filter.');
+          setNoOrdersMessage('Geen Bestellingen gevonden voor deze filter.');
         } else {
           setError(true);
         }
@@ -204,10 +204,10 @@ const OverviewPage = () => {
           onChange={handleFilterChange}
           label="Filter"
         >
-          <MenuItem value="nextDay">Next Day Orders</MenuItem>
-          <MenuItem value="nextNextDay">Next Next Day Orders</MenuItem>
-          <MenuItem value="siteOrders">Site Orders</MenuItem>
-          <MenuItem value="weekOrders">Week Orders</MenuItem>
+          <MenuItem value="nextDay">Bestellingen van Morgen</MenuItem>
+          <MenuItem value="nextNextDay">Bestellingen van Overmorgen</MenuItem>
+          <MenuItem value="siteOrders">Site Bestellingen</MenuItem>
+          <MenuItem value="weekOrders">Week Bestellingen</MenuItem>
         </Select>
       </FormControl>
 
@@ -222,7 +222,7 @@ const OverviewPage = () => {
       >
         {error ? (
           <Typography align="center" color="error">
-            Failed to fetch orders. Please try again later.
+            Geen bestellingen gevonden, probeer later opnieuw.
           </Typography>
         ) : noOrdersMessage ? (
           <Typography align="center" color="textSecondary">
@@ -236,7 +236,7 @@ const OverviewPage = () => {
               </Typography>
               {siteOrder.orders.length === 0 ? (
                 <Typography align="center" color="textSecondary">
-                  No orders found for this site.
+                  Geen bestellingen gevonden voor deze site.
                 </Typography>
               ) : (
                 siteOrder.orders.map((order) => (

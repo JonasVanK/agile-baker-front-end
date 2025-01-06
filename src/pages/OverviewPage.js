@@ -16,11 +16,14 @@ const OverviewPage = () => {
   const [error, setError] = useState(false);
   const [filter, setFilter] = useState('nextDay'); // Default filter
   const [title, setTitle] = useState('Orders for Tomorrow');
+  const [noOrdersMessage, setNoOrdersMessage] = useState('');
 
   useEffect(() => {
     const fetchOrders = async () => {
       try {
         setLoading(true);
+        setError(false);
+        setNoOrdersMessage('');
         let query;
 
         // Dynamically set the query based on the filter
@@ -100,11 +103,22 @@ const OverviewPage = () => {
           data.getDefaultOrdersBySite ||
           data.getDefaultOrdersByDayOfWeek ||
           [];
+
+        if (formattedOrders.length === 0) {
+          setNoOrdersMessage('No orders found for this filter.');
+        }
+
         setOrders(formattedOrders);
         setLoading(false);
       } catch (err) {
         console.error('Error fetching orders:', err);
-        setError(true);
+        if (
+          err.message.includes('Failed to fetch orders, no orders to fetch')
+        ) {
+          setNoOrdersMessage('No orders found for this filter.');
+        } else {
+          setError(true);
+        }
         setLoading(false);
       }
     };
@@ -141,22 +155,6 @@ const OverviewPage = () => {
     );
   }
 
-  if (error) {
-    return (
-      <Box
-        display="flex"
-        flexDirection="column"
-        alignItems="center"
-        justifyContent="center"
-        minHeight="100vh"
-      >
-        <Typography color="error">
-          Failed to fetch orders. Please try again later.
-        </Typography>
-      </Box>
-    );
-  }
-
   return (
     <Box sx={{ padding: 4, backgroundColor: '#f9f9f9', minHeight: '100vh' }}>
       <Typography variant="h2" align="center" sx={{ marginBottom: 4 }}>
@@ -188,9 +186,13 @@ const OverviewPage = () => {
           padding: 2,
         }}
       >
-        {orders.length === 0 ? (
+        {error ? (
+          <Typography align="center" color="error">
+            Failed to fetch orders. Please try again later.
+          </Typography>
+        ) : noOrdersMessage ? (
           <Typography align="center" color="textSecondary">
-            No orders found.
+            {noOrdersMessage}
           </Typography>
         ) : (
           orders.map((order) => (
@@ -222,4 +224,5 @@ const OverviewPage = () => {
     </Box>
   );
 };
+
 export default OverviewPage;

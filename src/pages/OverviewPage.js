@@ -17,6 +17,28 @@ const OverviewPage = () => {
   const [filter, setFilter] = useState('nextDay'); // Default filter
   const [title, setTitle] = useState('Orders for Tomorrow');
   const [noOrdersMessage, setNoOrdersMessage] = useState('');
+  const [sites, setSites] = useState([]);
+
+  useEffect(() => {
+    const fetchSites = async () => {
+      try {
+        const siteQuery = `
+          query {
+            getSites {
+              id
+              name
+            }
+          }
+        `;
+        const siteData = await FetchWithToken(siteQuery);
+        setSites(siteData.getSites);
+      } catch (err) {
+        console.error('Error fetching sites:', err);
+      }
+    };
+
+    fetchSites();
+  }, []);
 
   useEffect(() => {
     const fetchOrders = async () => {
@@ -60,20 +82,32 @@ const OverviewPage = () => {
             setTitle('Orders for the Day After Tomorrow');
             break;
 
-          case 'siteOrders':
-            query = `
-              query {
-                getDefaultOrdersBySite(id: 1) {
-                  id
-                  products {
-                    product_name
-                    amount
-                  }
-                }
-              }
-            `;
+          case 'siteOrders': {
+            const siteOrders = await Promise.all(
+              sites.map(async (site) => {
+                const siteOrderQuery = `
+        query {
+          getDefaultOrdersBySite(id: ${site.id}) {
+            id
+            products {
+              product_name
+              amount
+            }
+          }
+        }
+      `;
+                const siteOrderData = await FetchWithToken(siteOrderQuery);
+                return {
+                  siteName: site.name,
+                  orders: siteOrderData.getDefaultOrdersBySite,
+                };
+              })
+            );
+            setOrders(siteOrders);
             setTitle('Site Orders');
-            break;
+            setLoading(false);
+            return;
+          }
 
           case 'weekOrders':
             query = `
@@ -99,10 +133,7 @@ const OverviewPage = () => {
 
         // Extract orders from response
         const formattedOrders =
-          data.getOrdersByDate ||
-          data.getDefaultOrdersBySite ||
-          data.getDefaultOrdersByDayOfWeek ||
-          [];
+          data.getOrdersByDate || data.getDefaultOrdersByDayOfWeek || [];
 
         if (formattedOrders.length === 0) {
           setNoOrdersMessage('No orders found for this filter.');
@@ -124,7 +155,7 @@ const OverviewPage = () => {
     };
 
     fetchOrders();
-  }, [filter]);
+  }, [filter, sites]);
 
   const getNextDayDate = () => {
     const date = new Date();
@@ -194,6 +225,41 @@ const OverviewPage = () => {
           <Typography align="center" color="textSecondary">
             {noOrdersMessage}
           </Typography>
+        ) : filter === 'siteOrders' ? (
+          orders.map((siteOrder) => (
+            <Box key={siteOrder.siteName}>
+              <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
+                {siteOrder.siteName}
+              </Typography>
+              {siteOrder.orders.length === 0 ? (
+                <Typography align="center" color="textSecondary">
+                  No orders found for this site.
+                </Typography>
+              ) : (
+                siteOrder.orders.map((order) => (
+                  <Box
+                    key={order.id}
+                    sx={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      padding: 2,
+                      borderBottom: '1px solid #ddd',
+                      ' &:last-child': { borderBottom: 'none' },
+                    }}
+                  >
+                    <Typography variant="body1" sx={{ fontWeight: 'bold' }}>
+                      {order.products.map((product) => (
+                        <span key={product.product_name}>
+                          {product.product_name} ({product.amount}) <br />
+                        </span>
+                      ))}
+                    </Typography>
+                  </Box>
+                ))
+              )}
+            </Box>
+          ))
         ) : (
           orders.map((order) => (
             <Box
@@ -210,7 +276,7 @@ const OverviewPage = () => {
               <Typography variant="body1" sx={{ fontWeight: 'bold' }}>
                 {order.people
                   ? `${order.people.first_name} ${order.people.last_name}`
-                  : 'Site Order'}
+                  : 'Order'}
               </Typography>
               <Typography variant="body2" color="textSecondary">
                 {filter === 'nextDay' || filter === 'nextNextDay'

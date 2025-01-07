@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import WeekPicker from '../../components/WeekPicker';
-import { format, startOfISOWeek } from 'date-fns';
+import { format, startOfISOWeek, subWeeks } from 'date-fns';
 
 describe('WeekPicker', () => {
   const mockOnDaySelect = jest.fn();
@@ -70,7 +70,9 @@ describe('WeekPicker', () => {
     // Navigate to the previous week
     fireEvent.click(previousWeekButton);
     expect(
-      screen.getByText(format(startOfISOWeek(new Date()), 'MMMM yyyy'))
+      screen.getByText(
+        format(subWeeks(startOfISOWeek(new Date()), 1), 'MMMM yyyy')
+      )
     ).toBeInTheDocument();
 
     // Navigate to the next week

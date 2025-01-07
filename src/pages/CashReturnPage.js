@@ -9,6 +9,8 @@ import {
   Typography,
   Button,
   ListItem,
+  Card,
+  CardActions,
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
@@ -24,33 +26,11 @@ const CashReturnContainer = styled(Box)(({ theme }) => ({
   padding: theme.spacing(2),
 }));
 
-const PaymentContainer = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  alignItems: 'flex-start',
-  gap: theme.spacing(4),
-  padding: theme.spacing(2),
-}));
-
-const CoinContainer = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'row',
-  flexWrap: 'wrap',
-}));
-
-const MoneyGrid = styled(List)(({ theme }) => ({
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-  gap: theme.spacing(2),
-  width: '100%',
-  padding: 0,
-}));
-
 const SelectedMoneyGrid = styled(List)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'row',
   flexWrap: 'wrap',
+  width: '100%',
 }));
 
 const MoneyCard = styled(CardActionArea)(({ theme }) => ({
@@ -72,6 +52,7 @@ const CashReturnPage = () => {
   const [returnMoney, setReturnMoney] = useState([]);
   const price = parseFloat(localStorage.getItem('totalPrice'));
   const cashReceived = parseFloat(localStorage.getItem('cashReceived'));
+  const idRef = useRef(0);
 
   const calculateChange = (price, paidAmount) => {
     if (paidAmount < price) {
@@ -79,30 +60,29 @@ const CashReturnPage = () => {
     }
 
     let change = paidAmount - price;
-    console.log(change);
     const changeDetails = [];
 
-    // Combine and sort BILLS and COINS in descending order of value
-    const denominations = [...BILLS, ...COINS].sort(
-      (a, b) => b.value - a.value
-    );
-
-    denominations.forEach((money) => {
+    availableMoney.forEach((money) => {
       while (change >= money.value) {
         change = (change - money.value).toFixed(2); // Fix floating-point precision
-        changeDetails.push({ ...money, id: money++ });
+        changeDetails.push({ ...money, id: idRef.current++ });
       }
     });
-    console.log(changeDetails);
     setReturnMoney(changeDetails);
+  };
+
+  const handleRemoveMoney = (value) => {
+    setAvailableMoney((prevMoney) =>
+      prevMoney.filter((money) => money.value !== value)
+    );
   };
 
   useEffect(() => {
     calculateChange(price, cashReceived);
-  }, []);
+  }, [availableMoney]);
 
   const handleReady = () => {
-    navigate('/cash/teruggeven');
+    navigate('/landing');
   };
 
   return (
@@ -110,6 +90,33 @@ const CashReturnPage = () => {
       <Typography variant="h1" align="center">
         Cash Teruggeven
       </Typography>
+      <SelectedMoneyGrid>
+        {Object.values(returnMoney).map((bill) => (
+          <ListItem
+            sx={{
+              width: bill.type === 'coin' ? '15%' : '30%',
+            }}
+            key={bill.id}
+          >
+            <MoneyCard>
+              <CardMedia
+                component="img"
+                image={bill.image}
+                alt={`Afbeelding van ${bill.value} Euro`}
+              />
+              <CardActions>
+                <Button
+                  size="small"
+                  color="error"
+                  onClick={() => handleRemoveMoney(bill.value)}
+                >
+                  Dit is er niet meer
+                </Button>
+              </CardActions>
+            </MoneyCard>
+          </ListItem>
+        ))}
+      </SelectedMoneyGrid>
       <Button
         variant="contained"
         color="secondary"

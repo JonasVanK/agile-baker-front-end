@@ -57,7 +57,7 @@ const PaymentSelectionPage = () => {
           >
             {/* Placeholder for Icon */}
             <img
-              src="/icons/cash-icon.png" // Replace with the actual cash icon path
+              src="/icons/cash-icon.jpg" // Replace with the actual cash icon path
               alt="Cash Icon"
               style={{ width: '90%' }}
             />
@@ -105,7 +105,7 @@ const PaymentSelectionPage = () => {
           >
             {/* Placeholder for Icon */}
             <img
-              src="/icons/payconiq-icon.png" // Replace with the actual Payconiq icon path
+              src="/icons/payconiq-icon.jpg" // Replace with the actual Payconiq icon path
               alt="Payconiq Icon"
               style={{ width: '90%', borderRadius: '8px' }}
             />

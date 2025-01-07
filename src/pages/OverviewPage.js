@@ -14,7 +14,7 @@ const OverviewPage = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const [filter, setFilter] = useState('nextDay'); // Default filter
+  const [filter, setFilter] = useState('nextDay');
   const [title, setTitle] = useState('Orders for Tomorrow');
   const [noOrdersMessage, setNoOrdersMessage] = useState('');
   const [sites, setSites] = useState([]);
@@ -48,7 +48,6 @@ const OverviewPage = () => {
         setNoOrdersMessage('');
         let query;
 
-        // Dynamically set the query based on the filter
         switch (filter) {
           case 'nextDay':
             query = `
@@ -130,9 +129,7 @@ const OverviewPage = () => {
         }
 
         const data = await FetchWithToken(query);
-        console.log('Response:', data);
 
-        // Extract orders from response
         const formattedOrders =
           data.getOrdersByDate || data.getDefaultOrdersByDayOfWeek || [];
 
@@ -196,7 +193,6 @@ const OverviewPage = () => {
         {title}
       </Typography>
 
-      {/* Filter Selection */}
       <FormControl fullWidth sx={{ marginBottom: 4 }}>
         <InputLabel id="filter-label">Filter</InputLabel>
         <Select
@@ -212,7 +208,6 @@ const OverviewPage = () => {
         </Select>
       </FormControl>
 
-      {/* Orders List */}
       <Box
         sx={{
           backgroundColor: '#fff',

@@ -86,16 +86,17 @@ const OverviewPage = () => {
             const siteOrders = await Promise.all(
               sites.map(async (site) => {
                 const siteOrderQuery = `
-        query {
-          getDefaultOrdersBySite(id: ${site.id}) {
-            id
-            products {
-              product_name
-              amount
-            }
-          }
-        }
-      `;
+                  query {
+                    getDefaultOrdersBySite(id: ${site.id}) {
+                      id
+                      day_of_week
+                      products {
+                        product_name
+                        amount
+                      }
+                    }
+                  }
+                `;
                 const siteOrderData = await FetchWithToken(siteOrderQuery);
                 return {
                   siteName: site.name,
@@ -136,7 +137,7 @@ const OverviewPage = () => {
           data.getOrdersByDate || data.getDefaultOrdersByDayOfWeek || [];
 
         if (formattedOrders.length === 0) {
-          setNoOrdersMessage('Geen Bestellingen gevonden voor deze filter.');
+          setNoOrdersMessage('No orders found for this filter.');
         }
 
         setOrders(formattedOrders);
@@ -149,7 +150,7 @@ const OverviewPage = () => {
             'Failed to fetch default orders, no default orders to fetch'
           )
         ) {
-          setNoOrdersMessage('Geen Bestellingen gevonden voor deze filter.');
+          setNoOrdersMessage('No orders found for this filter.');
         } else {
           setError(true);
         }
@@ -204,10 +205,10 @@ const OverviewPage = () => {
           onChange={handleFilterChange}
           label="Filter"
         >
-          <MenuItem value="nextDay">Bestellingen van Morgen</MenuItem>
-          <MenuItem value="nextNextDay">Bestellingen van Overmorgen</MenuItem>
-          <MenuItem value="siteOrders">Site Bestellingen</MenuItem>
-          <MenuItem value="weekOrders">Week Bestellingen</MenuItem>
+          <MenuItem value="nextDay">Next Day Orders</MenuItem>
+          <MenuItem value="nextNextDay">Next Next Day Orders</MenuItem>
+          <MenuItem value="siteOrders">Site Orders</MenuItem>
+          <MenuItem value="weekOrders">Week Orders</MenuItem>
         </Select>
       </FormControl>
 
@@ -222,7 +223,7 @@ const OverviewPage = () => {
       >
         {error ? (
           <Typography align="center" color="error">
-            Geen bestellingen gevonden, probeer later opnieuw.
+            Failed to fetch orders. Please try again later.
           </Typography>
         ) : noOrdersMessage ? (
           <Typography align="center" color="textSecondary">
@@ -236,7 +237,7 @@ const OverviewPage = () => {
               </Typography>
               {siteOrder.orders.length === 0 ? (
                 <Typography align="center" color="textSecondary">
-                  Geen bestellingen gevonden voor deze site.
+                  No orders found for this site.
                 </Typography>
               ) : (
                 siteOrder.orders.map((order) => (
@@ -257,6 +258,9 @@ const OverviewPage = () => {
                           {product.product_name} ({product.amount}) <br />
                         </span>
                       ))}
+                    </Typography>
+                    <Typography variant="body2" color="textSecondary">
+                      {order.day_of_week}
                     </Typography>
                   </Box>
                 ))

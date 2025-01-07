@@ -65,22 +65,17 @@ const CashRecievedPage = () => {
   const [selectedMoney, setSelectedMoney] = useState([]);
 
   const handleAddMoney = (money) => {
-    selectedMoney.push(money);
-    setSelectedMoney(selectedMoney.sort((a, b) => b.value - a.value));
+    const updatedMoney = [...selectedMoney, money].sort(
+      (a, b) => b.value - a.value
+    );
+    setSelectedMoney(updatedMoney);
     console.log(selectedMoney);
   };
 
-  // const handleRemoveProduct = (productId) => {
-  //   setSelectedProducts((prev) => {
-  //     const updated = { ...prev };
-  //     if (updated[productId].count > 1) {
-  //       updated[productId].count -= 1;
-  //     } else {
-  //       delete updated[productId];
-  //     }
-  //     return updated;
-  //   });
-  // };
+  const handleRemoveMoney = (value) => {
+    const updatedMoney = selectedMoney.filter((money) => money.value !== value);
+    setSelectedMoney(updatedMoney);
+  };
 
   const handleReady = () => {
     navigate('/bestelling/kassabeheerder');
@@ -102,6 +97,19 @@ const CashRecievedPage = () => {
           <Typography variant="h2" align="center">
             Geselecteerde producten
           </Typography>
+          <MoneyGrid>
+            {Object.values(selectedMoney).map((bill) => (
+              <ListItem key={bill.value}>
+                <MoneyCard onClick={() => handleRemoveMoney(bill.value)}>
+                  <CardMedia
+                    component="img"
+                    image={bill.image}
+                    alt={`Afbeelding van ${bill.value} Euro`}
+                  />
+                </MoneyCard>
+              </ListItem>
+            ))}
+          </MoneyGrid>
         </Box>
         <Box
           sx={{

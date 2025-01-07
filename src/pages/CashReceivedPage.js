@@ -2,9 +2,7 @@ import React, { useRef, useState } from 'react';
 import {
   Box,
   CardActionArea,
-  CardContent,
   CardMedia,
-  CircularProgress,
   List,
   Typography,
   Button,
@@ -12,7 +10,6 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
-import useFetchProducts from '../hooks/useFetchProducts';
 import { BILLS, COINS } from '../services/Money'; // Custom hook abstraction for data fetching
 
 const CashReceivedContainer = styled(Box)(({ theme }) => ({
@@ -33,7 +30,7 @@ const PaymentContainer = styled(Box)(({ theme }) => ({
   padding: theme.spacing(2),
 }));
 
-const CoinContainer = styled(Box)(({ theme }) => ({
+const CoinContainer = styled(Box)(() => ({
   display: 'flex',
   flexDirection: 'row',
   flexWrap: 'wrap',
@@ -47,7 +44,7 @@ const MoneyGrid = styled(List)(({ theme }) => ({
   padding: 0,
 }));
 
-const SelectedMoneyGrid = styled(List)(({ theme }) => ({
+const SelectedMoneyGrid = styled(List)(() => ({
   display: 'flex',
   flexDirection: 'row',
   flexWrap: 'wrap',

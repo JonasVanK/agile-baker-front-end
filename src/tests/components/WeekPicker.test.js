@@ -70,7 +70,10 @@ describe('WeekPicker', () => {
     // Navigate to the previous week
     fireEvent.click(previousWeekButton);
     expect(
-      screen.getByText(format(subWeeks(startOfISOWeek(new Date()), 1), 'MMMM yyyy'))
+      screen.getByText(
+        format(subWeeks(
+          startOfISOWeek(new Date()), 1), 'MMMM yyyy')
+      )
     ).toBeInTheDocument();
 
     // Navigate to the next week

@@ -28,7 +28,7 @@ const PaymentSelectionPage = () => {
       >
         {/* Cash Button */}
         <Button
-          onClick={() => navigate('/cash-payment')} // Replace with actual route
+          onClick={() => navigate('/cash/ontvangen')} // Replace with actual route
           sx={{
             display: 'flex',
             flexDirection: 'column',

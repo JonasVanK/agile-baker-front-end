@@ -114,6 +114,10 @@ function App() {
                       path="/cash/ontvangen"
                       element={<CashRecievedPage />}
                     />
+                    <Route
+                      path="/cash/teruggeven"
+                      element={<CashRecievedPage />}
+                    />
                     {/* Admin-only route */}
                     {user === 'admin' && (
                       <Route

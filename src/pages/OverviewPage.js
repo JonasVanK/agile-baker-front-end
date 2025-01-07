@@ -249,6 +249,7 @@ const OverviewPage = () => {
                       alignItems: 'center',
                       padding: 2,
                       borderBottom: '1px solid #ddd',
+                      width: '20%',
                       ' &:last-child': { borderBottom: 'none' },
                     }}
                   >

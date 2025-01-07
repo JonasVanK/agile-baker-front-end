@@ -2,19 +2,15 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Box,
   CardActionArea,
-  CardContent,
   CardMedia,
-  CircularProgress,
   List,
   Typography,
   Button,
   ListItem,
-  Card,
   CardActions,
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
-import useFetchProducts from '../hooks/useFetchProducts';
 import { BILLS, COINS } from '../services/Money'; // Custom hook abstraction for data fetching
 
 const CashReturnContainer = styled(Box)(({ theme }) => ({
@@ -26,7 +22,7 @@ const CashReturnContainer = styled(Box)(({ theme }) => ({
   padding: theme.spacing(2),
 }));
 
-const SelectedMoneyGrid = styled(List)(({ theme }) => ({
+const SelectedMoneyGrid = styled(List)(() => ({
   display: 'flex',
   flexDirection: 'row',
   flexWrap: 'wrap',
@@ -54,12 +50,35 @@ const CashReturnPage = () => {
   const cashReceived = parseFloat(localStorage.getItem('cashReceived'));
   const idRef = useRef(0);
 
-  const calculateChange = (price, paidAmount) => {
-    if (paidAmount < price) {
+  // const calculateChange = (price, paidAmount) => {
+  //   if (paidAmount < price) {
+  //     return { error: 'Er werd te weinig betaald.' };
+  //   }
+  //
+  //   let change = paidAmount - price;
+  //   const changeDetails = [];
+  //
+  //   availableMoney.forEach((money) => {
+  //     while (change >= money.value) {
+  //       change = (change - money.value).toFixed(2); // Fix floating-point precision
+  //       changeDetails.push({ ...money, id: idRef.current++ });
+  //     }
+  //   });
+  //   setReturnMoney(changeDetails);
+  // };
+
+  const handleRemoveMoney = (value) => {
+    setAvailableMoney((prevMoney) =>
+      prevMoney.filter((money) => money.value !== value)
+    );
+  };
+
+  useEffect(() => {
+    if (cashReceived < price) {
       return { error: 'Er werd te weinig betaald.' };
     }
 
-    let change = paidAmount - price;
+    let change = cashReceived - price;
     const changeDetails = [];
 
     availableMoney.forEach((money) => {
@@ -69,17 +88,7 @@ const CashReturnPage = () => {
       }
     });
     setReturnMoney(changeDetails);
-  };
-
-  const handleRemoveMoney = (value) => {
-    setAvailableMoney((prevMoney) =>
-      prevMoney.filter((money) => money.value !== value)
-    );
-  };
-
-  useEffect(() => {
-    calculateChange(price, cashReceived);
-  }, [availableMoney]);
+  }, [availableMoney, cashReceived, price]);
 
   const handleReady = () => {
     navigate('/landing');

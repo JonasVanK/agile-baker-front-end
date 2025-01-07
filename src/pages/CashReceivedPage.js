@@ -69,6 +69,7 @@ const MoneyCard = styled(CardActionArea)(({ theme }) => ({
 const CashRecievedPage = () => {
   const navigate = useNavigate();
   const [selectedMoney, setSelectedMoney] = useState([]);
+  const [error, setError] = useState('');
   const idRef = useRef(0);
 
   const handleAddMoney = (money) => {
@@ -84,11 +85,18 @@ const CashRecievedPage = () => {
   };
 
   const handleReady = () => {
-    const cashRecieved = selectedMoney.reduce(
+    const cashReceived = selectedMoney.reduce(
       (total, money) => total + money.value,
       0
     );
-    // navigate('/bestelling/kassabeheerder');
+
+    if (cashReceived < localStorage.getItem('totalPrice')) {
+      setError('Je hebt te weinig geld ontvangen.');
+    } else {
+      setError('');
+      localStorage.setItem('cashReceived', cashReceived);
+      navigate('/cash/teruggeven');
+    }
   };
 
   return (
@@ -181,6 +189,17 @@ const CashRecievedPage = () => {
           </MoneyGrid>
         </Box>
       </PaymentContainer>
+      {error ? (
+        <Typography
+          variant="body1"
+          color="error"
+          sx={{ mt: 2, fontSize: '1.5rem' }}
+        >
+          {error}
+        </Typography>
+      ) : (
+        <></>
+      )}
       <Button
         variant="contained"
         color="secondary"

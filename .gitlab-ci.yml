@@ -213,7 +213,7 @@ deploy_to_aws:
     - >
       sed -i "s|^\"name\".*|\"name\": \"Frontend\",|" task.json
     - >
-      sed -i "s|^\"image\".*|\"image\": \"$IMAGE_NAME_HTTPS\",|" task.json
+      sed -i "s|^\"image\".*|\"image\": \"$IMAGE_NAME_HTTP\",|" task.json
     - >
       sed -i "s|^\"credentialsParameter\".*|\"credentialsParameter\": \"$CREDENTIALS_ARN\"|" task.json
     - >
@@ -238,7 +238,6 @@ deploy_to_aws:
       sed -i "s|^\"fargatecpu\".*|\"cpu\": \"$FRONTEND_CPU\",|" task.json
     - >
       sed -i "s|^\"fargatememory\".*|\"memory\": \"$FRONTEND_MEMORY\"|" task.json
-    #- cat task.json
     - aws ecs register-task-definition --cli-input-json file://./task.json
     - aws ecs update-service --cluster $AWS_CLUSTER --service $FRONTEND_SERVICE --task-definition $FRONTEND_TASK_FAMILY
   rules:

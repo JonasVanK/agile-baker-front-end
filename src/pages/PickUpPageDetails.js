@@ -26,6 +26,8 @@ const PickUpPageDetails = () => {
         const query = `
           query {
             getOrder(id: ${orderId}) {
+              id
+              price
               products {
                 id
                 product_name
@@ -38,7 +40,7 @@ const PickUpPageDetails = () => {
         `;
 
         const data = await FetchWithToken(query);
-
+        localStorage.setItem('totalPrice', data.getOrder['price']);
         if (data.getOrder) {
           // Expand the product list to separate each item based on its quantity
           const expandedProducts = data.getOrder.products.flatMap((product) =>

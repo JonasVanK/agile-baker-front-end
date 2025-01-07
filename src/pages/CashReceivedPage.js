@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Box,
   CardActionArea,
@@ -28,7 +28,7 @@ const PaymentContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'row',
   justifyContent: 'space-between',
-  alignItems: 'center',
+  alignItems: 'flex-start',
   gap: theme.spacing(4),
   padding: theme.spacing(2),
 }));
@@ -47,6 +47,12 @@ const MoneyGrid = styled(List)(({ theme }) => ({
   padding: 0,
 }));
 
+const SelectedMoneyGrid = styled(List)(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+}));
+
 const MoneyCard = styled(CardActionArea)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
@@ -63,22 +69,26 @@ const MoneyCard = styled(CardActionArea)(({ theme }) => ({
 const CashRecievedPage = () => {
   const navigate = useNavigate();
   const [selectedMoney, setSelectedMoney] = useState([]);
+  const idRef = useRef(0);
 
   const handleAddMoney = (money) => {
-    const updatedMoney = [...selectedMoney, money].sort(
-      (a, b) => b.value - a.value
-    );
+    const updatedMoney = [
+      ...selectedMoney,
+      { ...money, id: idRef.current++ },
+    ].sort((a, b) => b.value - a.value);
     setSelectedMoney(updatedMoney);
-    console.log(selectedMoney);
   };
 
-  const handleRemoveMoney = (value) => {
-    const updatedMoney = selectedMoney.filter((money) => money.value !== value);
-    setSelectedMoney(updatedMoney);
+  const handleRemoveMoney = (id) => {
+    setSelectedMoney(selectedMoney.filter((money) => money.id !== id));
   };
 
   const handleReady = () => {
-    navigate('/bestelling/kassabeheerder');
+    const cashRecieved = selectedMoney.reduce(
+      (total, money) => total + money.value,
+      0
+    );
+    // navigate('/bestelling/kassabeheerder');
   };
 
   return (
@@ -95,12 +105,20 @@ const CashRecievedPage = () => {
           }}
         >
           <Typography variant="h2" align="center">
-            Geselecteerde producten
+            Geselecteerd geld
           </Typography>
-          <MoneyGrid>
+          <Typography variant="h3" align="center">
+            Te betalen: € {localStorage.getItem('totalPrice')}
+          </Typography>
+          <SelectedMoneyGrid>
             {Object.values(selectedMoney).map((bill) => (
-              <ListItem key={bill.value}>
-                <MoneyCard onClick={() => handleRemoveMoney(bill.value)}>
+              <ListItem
+                sx={{
+                  width: bill.type === 'coin' ? '15%' : '30%',
+                }}
+                key={bill.id}
+              >
+                <MoneyCard onClick={() => handleRemoveMoney(bill.id)}>
                   <CardMedia
                     component="img"
                     image={bill.image}
@@ -109,7 +127,7 @@ const CashRecievedPage = () => {
                 </MoneyCard>
               </ListItem>
             ))}
-          </MoneyGrid>
+          </SelectedMoneyGrid>
         </Box>
         <Box
           sx={{
@@ -163,6 +181,15 @@ const CashRecievedPage = () => {
           </MoneyGrid>
         </Box>
       </PaymentContainer>
+      <Button
+        variant="contained"
+        color="secondary"
+        size="large"
+        onClick={handleReady}
+        sx={{ fontSize: '1.2rem', padding: '10px 20px' }}
+      >
+        Klaar
+      </Button>
     </CashReceivedContainer>
   );
 };

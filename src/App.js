@@ -12,6 +12,7 @@ import {
   Navigate,
 } from 'react-router-dom';
 import CashRecievedPage from './pages/CashReceivedPage';
+import CashReturnPage from './pages/CashReturnPage';
 
 // Lazy-loaded components for improved performance.
 const AdminLogin = React.lazy(() => import('./pages/LoginPage'));
@@ -116,7 +117,7 @@ function App() {
                     />
                     <Route
                       path="/cash/teruggeven"
-                      element={<CashRecievedPage />}
+                      element={<CashReturnPage />}
                     />
                     {/* Admin-only route */}
                     {user === 'admin' && (

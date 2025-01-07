@@ -71,8 +71,7 @@ describe('WeekPicker', () => {
     fireEvent.click(previousWeekButton);
     expect(
       screen.getByText(
-        format(subWeeks(
-          startOfISOWeek(new Date()), 1), 'MMMM yyyy')
+        format(subWeeks(startOfISOWeek(new Date()), 1), 'MMMM yyyy')
       )
     ).toBeInTheDocument();
 

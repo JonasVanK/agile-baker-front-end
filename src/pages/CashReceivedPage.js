@@ -30,16 +30,25 @@ const PaymentContainer = styled(Box)(({ theme }) => ({
   padding: theme.spacing(2),
 }));
 
+const BillContainer = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'column',
+  flexWrap: 'wrap',
+  width: '70%',
+  gap: 5,
+}));
+
 const CoinContainer = styled(Box)(() => ({
   display: 'flex',
-  flexDirection: 'row',
+  flexDirection: 'column',
   flexWrap: 'wrap',
 }));
 
 const MoneyGrid = styled(List)(({ theme }) => ({
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-  gap: theme.spacing(2),
+  display: 'flex',
+  flexDirection: 'row',
+  // gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+  // gap: theme.spacing(2),
   width: '100%',
   padding: 0,
 }));
@@ -48,6 +57,7 @@ const SelectedMoneyGrid = styled(List)(() => ({
   display: 'flex',
   flexDirection: 'row',
   flexWrap: 'wrap',
+  // width: '100%',
 }));
 
 const MoneyCard = styled(CardActionArea)(({ theme }) => ({
@@ -140,24 +150,26 @@ const CashRecievedPage = () => {
             flexDirection: 'column',
             justifyContent: 'center',
             alignItems: 'center',
-            width: '20%',
+            width: '40%',
           }}
         >
           <Typography variant="h2" align="center">
             Geld
           </Typography>
           <MoneyGrid>
-            {BILLS.map((bill) => (
-              <li key={bill.value}>
-                <MoneyCard onClick={() => handleAddMoney(bill)}>
-                  <CardMedia
-                    component="img"
-                    image={bill.image}
-                    alt={`Afbeelding van ${bill.value} Euro`}
-                  />
-                </MoneyCard>
-              </li>
-            ))}
+            <BillContainer>
+              {BILLS.map((bill) => (
+                <li key={bill.value}>
+                  <MoneyCard onClick={() => handleAddMoney(bill)}>
+                    <CardMedia
+                      component="img"
+                      image={bill.image}
+                      alt={`Afbeelding van ${bill.value} Euro`}
+                    />
+                  </MoneyCard>
+                </li>
+              ))}
+            </BillContainer>
 
             <CoinContainer>
               {COINS.map((coin) => (

@@ -45,7 +45,7 @@ const CoinContainer = styled(Box)(() => ({
   width: '25%',
 }));
 
-const MoneyGrid = styled(List)(({ theme }) => ({
+const MoneyGrid = styled(List)(() => ({
   display: 'flex',
   flexDirection: 'row',
   justifyContent: 'space-around',

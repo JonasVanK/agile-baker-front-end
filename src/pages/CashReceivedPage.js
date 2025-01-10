@@ -48,6 +48,7 @@ const CoinContainer = styled(Box)(() => ({
 const MoneyGrid = styled(List)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'row',
+  justifyContent: 'space-around',
   // gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
   // gap: theme.spacing(2),
   width: '100%',
@@ -132,7 +133,8 @@ const CashRecievedPage = () => {
             Geselecteerd geld
           </Typography>
           <Typography variant="h3" align="center">
-            Te betalen: € {localStorage.getItem('totalPrice')}
+            Te betalen: €{' '}
+            {parseFloat(localStorage.getItem('totalPrice')).toFixed(2)}
           </Typography>
           <SelectedMoneyGrid>
             {Object.values(selectedMoney).map((bill) => (
@@ -142,11 +144,19 @@ const CashRecievedPage = () => {
                 }}
                 key={bill.id}
               >
-                <MoneyCard onClick={() => handleRemoveMoney(bill.id)}>
+                <MoneyCard
+                  onClick={() => handleRemoveMoney(bill.id)}
+                  sx={{
+                    borderRadius: bill.type === 'coin' ? '100%' : 0,
+                  }}
+                >
                   <CardMedia
                     component="img"
                     image={bill.image}
                     alt={`Afbeelding van ${bill.value} Euro`}
+                    sx={{
+                      borderRadius: bill.type === 'coin' ? '100%' : 0,
+                    }}
                   />
                 </MoneyCard>
               </ListItem>
@@ -156,6 +166,7 @@ const CashRecievedPage = () => {
             sx={{
               display: 'flex',
               justifyContent: 'space-between',
+              gap: 5,
             }}
           >
             <Button
@@ -235,6 +246,7 @@ const CashRecievedPage = () => {
                   <MoneyCard
                     sx={{
                       width: '100%',
+                      borderRadius: '100%',
                     }}
                     onClick={() => handleAddMoney(coin)}
                   >
@@ -242,6 +254,9 @@ const CashRecievedPage = () => {
                       component="img"
                       image={coin.image}
                       alt={`Afbeelding van ${coin.value} Euro`}
+                      sx={{
+                        borderRadius: '100%',
+                      }}
                     />
                   </MoneyCard>
                 </ListItem>

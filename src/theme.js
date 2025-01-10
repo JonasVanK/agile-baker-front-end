@@ -31,6 +31,11 @@ const theme = createTheme({
       marginBottom: 4,
       marginTop: 4,
     },
+    h3: {
+      fontSize: 25,
+      marginBottom: 4,
+      marginTop: 4,
+    },
   },
 });
 

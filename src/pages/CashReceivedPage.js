@@ -25,7 +25,7 @@ const PaymentContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'row',
   justifyContent: 'space-between',
-  alignItems: 'flex-start',
+  alignItems: 'stretch',
   gap: theme.spacing(4),
   padding: theme.spacing(2),
 }));
@@ -42,6 +42,7 @@ const CoinContainer = styled(Box)(() => ({
   display: 'flex',
   flexDirection: 'column',
   flexWrap: 'wrap',
+  width: '25%',
 }));
 
 const MoneyGrid = styled(List)(({ theme }) => ({
@@ -56,7 +57,9 @@ const MoneyGrid = styled(List)(({ theme }) => ({
 const SelectedMoneyGrid = styled(List)(() => ({
   display: 'flex',
   flexDirection: 'row',
+  alignItems: 'flex-start',
   flexWrap: 'wrap',
+  flexGrow: 1,
   // width: '100%',
 }));
 
@@ -108,7 +111,13 @@ const CashRecievedPage = () => {
 
   return (
     <CashReceivedContainer>
-      <Typography variant="h1" align="center">
+      <Typography
+        variant="h1"
+        align="center"
+        sx={{
+          mb: 0,
+        }}
+      >
         Cash Selecteren
       </Typography>
       <PaymentContainer>
@@ -143,14 +152,57 @@ const CashRecievedPage = () => {
               </ListItem>
             ))}
           </SelectedMoneyGrid>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+            }}
+          >
+            <Button
+              variant="contained"
+              color="secondary"
+              size="large"
+              onClick={() => navigate(-1)}
+              sx={{ fontSize: '1.2rem', padding: '10px 20px' }}
+            >
+              Terug
+            </Button>
+            {error ? (
+              <Typography
+                variant="body1"
+                color="error"
+                sx={{ mt: 2, fontSize: '1.5rem' }}
+              >
+                {error}
+              </Typography>
+            ) : (
+              <></>
+            )}
+            <Button
+              variant="contained"
+              color="secondary"
+              size="large"
+              onClick={handleReady}
+              sx={{ fontSize: '1.2rem', padding: '10px 20px' }}
+            >
+              Klaar
+            </Button>
+          </Box>
         </Box>
         <Box
           sx={{
             display: 'flex',
+            pl: 2,
+            pr: 2,
+            pb: 2,
             flexDirection: 'column',
             justifyContent: 'center',
             alignItems: 'center',
             width: '40%',
+            // border: 'solid 2px #333',
+            borderRadius: 3,
+            boxShadow:
+              '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
           }}
         >
           <Typography variant="h2" align="center">
@@ -176,7 +228,7 @@ const CashRecievedPage = () => {
                 <ListItem
                   key={coin.value}
                   sx={{
-                    width: '50%',
+                    // width: '50%',
                     padding: 0.5,
                   }}
                 >
@@ -198,26 +250,6 @@ const CashRecievedPage = () => {
           </MoneyGrid>
         </Box>
       </PaymentContainer>
-      {error ? (
-        <Typography
-          variant="body1"
-          color="error"
-          sx={{ mt: 2, fontSize: '1.5rem' }}
-        >
-          {error}
-        </Typography>
-      ) : (
-        <></>
-      )}
-      <Button
-        variant="contained"
-        color="secondary"
-        size="large"
-        onClick={handleReady}
-        sx={{ fontSize: '1.2rem', padding: '10px 20px' }}
-      >
-        Klaar
-      </Button>
     </CashReceivedContainer>
   );
 };

@@ -68,7 +68,16 @@ const OrderSelectPage = () => {
   const { products, loading, error } = useFetchProducts('monday', BREAD_IMAGES);
 
   const handleAddProduct = (product) => {
-    setSelectedProducts((prev) => [...prev, product]);
+    setSelectedProducts((prev) => {
+      const existingProduct = prev.find((p) => p.id === product.id);
+      if (existingProduct) {
+        return prev.map((p) =>
+          p.id === product.id ? { ...p, count: p.count + 1 } : p
+        );
+      } else {
+        return [...prev, { ...product, count: 1 }];
+      }
+    });
   };
 
   const handleRemoveProduct = (index) => {

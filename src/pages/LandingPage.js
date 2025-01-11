@@ -45,6 +45,7 @@ const LandingPage = () => {
       >
         <Typography
           variant="h1"
+          style={{ marginBottom: '2rem' }}
           sx={{
             mb: 4,
             fontSize: { xs: '2rem', sm: '3rem' }, // Adjust font size for different screen sizes
@@ -56,7 +57,7 @@ const LandingPage = () => {
         <ActionButton
           onClick={() => handleNavigation('/afhalen')}
           variant="contained"
-          color="secondary"
+          style={{ backgroundColor: '#983BF5' }}
           aria-label="Go to Pick-Up Orders page"
         >
           Afhalen
@@ -64,7 +65,7 @@ const LandingPage = () => {
         <ActionButton
           onClick={() => handleNavigation('/bestelling')}
           variant="contained"
-          color="secondary"
+          style={{ backgroundColor: '#4CF583' }}
           aria-label="Go to Create Order page"
         >
           Bestelling
@@ -72,7 +73,7 @@ const LandingPage = () => {
         <ActionButton
           onClick={() => handleNavigation('/overzicht')}
           variant="contained"
-          color="secondary"
+          style={{ backgroundColor: '#F5AB3B' }}
           aria-label="Go to Overview page"
         >
           Overzicht

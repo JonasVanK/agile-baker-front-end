@@ -88,7 +88,7 @@ const Header = ({ user, onLogout }) => {
               onClick={handlePanicButtonClick}
               aria-label="Panic Button"
             >
-              PANIC
+              PANIEK
             </Button>
           </Box>
 

@@ -16,7 +16,7 @@ const Footer = () => {
     >
       {/* Accessible Text */}
       <Typography variant="body2" component="p">
-        © 2024 Bakery - All Rights Reserved
+        ©<b> Vzw Kompas </b>
       </Typography>
 
       {/* High-Contrast Accessible Link */}

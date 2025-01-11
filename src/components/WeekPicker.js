@@ -7,6 +7,8 @@ import {
   startOfISOWeek,
   subWeeks,
   isSameDay,
+  startOfDay,
+  isBefore,
 } from 'date-fns';
 import { Box, Button, Typography } from '@mui/material';
 import { styled } from '@mui/system';
@@ -53,10 +55,20 @@ const CustomWeekPicker = ({ onDaySelect }) => {
     addDays(currentWeekStart, i)
   );
 
+  const today = startOfDay(new Date());
+
   const handleDaySelect = (day) => {
-    setSelectedDate(day.toISOString());
-    onDaySelect(day);
+    // Prevent selection of past days
+    if (!isBefore(day, today)) {
+      setSelectedDate(day.toISOString());
+      onDaySelect(day);
+    }
   };
+
+  // const handleDaySelect = (day) => {
+  //   setSelectedDate(day.toISOString());
+  //   onDaySelect(day);
+  // };
 
   return (
     <WeekPickerContainer>
@@ -111,8 +123,8 @@ const CustomWeekPicker = ({ onDaySelect }) => {
             </Typography>
             <Button
               variant={isSameDay(day, selectedDate) ? 'contained' : 'outlined'}
-              // variant="outlined"
               color={isSameDay(day, selectedDate) ? 'secondary' : 'black'}
+              disabled={isBefore(day, today)} // Disable past days here
               onClick={() => handleDaySelect(day)}
               sx={{
                 display: 'flex',

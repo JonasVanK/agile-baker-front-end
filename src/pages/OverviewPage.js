@@ -15,7 +15,7 @@ const OverviewPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [filter, setFilter] = useState('nextDay');
-  const [title, setTitle] = useState('Orders for Tomorrow');
+  const [title, setTitle] = useState('Bestellingen voor Morgen');
   const [noOrdersMessage, setNoOrdersMessage] = useState('');
   const [sites, setSites] = useState([]);
 
@@ -33,7 +33,7 @@ const OverviewPage = () => {
         const siteData = await FetchWithToken(siteQuery);
         setSites(siteData.getSites);
       } catch (err) {
-        console.error('Error fetching sites:', err);
+        console.error('Fout bij het ophalen van sites:', err);
       }
     };
 
@@ -62,7 +62,7 @@ const OverviewPage = () => {
                 }
               }
             `;
-            setTitle('Orders for Tomorrow');
+            setTitle('Bestellingen voor Morgen');
             break;
 
           case 'nextNextDay':
@@ -78,7 +78,7 @@ const OverviewPage = () => {
                 }
               }
             `;
-            setTitle('Orders for the Day After Tomorrow');
+            setTitle('Bestellingen voor Overmorgen');
             break;
 
           case 'siteOrders': {
@@ -104,7 +104,7 @@ const OverviewPage = () => {
               })
             );
             setOrders(siteOrders);
-            setTitle('Site Orders');
+            setTitle('Site Bestellingen');
             setLoading(false);
             return;
           }
@@ -121,7 +121,7 @@ const OverviewPage = () => {
                 }
               }
             `;
-            setTitle('Week Orders');
+            setTitle('Week Bestellingen');
             break;
 
           default:
@@ -134,20 +134,20 @@ const OverviewPage = () => {
           data.getOrdersByDate || data.getDefaultOrdersByDayOfWeek || [];
 
         if (formattedOrders.length === 0) {
-          setNoOrdersMessage('No orders found for this filter.');
+          setNoOrdersMessage('Geen bestellingen gevonden voor dit filter.');
         }
 
         setOrders(formattedOrders);
         setLoading(false);
       } catch (err) {
-        console.error('Error fetching orders:', err);
+        console.error('Fout bij het ophalen van bestellingen:', err);
         if (
           err.message.includes('Failed to fetch orders, no orders to fetch') ||
           err.message.includes(
             'Failed to fetch default orders, no default orders to fetch'
           )
         ) {
-          setNoOrdersMessage('No orders found for this filter.');
+          setNoOrdersMessage('Geen bestellingen gevonden voor dit filter.');
         } else {
           setError(true);
         }
@@ -201,10 +201,10 @@ const OverviewPage = () => {
           onChange={handleFilterChange}
           label="Filter"
         >
-          <MenuItem value="nextDay">Next Day Orders</MenuItem>
-          <MenuItem value="nextNextDay">Next Next Day Orders</MenuItem>
-          <MenuItem value="siteOrders">Site Orders</MenuItem>
-          <MenuItem value="weekOrders">Week Orders</MenuItem>
+          <MenuItem value="nextDay">Bestellingen voor Morgen</MenuItem>
+          <MenuItem value="nextNextDay">Bestellingen voor Overmorgen</MenuItem>
+          <MenuItem value="siteOrders">Site Bestellingen</MenuItem>
+          <MenuItem value="weekOrders">Week Bestellingen</MenuItem>
         </Select>
       </FormControl>
 
@@ -218,7 +218,7 @@ const OverviewPage = () => {
       >
         {error ? (
           <Typography align="center" color="error">
-            Failed to fetch orders. Please try again later.
+            Fout bij het ophalen van bestellingen. Probeer het later opnieuw.
           </Typography>
         ) : noOrdersMessage ? (
           <Typography align="center" color="textSecondary">
@@ -232,7 +232,7 @@ const OverviewPage = () => {
               </Typography>
               {siteOrder.orders.length === 0 ? (
                 <Typography align="center" color="textSecondary">
-                  No orders found for this site.
+                  Geen bestellingen gevonden voor deze site.
                 </Typography>
               ) : (
                 siteOrder.orders.map((order) => (
@@ -279,12 +279,12 @@ const OverviewPage = () => {
               <Typography variant="body1" sx={{ fontWeight: 'bold' }}>
                 {order.people
                   ? `${order.people.first_name} ${order.people.last_name}`
-                  : 'Order'}
+                  : 'Bestelling'}
               </Typography>
               <Typography variant="body2" color="textSecondary">
                 {filter === 'nextDay' || filter === 'nextNextDay'
-                  ? `Order Date: ${order.order_date}`
-                  : 'Custom Order'}
+                  ? `Besteldatum: ${order.order_date}`
+                  : 'Aangepaste Bestelling'}
               </Typography>
             </Box>
           ))

@@ -7,6 +7,7 @@ import {
   Typography,
   Button,
   ListItem,
+  Modal,
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
@@ -49,8 +50,6 @@ const MoneyGrid = styled(List)(() => ({
   display: 'flex',
   flexDirection: 'row',
   justifyContent: 'space-around',
-  // gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-  // gap: theme.spacing(2),
   width: '100%',
   padding: 0,
 }));
@@ -81,6 +80,7 @@ const CashReturnPage = () => {
   const [returnMoney, setReturnMoney] = useState([]);
   const [registryBills, setRegistryBills] = useState([...BILLS]);
   const [registryCoins, setRegistryCoins] = useState([...COINS]);
+  const [showSuccess, setShowSuccess] = useState(false);
   const price = parseFloat(localStorage.getItem('totalPrice'));
   const cashReceived = parseFloat(localStorage.getItem('cashReceived'));
   const idRef = useRef(0);
@@ -93,17 +93,17 @@ const CashReturnPage = () => {
     if (money.type === 'bill') {
       const updatedBills = registryBills.map((bill) => {
         if (bill.value === parseInt(money.value, 10)) {
-          return { ...bill, isPresent: true }; // Add `isPresent: true` to the matching object
+          return { ...bill, isPresent: true };
         }
-        return bill; // Keep other objects unchanged
+        return bill;
       });
       setRegistryBills(updatedBills);
     } else {
       const updatedCoins = registryCoins.map((coin) => {
         if (coin.value === parseFloat(money.value)) {
-          return { ...coin, isPresent: true }; // Add `isPresent: true` to the matching object
+          return { ...coin, isPresent: true };
         }
-        return coin; // Keep other objects unchanged
+        return coin;
       });
       setRegistryCoins(updatedCoins);
     }
@@ -119,7 +119,7 @@ const CashReturnPage = () => {
 
     availableMoney.forEach((money) => {
       while (change >= money.value) {
-        change = (change - money.value).toFixed(2); // Fix floating-point precision
+        change = (change - money.value).toFixed(2);
         changeDetails.push({ ...money, id: idRef.current++ });
       }
     });
@@ -127,7 +127,11 @@ const CashReturnPage = () => {
   }, [availableMoney, cashReceived, price]);
 
   const handleReady = () => {
-    navigate('/landing');
+    setShowSuccess(true);
+    setTimeout(() => {
+      setShowSuccess(false);
+      navigate('/landing');
+    }, 2000);
   };
 
   return (
@@ -214,7 +218,6 @@ const CashReturnPage = () => {
             justifyContent: 'center',
             alignItems: 'center',
             width: '40%',
-            // border: 'solid 2px #333',
             borderRadius: 3,
             boxShadow:
               '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
@@ -244,17 +247,16 @@ const CashReturnPage = () => {
                           left: 1,
                           width: '100%',
                           height: '100%',
-                          pointerEvents: 'none', // Allows clicks to pass through
+                          pointerEvents: 'none',
                         }}
                       >
-                        {/* First diagonal line */}
                         <Box
                           sx={{
                             position: 'absolute',
                             top: -3,
                             left: 0,
                             width: '115%',
-                            height: '5px', // Thickness of the line
+                            height: '5px',
                             backgroundColor: 'red',
                             transform: 'rotate(28deg)',
                             transformOrigin: 'top left',
@@ -274,7 +276,6 @@ const CashReturnPage = () => {
                 <ListItem
                   key={coin.value}
                   sx={{
-                    // width: '50%',
                     padding: 0.5,
                   }}
                 >
@@ -301,17 +302,16 @@ const CashReturnPage = () => {
                           left: 1,
                           width: '100%',
                           height: '100%',
-                          pointerEvents: 'none', // Allows clicks to pass through
+                          pointerEvents: 'none',
                         }}
                       >
-                        {/* First diagonal line */}
                         <Box
                           sx={{
                             position: 'absolute',
                             top: '10%',
                             left: '10%',
                             width: '110%',
-                            height: '5px', // Thickness of the line
+                            height: '5px',
                             backgroundColor: 'red',
                             transform: 'rotate(45deg)',
                             transformOrigin: 'top left',
@@ -328,6 +328,23 @@ const CashReturnPage = () => {
           </MoneyGrid>
         </Box>
       </PaymentContainer>
+      <Modal open={showSuccess}>
+        <Box
+          sx={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: 300,
+            bgcolor: 'background.paper',
+            boxShadow: 24,
+            p: 4,
+            textAlign: 'center',
+          }}
+        >
+          <Typography variant="h4">Betaling geslaagd</Typography>
+        </Box>
+      </Modal>
     </CashReturnContainer>
   );
 };

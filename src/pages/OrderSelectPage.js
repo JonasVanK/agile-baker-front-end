@@ -68,16 +68,10 @@ const OrderSelectPage = () => {
   const { products, loading, error } = useFetchProducts('monday', BREAD_IMAGES);
 
   const handleAddProduct = (product) => {
-    setSelectedProducts((prev) => {
-      const existingProduct = prev.find((p) => p.id === product.id);
-      if (existingProduct) {
-        return prev.map((p) =>
-          p.id === product.id ? { ...p, count: p.count + 1 } : p
-        );
-      } else {
-        return [...prev, { ...product, count: 1 }];
-      }
-    });
+    setSelectedProducts((prev) => [
+      ...prev,
+      { ...product, id: product.id, count: 1 },
+    ]);
   };
 
   const handleRemoveProduct = (index) => {
@@ -85,7 +79,23 @@ const OrderSelectPage = () => {
   };
 
   const handleReady = () => {
-    localStorage.setItem('products', JSON.stringify(selectedProducts));
+    const productCounts = selectedProducts.reduce((acc, product) => {
+      if (acc[product.id]) {
+        acc[product.id].count += 1;
+      } else {
+        acc[product.id] = { ...product, count: 1 };
+      }
+      return acc;
+    }, {});
+
+    const formattedProducts = Object.values(productCounts).map((product) => ({
+      id: product.id,
+      product_name: product.product_name,
+      price: product.price,
+      count: product.count,
+    }));
+
+    localStorage.setItem('products', JSON.stringify(formattedProducts));
     navigate('/bestelling/kassabeheerder', { state: { flow: 'order' } });
   };
 

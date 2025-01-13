@@ -7,7 +7,9 @@ import {
   Select,
   FormControl,
   InputLabel,
+  Button,
 } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 import { FetchWithToken } from '../services/DataBaseConnection';
 
 const OverviewPage = () => {
@@ -18,6 +20,7 @@ const OverviewPage = () => {
   const [title, setTitle] = useState('Bestellingen voor Morgen');
   const [noOrdersMessage, setNoOrdersMessage] = useState('');
   const [sites, setSites] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchSites = async () => {
@@ -59,6 +62,10 @@ const OverviewPage = () => {
                     first_name
                     last_name
                   }
+                  products {
+                    product_name
+                    amount
+                  }
                 }
               }
             `;
@@ -74,6 +81,10 @@ const OverviewPage = () => {
                   people {
                     first_name
                     last_name
+                  }
+                  products {
+                    product_name
+                    amount
                   }
                 }
               }
@@ -244,7 +255,7 @@ const OverviewPage = () => {
                       alignItems: 'center',
                       padding: 2,
                       borderBottom: '1px solid #ddd',
-                      width: '20%',
+                      width: '45%',
                       ' &:last-child': { borderBottom: 'none' },
                     }}
                   >
@@ -276,11 +287,18 @@ const OverviewPage = () => {
                 ' &:last-child': { borderBottom: 'none' },
               }}
             >
-              <Typography variant="body1" sx={{ fontWeight: 'bold' }}>
-                {order.people
-                  ? `${order.people.first_name} ${order.people.last_name}`
-                  : 'Bestelling'}
-              </Typography>
+              <Box>
+                <Typography variant="body1" sx={{ fontWeight: 'bold' }}>
+                  {order.people
+                    ? `${order.people.first_name} ${order.people.last_name}`
+                    : 'Bestelling'}
+                </Typography>
+                {order.products.map((product) => (
+                  <Typography key={product.product_name} variant="body2">
+                    {product.product_name} ({product.amount})
+                  </Typography>
+                ))}
+              </Box>
               <Typography variant="body2" color="textSecondary">
                 {filter === 'nextDay' || filter === 'nextNextDay'
                   ? `Besteldatum: ${order.order_date}`
@@ -290,6 +308,16 @@ const OverviewPage = () => {
           ))
         )}
       </Box>
+
+      <Button
+        variant="contained"
+        color="secondary"
+        size="large"
+        onClick={() => navigate(-1)}
+        sx={{ marginTop: 4 }}
+      >
+        Terug
+      </Button>
     </Box>
   );
 };

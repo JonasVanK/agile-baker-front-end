@@ -1,4 +1,3 @@
-// src/pages/OrderCashierPage.js
 import React, { useEffect, useState } from 'react';
 import { Box, Typography, Button } from '@mui/material';
 import { FetchWithToken } from '../services/DataBaseConnection';
@@ -22,21 +21,30 @@ const OrderCashierPage = () => {
               id
               first_name
               last_name
-              image
             }
           }
         `;
         const data = await FetchWithToken(query);
 
-        const cashiersWithFallback = data.getEmployees.map((cashier) => ({
-          ...cashier,
-          image:
-            cashier.image && cashier.image.trim() !== ''
-              ? cashier.image
-              : '/images/john_doe.png', // Fallback image
-        }));
+        const cashiersWithImages = data.getEmployees.map((cashier) => {
+          let image;
+          switch (cashier.first_name.toLowerCase()) {
+            case 'jonas':
+              image = '/images/jonas.png';
+              break;
+            case 'lieven':
+              image = '/images/lieven.jpg';
+              break;
+            case 'steven':
+              image = '/images/steven.jpg';
+              break;
+            default:
+              image = '/images/john_doe.png'; // Fallback image
+          }
+          return { ...cashier, image };
+        });
 
-        setCashiers(cashiersWithFallback);
+        setCashiers(cashiersWithImages);
         setLoading(false);
       } catch (err) {
         setLoading(false);

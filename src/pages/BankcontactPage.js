@@ -68,6 +68,15 @@ const BankcontactPage = () => {
           Betalen
         </Button>
       )}
+      <Button
+        variant="contained"
+        color="secondary"
+        size="large"
+        onClick={() => navigate(-1)}
+        sx={{ marginTop: 4 }}
+      >
+        Terug
+      </Button>
     </Box>
   );
 };

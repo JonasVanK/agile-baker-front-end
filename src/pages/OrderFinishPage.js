@@ -16,7 +16,7 @@ const OrderFinishContainer = styled(Box)(({ theme }) => ({
 const OrderFinishPage = () => {
   const navigate = useNavigate();
   const orderDate = localStorage.getItem('date');
-  const products = Object.values(JSON.parse(localStorage.getItem('products')));
+  const products = JSON.parse(localStorage.getItem('products')) || [];
   const totalPrice = products.reduce(
     (total, product) => total + product.price * product.count,
     0
@@ -44,6 +44,10 @@ const OrderFinishPage = () => {
 
   const handleReady = () => {
     navigate('/landing');
+  };
+
+  const handlePayNow = () => {
+    navigate('/afhalen');
   };
 
   const { loading, error } = useCreateOrder(
@@ -85,16 +89,28 @@ const OrderFinishPage = () => {
         </Typography>
       )}
 
-      <Button
-        variant="contained"
-        color="secondary"
-        size="large"
-        onClick={handleReady}
-        disabled={loading}
-        sx={{ fontSize: '1.2rem', padding: '10px 20px' }}
-      >
-        Klaar
-      </Button>
+      <Box sx={{ display: 'flex', gap: 2 }}>
+        <Button
+          variant="contained"
+          color="secondary"
+          size="large"
+          onClick={handleReady}
+          disabled={loading}
+          sx={{ fontSize: '1.2rem', padding: '10px 20px' }}
+        >
+          Klaar
+        </Button>
+        <Button
+          variant="contained"
+          color="primary"
+          size="large"
+          onClick={handlePayNow}
+          disabled={loading}
+          sx={{ fontSize: '1.2rem', padding: '10px 20px' }}
+        >
+          Nu Betalen
+        </Button>
+      </Box>
     </OrderFinishContainer>
   );
 };

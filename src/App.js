@@ -22,6 +22,7 @@ const AdminDashboard = React.lazy(() => import('./pages/AdminDashboardPage'));
 const BankcontactPage = React.lazy(() => import('./pages/BankcontactPage'));
 const CashReceivedPage = React.lazy(() => import('./pages/CashReceivedPage'));
 const CashReturnPage = React.lazy(() => import('./pages/CashReturnPage'));
+const PayconiqPage = React.lazy(() => import('./pages/PayconiqPage'));
 const AccessibilityStatement = React.lazy(
   () => import('./pages/AccessibilityStatementPage')
 );
@@ -96,6 +97,10 @@ function App() {
                     <Route
                       path="/pickup-details"
                       element={<PickUpPageDetails />}
+                    />
+                    <Route
+                      path="/payconiq-payment"
+                      element={<PayconiqPage />}
                     />
                     <Route
                       path="/bestelling/selecteer"

@@ -11,8 +11,6 @@ import {
   Routes,
   Navigate,
 } from 'react-router-dom';
-import CashRecievedPage from './pages/CashReceivedPage';
-import CashReturnPage from './pages/CashReturnPage';
 
 // Lazy-loaded components for improved performance.
 const AdminLogin = React.lazy(() => import('./pages/LoginPage'));
@@ -21,6 +19,9 @@ const OverviewPage = React.lazy(() => import('./pages/OverviewPage'));
 const PickUpPage = React.lazy(() => import('./pages/PickUpPage'));
 const PickUpPageDetails = React.lazy(() => import('./pages/PickUpPageDetails'));
 const AdminDashboard = React.lazy(() => import('./pages/AdminDashboardPage'));
+const BankcontactPage = React.lazy(() => import('./pages/BankcontactPage'));
+const CashReceivedPage = React.lazy(() => import('./pages/CashReceivedPage'));
+const CashReturnPage = React.lazy(() => import('./pages/CashReturnPage'));
 const AccessibilityStatement = React.lazy(
   () => import('./pages/AccessibilityStatementPage')
 );
@@ -91,6 +92,7 @@ function App() {
                     <Route path="/overzicht" element={<OverviewPage />} />
                     <Route path="/bestelling" element={<OrderStartPage />} />
                     <Route path="/afhalen" element={<PickUpPage />} />
+                    <Route path="/bankcontact" element={<BankcontactPage />} />
                     <Route
                       path="/pickup-details"
                       element={<PickUpPageDetails />}
@@ -113,7 +115,7 @@ function App() {
                     />
                     <Route
                       path="/cash/ontvangen"
-                      element={<CashRecievedPage />}
+                      element={<CashReceivedPage />}
                     />
                     <Route
                       path="/cash/teruggeven"

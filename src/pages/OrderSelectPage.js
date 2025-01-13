@@ -15,9 +15,15 @@ import useFetchProducts from '../hooks/useFetchProducts'; // Custom hook abstrac
 
 // Bread images from public folder
 const BREAD_IMAGES = [
-  '/images/bread1.jpg',
-  '/images/bread2.jpg',
-  '/images/bread3.jpg',
+  '/icons/icon_big_black.png',
+  '/icons/icon_big_blue.png',
+  '/icons/icon_big_brown.png',
+  '/icons/icon_big_green.png',
+  '/icons/icon_big_orange.png',
+  '/icons/icon_big_purple.png',
+  '/icons/icon_big_red.png',
+  '/icons/icon_big_white.png',
+  '/icons/icon_big_yellow.png',
 ];
 
 const OrderSelectContainer = styled(Box)(({ theme }) => ({

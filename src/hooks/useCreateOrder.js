@@ -39,7 +39,7 @@ const useCreateOrder = (
     };
 
     createOrder();
-  });
+  }, [price, date, firstName, lastName, employeeId, products]);
 
   return { loading, error };
 };

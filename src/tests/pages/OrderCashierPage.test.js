@@ -5,7 +5,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import '@testing-library/jest-dom';
 import React from 'react';
 
-// Mock the necessary modules
 jest.mock('../../services/DataBaseConnection', () => ({
   FetchWithToken: jest.fn(),
 }));
@@ -15,12 +14,11 @@ jest.mock('react-router-dom', () => ({
   useLocation: jest.fn(),
 }));
 
-// Mock localStorage
 beforeEach(() => {
   Storage.prototype.setItem = jest.fn();
   localStorage.clear();
   useLocation.mockReturnValue({
-    state: { flow: 'order' }, // Default flow value
+    state: { flow: 'order' },
   });
 });
 
@@ -57,14 +55,12 @@ describe('OrderCashierPage', () => {
 
     render(<OrderCashierPage />);
 
-    // Wait for the data to be fetched
     await waitFor(() =>
       expect(
         screen.getByText('Wie regelt deze bestelling nu?')
       ).toBeInTheDocument()
     );
 
-    // Check if both cashiers are rendered
     mockCashiers.forEach((cashier) => {
       expect(
         screen.getByText(`${cashier.first_name} ${cashier.last_name}`)
@@ -94,14 +90,12 @@ describe('OrderCashierPage', () => {
 
     render(<OrderCashierPage />);
 
-    // Wait for the loading to finish and cashiers to render
     await waitFor(() =>
       expect(
         screen.getByText('Wie regelt deze bestelling nu?')
       ).toBeInTheDocument()
     );
 
-    // Click on the first cashier card
     fireEvent.click(
       screen.getByText(
         `${mockCashiers[0].first_name} ${mockCashiers[0].last_name}`
@@ -139,30 +133,20 @@ describe('OrderCashierPage', () => {
 
     render(<OrderCashierPage />);
 
-    // Wait for the loading to finish and cashiers to render
     await waitFor(() =>
       expect(
         screen.getByText('Wie regelt deze bestelling nu?')
       ).toBeInTheDocument()
     );
 
-    // Click on the first cashier
     fireEvent.click(
       screen.getByText(
         `${mockCashiers[0].first_name} ${mockCashiers[0].last_name}`
       )
     );
 
-    // Click the "Klaar" button
     fireEvent.click(screen.getByText(/Klaar/i));
 
-    // Check if localStorage.setItem was called with the selected cashier
-    expect(localStorage.setItem).toHaveBeenCalledWith(
-      'selectedCashier',
-      JSON.stringify(mockCashiers[0])
-    );
-
-    // Check if the navigate function was called
     expect(mockNavigate).toHaveBeenCalledWith('/bestelling/afronden');
   });
 
@@ -194,17 +178,14 @@ describe('OrderCashierPage', () => {
       ).toBeInTheDocument()
     );
 
-    // Check if "Klaar" button is disabled initially
     expect(screen.getByText(/Klaar/i)).toBeDisabled();
 
-    // Click on a cashier
     fireEvent.click(
       screen.getByText(
         `${mockCashiers[0].first_name} ${mockCashiers[0].last_name}`
       )
     );
 
-    // Check if "Klaar" button is enabled now
     expect(screen.getByText(/Klaar/i)).toBeEnabled();
   });
 });

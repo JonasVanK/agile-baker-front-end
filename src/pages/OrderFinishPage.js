@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Box, Button, CircularProgress, Typography } from '@mui/material';
 import useCreateOrder from '../hooks/useCreateOrder';
 import { styled } from '@mui/system';
@@ -28,19 +28,6 @@ const OrderFinishPage = () => {
     id: item.id,
     amount: item.count,
   }));
-  const simplifiedProductsString = simplifiedProducts
-    .map(
-      (obj) =>
-        '{' +
-        Object.entries(obj)
-          .map(
-            ([key, value]) =>
-              `${key}: ${typeof value === 'string' ? `"${value}"` : value}`
-          )
-          .join(', ') +
-        '}'
-    )
-    .join(', ');
 
   const handleReady = () => {
     navigate('/landing');
@@ -50,14 +37,30 @@ const OrderFinishPage = () => {
     navigate('/afhalen');
   };
 
-  const { loading, error } = useCreateOrder(
+  const { createOrder, loading, error } = useCreateOrder();
+  const orderCreated = useRef(false);
+
+  useEffect(() => {
+    if (!orderCreated.current) {
+      createOrder(
+        totalPrice,
+        orderDate,
+        firstName,
+        lastName,
+        employeeId,
+        simplifiedProducts
+      );
+      orderCreated.current = true;
+    }
+  }, [
+    createOrder,
     totalPrice,
     orderDate,
     firstName,
     lastName,
     employeeId,
-    `[${simplifiedProductsString}]`
-  );
+    simplifiedProducts,
+  ]);
 
   return (
     <OrderFinishContainer>

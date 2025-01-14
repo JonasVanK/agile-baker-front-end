@@ -34,7 +34,7 @@ const useFetchProducts = (dayOfWeek, images = []) => {
       }
     };
 
-    fetchProducts();
+    fetchProducts().then((r) => r);
   }, [dayOfWeek, images]);
 
   return { products, loading, error };

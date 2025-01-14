@@ -30,18 +30,14 @@ const Header = ({ user, onLogout }) => {
   };
 
   const handlePanicButtonClick = () => {
-    // Retrieve the refreshToken from localStorage
     const accessToken = localStorage.getItem('accessToken');
 
-    // Clear localStorage
     localStorage.clear();
 
-    // Add the refreshToken back to localStorage
     if (accessToken) {
       localStorage.setItem('accessToken', accessToken);
     }
 
-    // Redirect to the landing page
     navigate('/');
   };
 

@@ -11,12 +11,11 @@ const PayconiqPage = () => {
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
-    // Simulate fetching the Payconiq payment URL
     setTimeout(() => {
       const paymentUrl = `https://payconiq.com/pay?amount=${totalAmount}`;
       setQrCodeUrl(paymentUrl);
       setLoading(false);
-    }, 2000); // Simulate delay
+    }, 2000);
   }, [totalAmount]);
 
   const handleComplete = () => {

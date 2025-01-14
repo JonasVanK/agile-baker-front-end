@@ -1,4 +1,3 @@
-// src/pages/AccessibilityStatementPage.js
 import React from 'react';
 import { Typography, Box, Button, Link, List, ListItem } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
@@ -20,12 +19,10 @@ const AccessibilityStatementPage = () => {
       }}
       aria-labelledby="accessibility-statement-title"
     >
-      {/* Page Metadata */}
       <Helmet>
         <title>Accessibility Statement | Vzw Kompas</title>
       </Helmet>
 
-      {/* Page Title */}
       <Typography
         id="accessibility-statement-title"
         variant="h4"
@@ -35,7 +32,6 @@ const AccessibilityStatementPage = () => {
         Toegankelijkheidsverklaring
       </Typography>
 
-      {/* Compliance Description */}
       <Typography variant="body1" sx={{ mb: 2 }}>
         Kompass verbindt zich ertoe deze site toegankelijk te maken, in
         overeenstemming met de volgende wetgeving: Bestuursdecreet van 7

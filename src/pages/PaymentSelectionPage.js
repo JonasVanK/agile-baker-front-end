@@ -25,7 +25,6 @@ const PaymentSelectionPage = () => {
           maxWidth: '600px',
         }}
       >
-        {/* Cash Button */}
         <Button
           onClick={() => navigate('/cash/ontvangen')}
           sx={{
@@ -72,7 +71,6 @@ const PaymentSelectionPage = () => {
           </Typography>
         </Button>
 
-        {/* Payconiq Button */}
         <Button
           onClick={() => navigate('/payconiq-payment')}
           sx={{
@@ -119,7 +117,6 @@ const PaymentSelectionPage = () => {
           </Typography>
         </Button>
 
-        {/* Bancontact Button */}
         <Button
           onClick={() => navigate('/bankcontact')}
           sx={{

@@ -5,7 +5,6 @@ import { Link as RouterLink } from 'react-router-dom';
 const Footer = () => {
   return (
     <Box
-      // Converted to use sx instead of style
       sx={{
         backgroundColor: '#f5f5f5',
         color: '#000',
@@ -14,12 +13,10 @@ const Footer = () => {
         marginTop: '2rem',
       }}
     >
-      {/* Accessible Text */}
       <Typography variant="body2" component="p">
         ©<b> Vzw Kompas </b>
       </Typography>
 
-      {/* High-Contrast Accessible Link */}
       <Typography variant="body2" component="p" sx={{ mt: 1 }}>
         <Link
           component={RouterLink}

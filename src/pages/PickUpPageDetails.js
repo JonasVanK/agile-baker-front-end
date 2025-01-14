@@ -11,7 +11,6 @@ const PickUpPageDetails = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Assuming the order ID is passed via state from the previous page
   const { orderId } = location.state || {};
 
   useEffect(() => {
@@ -42,7 +41,6 @@ const PickUpPageDetails = () => {
         const data = await FetchWithToken(query);
         localStorage.setItem('totalPrice', data.getOrder['price']);
         if (data.getOrder) {
-          // Expand the product list to separate each item based on its quantity
           const expandedProducts = data.getOrder.products.flatMap((product) =>
             Array(product.amount).fill({
               id: product.id,

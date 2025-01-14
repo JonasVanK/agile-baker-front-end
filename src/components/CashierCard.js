@@ -33,7 +33,6 @@ const CashierCard = ({ cashier, isSelected, onSelect }) => {
   );
 };
 
-// Added PropTypes for type checking
 CashierCard.propTypes = {
   cashier: PropTypes.shape({
     first_name: PropTypes.string.isRequired,

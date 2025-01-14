@@ -1,4 +1,3 @@
-// src/pages/LandingPage.js
 import React from 'react';
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { styled } from '@mui/system';
@@ -48,7 +47,7 @@ const LandingPage = () => {
           style={{ marginBottom: '2rem' }}
           sx={{
             mb: 4,
-            fontSize: { xs: '2rem', sm: '3rem' }, // Adjust font size for different screen sizes
+            fontSize: { xs: '2rem', sm: '3rem' },
             textAlign: 'center',
           }}
         >

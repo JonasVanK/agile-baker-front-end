@@ -13,7 +13,7 @@ const BankcontactPage = () => {
     setTimeout(() => {
       setLoading(false);
       setSuccess(true);
-    }, 2000); // Simulate payment processing delay
+    }, 2000);
   };
 
   const handleComplete = () => {

@@ -1,4 +1,3 @@
-// src/pages/LoginPage.js
 import React, { useState, useCallback } from 'react';
 import {
   Box,
@@ -49,7 +48,6 @@ const LoginPage = ({ onLogin }) => {
       setValidationErrors([]);
       setLoading(true);
 
-      // Frontend validation
       const errors = [];
       if (IsNull(name)) errors.push("Username can't be empty.");
       if (IsNull(password)) errors.push("Password can't be empty.");

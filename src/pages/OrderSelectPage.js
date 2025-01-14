@@ -11,9 +11,8 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
-import useFetchProducts from '../hooks/useFetchProducts'; // Custom hook abstraction for data fetching
+import useFetchProducts from '../hooks/useFetchProducts';
 
-// Bread images from public folder
 const BREAD_IMAGES = [
   '/icons/icon_big_black.png',
   '/icons/icon_big_blue.png',

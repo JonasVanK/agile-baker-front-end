@@ -58,21 +58,14 @@ const CustomWeekPicker = ({ onDaySelect }) => {
   const today = startOfDay(new Date());
 
   const handleDaySelect = (day) => {
-    // Prevent selection of past days
     if (!isBefore(day, today)) {
       setSelectedDate(day.toISOString());
       onDaySelect(day);
     }
   };
 
-  // const handleDaySelect = (day) => {
-  //   setSelectedDate(day.toISOString());
-  //   onDaySelect(day);
-  // };
-
   return (
     <WeekPickerContainer>
-      {/* Week Navigation */}
       <Box
         sx={{
           display: 'flex',
@@ -102,7 +95,6 @@ const CustomWeekPicker = ({ onDaySelect }) => {
         </Button>
       </Box>
 
-      {/* Days in Week */}
       <WeekDaysContainer>
         {daysInWeek.map((day) => (
           <DayContainer key={day.toISOString()}>
@@ -124,7 +116,7 @@ const CustomWeekPicker = ({ onDaySelect }) => {
             <Button
               variant={isSameDay(day, selectedDate) ? 'contained' : 'outlined'}
               color={isSameDay(day, selectedDate) ? 'secondary' : 'black'}
-              disabled={isBefore(day, today)} // Disable past days here
+              disabled={isBefore(day, today)}
               onClick={() => handleDaySelect(day)}
               sx={{
                 display: 'flex',

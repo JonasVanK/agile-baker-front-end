@@ -34,7 +34,6 @@ const OrderStartPage = () => {
     e.preventDefault();
     let error = false;
 
-    // Validate name
     if (firstName === '') {
       setFirstNameError('Vul de voornaam van de klant in.');
       error = true;
@@ -49,7 +48,6 @@ const OrderStartPage = () => {
       setLastNameError('');
     }
 
-    // Validate date
     if (date === null) {
       setDateError('Duid een datum aan.');
       error = true;
@@ -65,7 +63,6 @@ const OrderStartPage = () => {
     }
 
     if (!error) {
-      // Save name and date in localStorage
       const isoDate = format(new Date(date), 'yyyy-MM-dd');
       localStorage.setItem('first_name', firstName);
       localStorage.setItem('last_name', lastName);
@@ -114,7 +111,7 @@ const OrderStartPage = () => {
           />
           <CustomWeekPicker
             onDaySelect={(day) => {
-              setDate(format(new Date(day), 'yyyy-MM-dd')); // Store ISO date
+              setDate(format(new Date(day), 'yyyy-MM-dd'));
             }}
           />
           <Typography color="error">{dateError}</Typography>

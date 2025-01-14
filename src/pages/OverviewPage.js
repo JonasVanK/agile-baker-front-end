@@ -139,7 +139,7 @@ const OverviewPage = () => {
               daysOfWeek.map(async (day) => {
                 const weekOrderQuery = `
                   query {
-                    getDefaultOrdersByDayOfWeek(day_of_week: "${day}") {
+                    getOrdersByDayOfWeek(day_of_week: "${day}") {
                       id
                       products {
                         product_name

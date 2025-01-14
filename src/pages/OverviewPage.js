@@ -93,6 +93,11 @@ const OverviewPage = () => {
             break;
 
           case 'siteOrders': {
+            if (sites.length === 0) {
+              setLoading(false);
+              setNoOrdersMessage('Geen sites gevonden.');
+              return;
+            }
             const siteOrders = await Promise.all(
               sites.map(async (site) => {
                 const siteOrderQuery = `
@@ -110,7 +115,7 @@ const OverviewPage = () => {
                 const siteOrderData = await FetchWithToken(siteOrderQuery);
                 return {
                   siteName: site.name,
-                  orders: siteOrderData.getDefaultOrdersBySite,
+                  orders: siteOrderData.getDefaultOrdersBySite || [],
                 };
               })
             );
@@ -120,20 +125,41 @@ const OverviewPage = () => {
             return;
           }
 
-          case 'weekOrders':
-            query = `
-              query {
-                getDefaultOrdersByDayOfWeek(day_of_week: "monday") {
-                  id
-                  products {
-                    product_name
-                    amount
+          case 'weekOrders': {
+            const daysOfWeek = [
+              'monday',
+              'tuesday',
+              'wednesday',
+              'thursday',
+              'friday',
+              'saturday',
+              'sunday',
+            ];
+            const weekOrders = await Promise.all(
+              daysOfWeek.map(async (day) => {
+                const weekOrderQuery = `
+                  query {
+                    getDefaultOrdersByDayOfWeek(day_of_week: "${day}") {
+                      id
+                      products {
+                        product_name
+                        amount
+                      }
+                    }
                   }
-                }
-              }
-            `;
+                `;
+                const weekOrderData = await FetchWithToken(weekOrderQuery);
+                return {
+                  day,
+                  orders: weekOrderData.getDefaultOrdersByDayOfWeek || [],
+                };
+              })
+            );
+            setOrders(weekOrders);
             setTitle('Week Bestellingen');
-            break;
+            setLoading(false);
+            return;
+          }
 
           default:
             break;
@@ -145,7 +171,7 @@ const OverviewPage = () => {
           data.getOrdersByDate || data.getDefaultOrdersByDayOfWeek || [];
 
         if (formattedOrders.length === 0) {
-          setNoOrdersMessage('Geen bestellingen gevonden voor dit filter.');
+          setNoOrdersMessage('Geen bestellingen gevonden voor deze filter.');
         }
 
         setOrders(formattedOrders);
@@ -183,6 +209,7 @@ const OverviewPage = () => {
 
   const handleFilterChange = (event) => {
     setFilter(event.target.value);
+    setOrders([]);
   };
 
   if (loading) {

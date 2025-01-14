@@ -17,7 +17,7 @@ const OrderCashierPage = () => {
       try {
         const query = `
           query {
-            getEmployees {
+            getActiveEmployees {
               id
               first_name
               last_name
@@ -26,7 +26,7 @@ const OrderCashierPage = () => {
         `;
         const data = await FetchWithToken(query);
 
-        const cashiersWithImages = data.getEmployees.map((cashier) => {
+        const cashiersWithImages = data.getActiveEmployees.map((cashier) => {
           let image;
           switch (cashier.first_name.toLowerCase()) {
             case 'jonas':
@@ -39,7 +39,7 @@ const OrderCashierPage = () => {
               image = '/images/steven.jpg';
               break;
             default:
-              image = '/images/john_doe.png'; // Fallback image
+              image = '/images/john_doe.png';
           }
           return { ...cashier, image };
         });
@@ -83,7 +83,7 @@ const OrderCashierPage = () => {
         variant="h1"
         align="center"
         sx={{
-          fontSize: { xs: '2rem', sm: '3rem' }, // Responsive font size
+          fontSize: { xs: '2rem', sm: '3rem' },
           mb: 4,
         }}
       >

@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
-import { BILLS, COINS } from '../services/Money'; // Custom hook abstraction for data fetching
+import { bills, coins } from '../components/Money';
 
 const CashReturnContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
@@ -76,10 +76,10 @@ const MoneyCard = styled(CardActionArea)(({ theme }) => ({
 
 const CashReturnPage = () => {
   const navigate = useNavigate();
-  const [availableMoney, setAvailableMoney] = useState([...BILLS, ...COINS]);
+  const [availableMoney, setAvailableMoney] = useState([...bills, ...coins]);
   const [returnMoney, setReturnMoney] = useState([]);
-  const [registryBills, setRegistryBills] = useState([...BILLS]);
-  const [registryCoins, setRegistryCoins] = useState([...COINS]);
+  const [registryBills, setRegistryBills] = useState([...bills]);
+  const [registryCoins, setRegistryCoins] = useState([...coins]);
   const [showSuccess, setShowSuccess] = useState(false);
   const price = parseFloat(localStorage.getItem('totalPrice'));
   const cashReceived = parseFloat(localStorage.getItem('cashReceived'));
@@ -145,7 +145,7 @@ const CashReturnPage = () => {
       >
         Cash Teruggeven
       </Typography>
-      <PaymentContainer>
+      <PaymentContainer sx={{ width: '100%' }}>
         <Box
           sx={{
             display: 'flex',
@@ -215,8 +215,9 @@ const CashReturnPage = () => {
             pr: 2,
             pb: 2,
             flexDirection: 'column',
-            justifyContent: 'center',
+            justifyContent: 'flex-start',
             alignItems: 'center',
+            gap: 3,
             width: '40%',
             borderRadius: 3,
             boxShadow:

@@ -1,4 +1,4 @@
-export const BILLS = [
+export const bills = [
   {
     value: 50,
     type: 'bill',
@@ -21,7 +21,7 @@ export const BILLS = [
   },
 ];
 
-export const COINS = [
+export const coins = [
   {
     value: 2,
     type: 'coin',

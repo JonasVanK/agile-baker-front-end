@@ -84,6 +84,7 @@ const CashReturnPage = () => {
   const [returnHistory, setReturnHistory] = useState([]);
   const price = parseFloat(localStorage.getItem('totalPrice'));
   const cashReceived = parseFloat(localStorage.getItem('cashReceived'));
+  const [error, setError] = useState('');
   const idRef = useRef(0);
   const employeeDifficulty = JSON.parse(
     localStorage.getItem('selectedCashier')
@@ -92,36 +93,41 @@ const CashReturnPage = () => {
   const handleChangeMoney = (money) => {
     const valueToFind = money.value;
 
-    // Find the first item matching the value
-    const foundItemIndex = returnMoney.findIndex(
-      (bill) => bill.value === valueToFind
-    );
-
-    if (foundItemIndex !== -1) {
-      const updatedReturnMoney = returnMoney.filter(
-        (bill, index) => index !== foundItemIndex
+    if (money.value === 0.05) {
+      setError('5 Eurocent kan je niet wisselen. Vraag om hulp.');
+    } else {
+      setError('');
+      // Find the first item matching the value
+      const foundItemIndex = returnMoney.findIndex(
+        (bill) => bill.value === valueToFind
       );
 
-      // Update `availableMoney` to remove the selected money
-      const updatedAvailableMoney = availableMoney.filter(
-        (item) => item.value !== money.value
-      );
+      if (foundItemIndex !== -1) {
+        const updatedReturnMoney = returnMoney.filter(
+          (bill, index) => index !== foundItemIndex
+        );
 
-      let change = money.value;
-      const changeDetails = [];
+        // Update `availableMoney` to remove the selected money
+        const updatedAvailableMoney = availableMoney.filter(
+          (item) => item.value !== money.value
+        );
 
-      updatedAvailableMoney.forEach((money) => {
-        while (change >= money.value) {
-          change = (change - money.value).toFixed(2);
-          changeDetails.push({ ...money, id: idRef.current++ });
-        }
-      });
-      const newReturnMoney = [...updatedReturnMoney, ...changeDetails].sort(
-        (a, b) => b.value - a.value
-      );
-      setReturnMoney(newReturnMoney);
-      setAvailableMoney(updatedAvailableMoney);
-      setReturnHistory((prev) => [...prev, [...newReturnMoney]]);
+        let change = money.value;
+        const changeDetails = [];
+
+        updatedAvailableMoney.forEach((money) => {
+          while (change >= money.value) {
+            change = (change - money.value).toFixed(2);
+            changeDetails.push({ ...money, id: idRef.current++ });
+          }
+        });
+        const newReturnMoney = [...updatedReturnMoney, ...changeDetails].sort(
+          (a, b) => b.value - a.value
+        );
+        setReturnMoney(newReturnMoney);
+        setAvailableMoney(updatedAvailableMoney);
+        setReturnHistory((prev) => [...prev, [...newReturnMoney]]);
+      }
     }
   };
 
@@ -235,6 +241,17 @@ const CashReturnPage = () => {
             >
               Terug
             </Button>
+            {error ? (
+              <Typography
+                variant="body1"
+                color="error"
+                sx={{ mt: 2, fontSize: '1.5rem' }}
+              >
+                {error}
+              </Typography>
+            ) : (
+              <></>
+            )}
             <Button
               variant="contained"
               color="secondary"

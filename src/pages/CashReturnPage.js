@@ -81,40 +81,42 @@ const CashReturnPage = () => {
   const [registryCoins, setRegistryCoins] = useState([...COINS]);
   const price = parseFloat(localStorage.getItem('totalPrice'));
   const cashReceived = parseFloat(localStorage.getItem('cashReceived'));
+  const [result, setResult] = useState(null);
   const idRef = useRef(0);
 
   const handleChangeMoney = (money) => {
-    // if (type === 'bill') {
-    //   const billToRemove = registryBills.find(
-    //     (bill, index) => index === billClickCount
-    //   );
-    //   if (billToRemove) {
-    //     setAvailableMoney((prevMoney) =>
-    //       prevMoney.filter((item) => item.value !== billToRemove.value)
-    //     );
-    //     setRegistryBills((prevBills) =>
-    //       prevBills.map((bill, index) =>
-    //         index === billClickCount ? { ...bill, isPresent: true } : bill
-    //       )
-    //     );
-    //     setBillClickCount((prevCount) => prevCount + 1);
-    //   }
-    // } else {
-    //   const coinToRemove = registryCoins.find(
-    //     (coin, index) => index === coinClickCount
-    //   );
-    //   if (coinToRemove) {
-    //     setAvailableMoney((prevMoney) =>
-    //       prevMoney.filter((item) => item.value !== coinToRemove.value)
-    //     );
-    //     setRegistryCoins((prevCoins) =>
-    //       prevCoins.map((coin, index) =>
-    //         index === coinClickCount ? { ...coin, isPresent: true } : coin
-    //       )
-    //     );
-    //     setCoinClickCount((prevCount) => prevCount + 1);
-    //   }
-    // }
+    const valueToFind = money.value;
+
+    // Find the first item matching the value
+    const foundItemIndex = returnMoney.findIndex(
+      (bill) => bill.value === valueToFind
+    );
+
+    if (foundItemIndex !== -1) {
+      const updatedReturnMoney = returnMoney.filter(
+        (bill, index) => index !== foundItemIndex
+      );
+
+      // Update `availableMoney` to remove the selected money
+      const updatedAvailableMoney = availableMoney.filter(
+        (item) => item.value !== money.value
+      );
+
+      let change = money.value;
+      const changeDetails = [];
+
+      updatedAvailableMoney.forEach((money) => {
+        while (change >= money.value) {
+          change = (change - money.value).toFixed(2);
+          changeDetails.push({ ...money, id: idRef.current++ });
+        }
+      });
+      const newReturnMoney = [...updatedReturnMoney, ...changeDetails].sort(
+        (a, b) => b.value - a.value
+      );
+      setReturnMoney(newReturnMoney);
+      setAvailableMoney(updatedAvailableMoney);
+    }
   };
 
   useEffect(() => {
@@ -125,14 +127,14 @@ const CashReturnPage = () => {
     let change = cashReceived - price;
     const changeDetails = [];
 
-    availableMoney.forEach((money) => {
+    [...BILLS, ...COINS].forEach((money) => {
       while (change >= money.value) {
         change = (change - money.value).toFixed(2);
         changeDetails.push({ ...money, id: idRef.current++ });
       }
     });
     setReturnMoney(changeDetails);
-  }, [availableMoney, cashReceived, price]);
+  }, [cashReceived, price]);
 
   const handleReady = () => {
     navigate('/landing');

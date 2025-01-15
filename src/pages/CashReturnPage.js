@@ -79,6 +79,7 @@ const CashReturnPage = () => {
   const navigate = useNavigate();
   const [availableMoney, setAvailableMoney] = useState([...BILLS, ...COINS]);
   const [returnMoney, setReturnMoney] = useState([]);
+  const [returnHistory, setReturnHistory] = useState([]);
   const price = parseFloat(localStorage.getItem('totalPrice'));
   const cashReceived = parseFloat(localStorage.getItem('cashReceived'));
   const idRef = useRef(0);
@@ -118,6 +119,15 @@ const CashReturnPage = () => {
       );
       setReturnMoney(newReturnMoney);
       setAvailableMoney(updatedAvailableMoney);
+      setReturnHistory((prev) => [...prev, [...newReturnMoney]]);
+    }
+  };
+
+  const handleUndo = () => {
+    if (returnHistory.length !== 1) {
+      returnHistory.pop();
+      const prevReturn = returnHistory.at(-1);
+      setReturnMoney(prevReturn);
     }
   };
 
@@ -136,6 +146,7 @@ const CashReturnPage = () => {
       }
     });
     setReturnMoney(changeDetails);
+    setReturnHistory([changeDetails]);
   }, [cashReceived, price]);
 
   const handleReady = () => {
@@ -287,6 +298,15 @@ const CashReturnPage = () => {
                 ))}
               </CoinContainer>
             </MoneyGrid>
+            <Button
+              variant="contained"
+              color="error"
+              size="large"
+              onClick={handleUndo}
+              sx={{ fontSize: '1.2rem', padding: '10px 20px' }}
+            >
+              Stap terug
+            </Button>
           </Box>
         ) : (
           <></>

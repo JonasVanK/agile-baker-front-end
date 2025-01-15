@@ -79,44 +79,42 @@ const CashReturnPage = () => {
   const [returnMoney, setReturnMoney] = useState([]);
   const [registryBills, setRegistryBills] = useState([...BILLS]);
   const [registryCoins, setRegistryCoins] = useState([...COINS]);
-  const [billClickCount, setBillClickCount] = useState(0);
-  const [coinClickCount, setCoinClickCount] = useState(0);
   const price = parseFloat(localStorage.getItem('totalPrice'));
   const cashReceived = parseFloat(localStorage.getItem('cashReceived'));
   const idRef = useRef(0);
 
-  const handleRemoveMoney = (type) => {
-    if (type === 'bill') {
-      const billToRemove = registryBills.find(
-        (bill, index) => index === billClickCount
-      );
-      if (billToRemove) {
-        setAvailableMoney((prevMoney) =>
-          prevMoney.filter((item) => item.value !== billToRemove.value)
-        );
-        setRegistryBills((prevBills) =>
-          prevBills.map((bill, index) =>
-            index === billClickCount ? { ...bill, isPresent: true } : bill
-          )
-        );
-        setBillClickCount((prevCount) => prevCount + 1);
-      }
-    } else {
-      const coinToRemove = registryCoins.find(
-        (coin, index) => index === coinClickCount
-      );
-      if (coinToRemove) {
-        setAvailableMoney((prevMoney) =>
-          prevMoney.filter((item) => item.value !== coinToRemove.value)
-        );
-        setRegistryCoins((prevCoins) =>
-          prevCoins.map((coin, index) =>
-            index === coinClickCount ? { ...coin, isPresent: true } : coin
-          )
-        );
-        setCoinClickCount((prevCount) => prevCount + 1);
-      }
-    }
+  const handleChangeMoney = (money) => {
+    // if (type === 'bill') {
+    //   const billToRemove = registryBills.find(
+    //     (bill, index) => index === billClickCount
+    //   );
+    //   if (billToRemove) {
+    //     setAvailableMoney((prevMoney) =>
+    //       prevMoney.filter((item) => item.value !== billToRemove.value)
+    //     );
+    //     setRegistryBills((prevBills) =>
+    //       prevBills.map((bill, index) =>
+    //         index === billClickCount ? { ...bill, isPresent: true } : bill
+    //       )
+    //     );
+    //     setBillClickCount((prevCount) => prevCount + 1);
+    //   }
+    // } else {
+    //   const coinToRemove = registryCoins.find(
+    //     (coin, index) => index === coinClickCount
+    //   );
+    //   if (coinToRemove) {
+    //     setAvailableMoney((prevMoney) =>
+    //       prevMoney.filter((item) => item.value !== coinToRemove.value)
+    //     );
+    //     setRegistryCoins((prevCoins) =>
+    //       prevCoins.map((coin, index) =>
+    //         index === coinClickCount ? { ...coin, isPresent: true } : coin
+    //       )
+    //     );
+    //     setCoinClickCount((prevCount) => prevCount + 1);
+    //   }
+    // }
   };
 
   useEffect(() => {
@@ -146,7 +144,19 @@ const CashReturnPage = () => {
         Cash Teruggeven
       </Typography>
       <PaymentContainer>
-        <Box sx={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            width: '100%',
+            pl: 2,
+            pr: 2,
+            pb: 2,
+            borderRadius: 3,
+            boxShadow:
+              '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
+          }}
+        >
           <Typography variant="h2" align="center">
             Terug te geven: € {(cashReceived - price).toFixed(2)}
           </Typography>
@@ -158,7 +168,6 @@ const CashReturnPage = () => {
               >
                 <MoneyCard
                   sx={{ borderRadius: bill.type === 'coin' ? '100%' : 0 }}
-                  onClick={() => handleRemoveMoney(bill.type)}
                 >
                   <CardMedia
                     component="img"
@@ -213,38 +222,13 @@ const CashReturnPage = () => {
             <BillContainer>
               {registryBills.map((bill) => (
                 <li key={bill.value}>
-                  <MoneyCard onClick={() => handleRemoveMoney('bill')}>
+                  <MoneyCard onClick={() => handleChangeMoney(bill)}>
                     <CardMedia
                       component="img"
                       image={bill.image}
                       alt={`Afbeelding van ${bill.value} Euro`}
                       sx={{ background: 'gray' }}
                     />
-                    {bill.isPresent && (
-                      <Box
-                        sx={{
-                          position: 'absolute',
-                          top: 1,
-                          left: 1,
-                          width: '100%',
-                          height: '100%',
-                          pointerEvents: 'none',
-                        }}
-                      >
-                        <Box
-                          sx={{
-                            position: 'absolute',
-                            top: -3,
-                            left: 0,
-                            width: '115%',
-                            height: '5px',
-                            backgroundColor: 'red',
-                            transform: 'rotate(28deg)',
-                            transformOrigin: 'top left',
-                          }}
-                        />
-                      </Box>
-                    )}
                   </MoneyCard>
                 </li>
               ))}
@@ -255,7 +239,7 @@ const CashReturnPage = () => {
                 <ListItem key={coin.value} sx={{ padding: 0.5 }}>
                   <MoneyCard
                     sx={{ width: '100%', borderRadius: '100%' }}
-                    onClick={() => handleRemoveMoney('coin')}
+                    onClick={() => handleChangeMoney(coin)}
                   >
                     <CardMedia
                       component="img"
@@ -263,31 +247,6 @@ const CashReturnPage = () => {
                       alt={`Afbeelding van ${coin.value} Euro`}
                       sx={{ borderRadius: '100%' }}
                     />
-                    {coin.isPresent && (
-                      <Box
-                        sx={{
-                          position: 'absolute',
-                          top: 1,
-                          left: 1,
-                          width: '100%',
-                          height: '100%',
-                          pointerEvents: 'none',
-                        }}
-                      >
-                        <Box
-                          sx={{
-                            position: 'absolute',
-                            top: '10%',
-                            left: '10%',
-                            width: '110%',
-                            height: '5px',
-                            backgroundColor: 'red',
-                            transform: 'rotate(45deg)',
-                            transformOrigin: 'top left',
-                          }}
-                        />
-                      </Box>
-                    )}
                   </MoneyCard>
                 </ListItem>
               ))}

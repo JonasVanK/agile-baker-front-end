@@ -80,6 +80,7 @@ const Header = ({ user, onLogout }) => {
           <Box sx={{ display: 'flex', justifyContent: 'center', flexGrow: 1 }}>
             <Button
               color="error"
+              style={{ fontSize: '1.2rem', padding: '10px 20px' }}
               variant="contained"
               onClick={handlePanicButtonClick}
               aria-label="Panic Button"

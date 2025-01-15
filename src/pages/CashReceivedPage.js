@@ -83,7 +83,7 @@ const CashRecievedPage = () => {
   const navigate = useNavigate();
   const [selectedMoney, setSelectedMoney] = useState([]);
   const [error, setError] = useState('');
-  const [manualPrice, setManualPrice] = useState(0);
+  const [manualPrice, setManualPrice] = useState();
   const idRef = useRef(0);
   const employeeDifficulty = JSON.parse(
     localStorage.getItem('selectedCashier')

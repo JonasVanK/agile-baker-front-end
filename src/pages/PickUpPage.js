@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Box, Typography, CircularProgress, Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
@@ -11,15 +11,15 @@ const PickUpPage = () => {
   const [error, setError] = useState(false);
   const navigate = useNavigate();
 
-  const currentDate = new Date();
-  const formattedDate = format(currentDate, 'EEEE dd/MM/yyyy'); // "Maandag 04/12/2024"
+  const currentDate = useMemo(() => new Date(), []);
+  const formattedDate = format(currentDate, 'yyyy-MM-dd');
 
   useEffect(() => {
     const fetchOrders = async () => {
       try {
         const query = `
           query {
-            getOrders {
+            getOrdersByDate(date: "${formattedDate}") {
               id
               completed
               order_date
@@ -48,7 +48,7 @@ const PickUpPage = () => {
     };
 
     fetchOrders();
-  }, []);
+  }, [formattedDate]);
 
   if (loading) {
     return (

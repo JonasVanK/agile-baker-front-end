@@ -77,11 +77,8 @@ const CashReturnPage = () => {
   const navigate = useNavigate();
   const [availableMoney, setAvailableMoney] = useState([...BILLS, ...COINS]);
   const [returnMoney, setReturnMoney] = useState([]);
-  const [registryBills, setRegistryBills] = useState([...BILLS]);
-  const [registryCoins, setRegistryCoins] = useState([...COINS]);
   const price = parseFloat(localStorage.getItem('totalPrice'));
   const cashReceived = parseFloat(localStorage.getItem('cashReceived'));
-  const [result, setResult] = useState(null);
   const idRef = useRef(0);
 
   const handleChangeMoney = (money) => {
@@ -222,7 +219,7 @@ const CashReturnPage = () => {
           </Typography>
           <MoneyGrid>
             <BillContainer>
-              {registryBills.map((bill) => (
+              {BILLS.map((bill) => (
                 <li key={bill.value}>
                   <MoneyCard onClick={() => handleChangeMoney(bill)}>
                     <CardMedia
@@ -237,7 +234,7 @@ const CashReturnPage = () => {
             </BillContainer>
 
             <CoinContainer>
-              {registryCoins.map((coin) => (
+              {COINS.map((coin) => (
                 <ListItem key={coin.value} sx={{ padding: 0.5 }}>
                   <MoneyCard
                     sx={{ width: '100%', borderRadius: '100%' }}

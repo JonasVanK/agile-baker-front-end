@@ -1,3 +1,4 @@
+// src/tests/components/Footer.test.js
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
@@ -7,15 +8,25 @@ import '@testing-library/jest-dom';
 describe('Footer Component', () => {
   it('renders the copyright text', () => {
     render(
-      <MemoryRouter>
+      <MemoryRouter
+        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      >
         <Footer />
       </MemoryRouter>
     );
+
+    expect(
+      screen.getByText((content) => {
+        return content.startsWith('©');
+      })
+    ).toBeInTheDocument();
   });
 
   it('renders the accessibility statement link with correct attributes', () => {
     render(
-      <MemoryRouter>
+      <MemoryRouter
+        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      >
         <Footer />
       </MemoryRouter>
     );
@@ -31,7 +42,9 @@ describe('Footer Component', () => {
 
   it('navigates correctly when the accessibility link is clicked', () => {
     render(
-      <MemoryRouter>
+      <MemoryRouter
+        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      >
         <Footer />
       </MemoryRouter>
     );

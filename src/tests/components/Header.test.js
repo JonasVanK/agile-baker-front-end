@@ -15,12 +15,11 @@ describe('Header', () => {
 
   it('renders navigation links', () => {
     render(
-      <Router>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Header user="admin" onLogout={mockLogout} />
       </Router>
     );
 
-    // Check for buttons with aria-labels
     expect(
       screen.getByRole('button', { name: /admin dashboard/i })
     ).toBeInTheDocument();
@@ -29,7 +28,7 @@ describe('Header', () => {
 
   it('calls logout when the logout button is clicked', () => {
     render(
-      <Router>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Header user="admin" onLogout={mockLogout} />
       </Router>
     );
@@ -42,7 +41,7 @@ describe('Header', () => {
 
   it('navigates to home when the logo is clicked', () => {
     render(
-      <Router>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Header user="admin" onLogout={mockLogout} />
       </Router>
     );
@@ -55,7 +54,7 @@ describe('Header', () => {
 
   it('shows "Admin Dashboard" for admin users', () => {
     render(
-      <Router>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Header user="admin" onLogout={mockLogout} />
       </Router>
     );
@@ -67,7 +66,7 @@ describe('Header', () => {
 
   it('does not show "Admin Dashboard" for regular users', () => {
     render(
-      <Router>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Header user="user" onLogout={mockLogout} />
       </Router>
     );
@@ -79,7 +78,7 @@ describe('Header', () => {
 
   it('shows skip link for accessibility', () => {
     render(
-      <Router>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Header user="admin" onLogout={mockLogout} />
       </Router>
     );

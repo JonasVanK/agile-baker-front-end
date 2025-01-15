@@ -162,7 +162,11 @@ const CashReturnPage = () => {
         >
           {employeeDifficulty ? (
             <>
-              <Typography variant="h2" align="center">
+              <Typography
+                variant="h2"
+                align="center"
+                sx={{ pb: 1, borderBottom: '2px solid #ddd' }}
+              >
                 Terug te geven: € {(cashReceived - price).toFixed(2)}
               </Typography>
               <SelectedMoneyGrid>
@@ -187,10 +191,18 @@ const CashReturnPage = () => {
             </>
           ) : (
             <>
-              <Typography variant="h2" align="center" sx={{ mt: 10, mb: 3 }}>
+              <Typography
+                variant="h2"
+                align="center"
+                sx={{
+                  mt: 2,
+                  pb: 1,
+                  borderBottom: '2px solid #ddd',
+                }}
+              >
                 Terug te geven:
               </Typography>
-              <Typography variant="h2" align="center" sx={{ mb: 10 }}>
+              <Typography variant="h2" align="center" sx={{ mt: 10, mb: 10 }}>
                 € {(cashReceived - price).toFixed(2)}
               </Typography>
             </>
@@ -232,7 +244,11 @@ const CashReturnPage = () => {
                 '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
             }}
           >
-            <Typography variant="h2" align="center">
+            <Typography
+              variant="h2"
+              align="center"
+              sx={{ mb: 1, pb: 1, borderBottom: '2px solid #ddd' }}
+            >
               Niet in de kassa
             </Typography>
             <MoneyGrid>

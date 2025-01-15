@@ -22,6 +22,23 @@ const OverviewPage = () => {
   const [sites, setSites] = useState([]);
   const navigate = useNavigate();
 
+  const getDateByDayOfWeek = (day) => {
+    const daysOfWeek = {
+      monday: 1,
+      tuesday: 2,
+      wednesday: 3,
+      thursday: 4,
+      friday: 5,
+      saturday: 6,
+      sunday: 0,
+    };
+    const date = new Date();
+    const currentDay = date.getDay();
+    const diff = (daysOfWeek[day] + 7 - currentDay) % 7;
+    date.setDate(date.getDate() + diff);
+    return date.toISOString().split('T')[0];
+  };
+
   useEffect(() => {
     const fetchSites = async () => {
       try {
@@ -138,20 +155,20 @@ const OverviewPage = () => {
             const weekOrders = await Promise.all(
               daysOfWeek.map(async (day) => {
                 const weekOrderQuery = `
-                  query {
-                    getOrdersByDayOfWeek(day_of_week: "${day}") {
-                      id
-                      products {
-                        product_name
-                        amount
-                      }
-                    }
-                  }
-                `;
+        query {
+          getOrdersByDate(date: "${getDateByDayOfWeek(day)}") {
+            id
+            products {
+              product_name
+              amount
+            }
+          }
+        }
+      `;
                 const weekOrderData = await FetchWithToken(weekOrderQuery);
                 return {
                   day,
-                  orders: weekOrderData.getDefaultOrdersByDayOfWeek || [],
+                  orders: weekOrderData.getOrdersByDate || [],
                 };
               })
             );
@@ -238,6 +255,7 @@ const OverviewPage = () => {
           value={filter}
           onChange={handleFilterChange}
           label="Filter"
+          variant={'outlined'}
         >
           <MenuItem value="nextDay">Bestellingen voor Morgen</MenuItem>
           <MenuItem value="nextNextDay">Bestellingen voor Overmorgen</MenuItem>

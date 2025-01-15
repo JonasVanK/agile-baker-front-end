@@ -80,7 +80,7 @@ const CashReceivedPage = () => {
   const navigate = useNavigate();
   const [selectedMoney, setSelectedMoney] = useState([]);
   const [error, setError] = useState('');
-  const [manualPrice, setManualPrice] = useState();
+  const [manualPrice, setManualPrice] = useState(0);
   const idRef = useRef(0);
   const employeeDifficulty = JSON.parse(
     localStorage.getItem('selectedCashier')
@@ -145,52 +145,78 @@ const CashReceivedPage = () => {
               '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
           }}
         >
-          <Typography variant="h2" align="center">
-            Geselecteerd geld
-          </Typography>
-          <Typography variant="h3" align="center">
-            Te betalen: €{' '}
-            {parseFloat(localStorage.getItem('totalPrice')).toFixed(2)}
-          </Typography>
           {employeeDifficulty ? (
-            <SelectedMoneyGrid>
-              {Object.values(selectedMoney).map((bill) => (
-                <ListItem
-                  sx={{
-                    width: bill.type === 'coin' ? '15%' : '30%',
-                  }}
-                  key={bill.id}
-                >
-                  <MoneyCard
-                    onClick={() => handleRemoveMoney(bill.id)}
+            <>
+              <Typography variant="h2" align="center">
+                Geselecteerd geld
+              </Typography>
+              <Typography
+                variant="h3"
+                align="center"
+                sx={{
+                  pb: 1,
+                  borderBottom: '2px solid #ddd',
+                }}
+              >
+                Te betalen: €{' '}
+                {parseFloat(localStorage.getItem('totalPrice')).toFixed(2)}
+              </Typography>
+              <SelectedMoneyGrid>
+                {Object.values(selectedMoney).map((bill) => (
+                  <ListItem
                     sx={{
-                      borderRadius: bill.type === 'coin' ? '100%' : 0,
+                      width: bill.type === 'coin' ? '15%' : '30%',
                     }}
+                    key={bill.id}
                   >
-                    <CardMedia
-                      component="img"
-                      image={bill.image}
-                      alt={`Afbeelding van ${bill.value} Euro`}
+                    <MoneyCard
+                      onClick={() => handleRemoveMoney(bill.id)}
                       sx={{
                         borderRadius: bill.type === 'coin' ? '100%' : 0,
                       }}
-                    />
-                  </MoneyCard>
-                </ListItem>
-              ))}
-            </SelectedMoneyGrid>
+                    >
+                      <CardMedia
+                        component="img"
+                        image={bill.image}
+                        alt={`Afbeelding van ${bill.value} Euro`}
+                        sx={{
+                          borderRadius: bill.type === 'coin' ? '100%' : 0,
+                        }}
+                      />
+                    </MoneyCard>
+                  </ListItem>
+                ))}
+              </SelectedMoneyGrid>
+            </>
           ) : (
-            <TextField
-              id="cashReceived"
-              label="Ontvangen geld"
-              variant="outlined"
-              fullWidth
-              margin="normal"
-              value={manualPrice}
-              onChange={(e) => setManualPrice(e.target.value)}
-              color="black"
-              sx={{ mb: 10, mt: 10, width: '50%', alignSelf: 'center' }}
-            />
+            <>
+              <Typography
+                variant="h2"
+                align="center"
+                sx={{
+                  mt: 2,
+                  pb: 1,
+                  borderBottom: '2px solid #ddd',
+                }}
+              >
+                Te betalen: €{' '}
+                {parseFloat(localStorage.getItem('totalPrice')).toFixed(2)}
+              </Typography>
+              <TextField
+                id="cashReceived"
+                label="Ontvangen geld"
+                variant="outlined"
+                fullWidth
+                margin="normal"
+                value={manualPrice}
+                onChange={(e) => setManualPrice(e.target.value)}
+                onFocus={(event) => {
+                  event.target.select();
+                }}
+                color="black"
+                sx={{ mb: 10, mt: 10, width: '50%', alignSelf: 'center' }}
+              />
+            </>
           )}
           <Box
             sx={{
@@ -237,8 +263,12 @@ const CashReceivedPage = () => {
                 '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
             }}
           >
-            <Typography variant="h2" align="center">
-              Geld
+            <Typography
+              variant="h2"
+              align="center"
+              sx={{ mb: 1, pb: 1, borderBottom: '2px solid #ddd' }}
+            >
+              Ontvangen geld
             </Typography>
             <MoneyGrid>
               <BillContainer>

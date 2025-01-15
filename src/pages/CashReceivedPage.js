@@ -127,6 +127,12 @@ const CashReceivedPage = () => {
             display: 'flex',
             flexDirection: 'column',
             width: '100%',
+            pl: 2,
+            pr: 2,
+            pb: 2,
+            borderRadius: 3,
+            boxShadow:
+              '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
           }}
         >
           <Typography variant="h2" align="center">

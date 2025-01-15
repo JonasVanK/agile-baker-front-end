@@ -109,7 +109,7 @@ const CashReceivedPage = () => {
       cashReceived = manualPrice;
     }
 
-    if (cashReceived < localStorage.getItem('totalPrice')) {
+    if (cashReceived < parseFloat(localStorage.getItem('totalPrice'))) {
       setError(
         `Je hebt € ${(localStorage.getItem('totalPrice') - cashReceived).toFixed(2)} te weinig ontvangen.`
       );

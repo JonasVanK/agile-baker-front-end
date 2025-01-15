@@ -59,6 +59,7 @@ const SelectedMoneyGrid = styled(List)(() => ({
   display: 'flex',
   flexDirection: 'row',
   alignItems: 'flex-start',
+  justifyContent: 'center',
   flexWrap: 'wrap',
   flexGrow: 1,
 }));
@@ -254,10 +255,10 @@ const CashReceivedPage = () => {
               pr: 2,
               pb: 2,
               flexDirection: 'column',
-              justifyContent: 'center',
+              justifyContent: 'flex-start',
               alignItems: 'center',
+              gap: 2,
               width: '40%',
-              // border: 'solid 2px #333',
               borderRadius: 3,
               boxShadow:
                 '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',

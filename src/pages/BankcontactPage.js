@@ -30,6 +30,8 @@ const BankcontactPage = () => {
         padding: { xs: 2, md: 4 },
         backgroundColor: '#ffffff',
         minHeight: '100vh',
+        borderRadius: '8px',
+        boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
       }}
     >
       <Typography variant="h4" sx={{ marginBottom: 4 }}>
@@ -37,7 +39,7 @@ const BankcontactPage = () => {
       </Typography>
       {loading ? (
         <>
-          <CircularProgress size="30px" color="secondary" />
+          <CircularProgress size="40px" color="secondary" />
           <Typography variant="body1" sx={{ mt: 2, fontSize: '1.5rem' }}>
             Bezig met verwerken...
           </Typography>
@@ -52,7 +54,7 @@ const BankcontactPage = () => {
             color="primary"
             size="large"
             onClick={handleComplete}
-            sx={{ marginTop: 4 }}
+            sx={{ marginTop: 4, fontSize: '1.5rem', padding: '15px 30px' }}
           >
             Klaar
           </Button>
@@ -63,20 +65,22 @@ const BankcontactPage = () => {
           color="primary"
           size="large"
           onClick={handlePayment}
-          sx={{ marginTop: 4 }}
+          sx={{ marginTop: 4, fontSize: '1.5rem', padding: '15px 30px' }}
         >
           Betalen
         </Button>
       )}
-      <Button
-        variant="contained"
-        color="secondary"
-        size="large"
-        onClick={() => navigate(-1)}
-        sx={{ marginTop: 4 }}
-      >
-        Terug
-      </Button>
+      {!success && (
+        <Button
+          variant="contained"
+          color="secondary"
+          size="large"
+          onClick={() => navigate(-1)}
+          sx={{ marginTop: 4, fontSize: '1.5rem', padding: '15px 30px' }}
+        >
+          Terug
+        </Button>
+      )}
     </Box>
   );
 };

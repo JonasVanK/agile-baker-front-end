@@ -1,4 +1,3 @@
-// src/pages/OrderCashierPage.js
 import React, { useEffect, useState } from 'react';
 import { Box, Typography, Button } from '@mui/material';
 import { FetchWithToken } from '../services/DataBaseConnection';
@@ -18,25 +17,34 @@ const OrderCashierPage = () => {
       try {
         const query = `
           query {
-            getEmployees {
+            getActiveEmployees {
               id
               first_name
               last_name
-              image
             }
           }
         `;
         const data = await FetchWithToken(query);
 
-        const cashiersWithFallback = data.getEmployees.map((cashier) => ({
-          ...cashier,
-          image:
-            cashier.image && cashier.image.trim() !== ''
-              ? cashier.image
-              : '/images/john_doe.png', // Fallback image
-        }));
+        const cashiersWithImages = data.getActiveEmployees.map((cashier) => {
+          let image;
+          switch (cashier.first_name.toLowerCase()) {
+            case 'jonas':
+              image = '/images/jonas.png';
+              break;
+            case 'lieven':
+              image = '/images/lieven.jpg';
+              break;
+            case 'steven':
+              image = '/images/steven.jpg';
+              break;
+            default:
+              image = '/images/john_doe.png';
+          }
+          return { ...cashier, image };
+        });
 
-        setCashiers(cashiersWithFallback);
+        setCashiers(cashiersWithImages);
         setLoading(false);
       } catch (err) {
         setLoading(false);
@@ -75,7 +83,7 @@ const OrderCashierPage = () => {
         variant="h1"
         align="center"
         sx={{
-          fontSize: { xs: '2rem', sm: '3rem' }, // Responsive font size
+          fontSize: { xs: '2rem', sm: '3rem' },
           mb: 4,
         }}
       >

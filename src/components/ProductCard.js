@@ -8,8 +8,8 @@ const ProductCard = ({ order, onSelect }) => {
       <Typography
         variant="body1"
         sx={{
-          flex: 1, // Take up available space
-          textAlign: 'left', // Align name to the left
+          flex: 1,
+          textAlign: 'left',
           fontWeight: 'bold',
         }}
       >
@@ -20,8 +20,8 @@ const ProductCard = ({ order, onSelect }) => {
         color="secondary"
         onClick={onSelect}
         sx={{
-          minWidth: '120px', // Ensure consistent button size
-          textTransform: 'none', // Keep button text capitalization natural
+          minWidth: '120px',
+          textTransform: 'none',
         }}
       >
         Selecteer

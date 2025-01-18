@@ -1,21 +1,25 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { FetchWithToken } from '../services/DataBaseConnection';
 
-const useCreateOrder = (
-  price,
-  date,
-  firstName,
-  lastName,
-  employeeId,
-  products
-) => {
+const useCreateOrder = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
-  useEffect(() => {
-    const createOrder = async () => {
-      try {
-        const query = `
+  const createOrder = async (
+    price,
+    date,
+    firstName,
+    lastName,
+    employeeId,
+    products
+  ) => {
+    setLoading(true);
+    setError(false);
+    try {
+      const productsString = products
+        .map((product) => `{ id: ${product.id}, amount: ${product.amount} }`)
+        .join(', ');
+      const query = `
           mutation {
             createOrder(order: {
               price: ${price},
@@ -25,23 +29,20 @@ const useCreateOrder = (
               first_name: "${firstName}",
               last_name: "${lastName}",
               employee_id: "${employeeId}",
-              products: ${products},
+            products: [${productsString}],
             })
             { id }
           }
         `;
-        await FetchWithToken(query);
-        setLoading(false);
-      } catch (err) {
-        setError(true);
-        setLoading(false);
-      }
-    };
+      await FetchWithToken(query);
+    } catch (err) {
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    createOrder();
-  });
-
-  return { loading, error };
+  return { createOrder, loading, error };
 };
 
 export default useCreateOrder;

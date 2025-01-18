@@ -10,7 +10,7 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
-import { BILLS, COINS } from '../services/Money'; // Custom hook abstraction for data fetching
+import { bills, coins } from '../components/Money';
 
 const CashReceivedContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
@@ -49,8 +49,6 @@ const MoneyGrid = styled(List)(() => ({
   display: 'flex',
   flexDirection: 'row',
   justifyContent: 'space-around',
-  // gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-  // gap: theme.spacing(2),
   width: '100%',
   padding: 0,
 }));
@@ -61,7 +59,6 @@ const SelectedMoneyGrid = styled(List)(() => ({
   alignItems: 'flex-start',
   flexWrap: 'wrap',
   flexGrow: 1,
-  // width: '100%',
 }));
 
 const MoneyCard = styled(CardActionArea)(({ theme }) => ({
@@ -77,7 +74,7 @@ const MoneyCard = styled(CardActionArea)(({ theme }) => ({
   },
 }));
 
-const CashRecievedPage = () => {
+const CashReceivedPage = () => {
   const navigate = useNavigate();
   const [selectedMoney, setSelectedMoney] = useState([]);
   const [error, setError] = useState('');
@@ -100,9 +97,12 @@ const CashRecievedPage = () => {
       (total, money) => total + money.value,
       0
     );
+    const totalPrice = parseFloat(localStorage.getItem('totalPrice'));
 
-    if (cashReceived < localStorage.getItem('totalPrice')) {
-      setError('Je hebt te weinig geld ontvangen.');
+    if (cashReceived < totalPrice) {
+      setError(
+        `Je hebt te weinig geld ontvangen. U mist € ${(totalPrice - cashReceived).toFixed(2)}.`
+      );
     } else {
       setError('');
       localStorage.setItem('cashReceived', cashReceived);
@@ -119,9 +119,9 @@ const CashRecievedPage = () => {
           mb: 0,
         }}
       >
-        Cash Selecteren
+        Geld Selecteren
       </Typography>
-      <PaymentContainer>
+      <PaymentContainer sx={{ width: '100%' }}>
         <Box
           sx={{
             display: 'flex',
@@ -162,11 +162,22 @@ const CashRecievedPage = () => {
               </ListItem>
             ))}
           </SelectedMoneyGrid>
+          {error && (
+            <Typography
+              variant="body1"
+              color="error"
+              align="center"
+              sx={{ mt: 2, fontSize: '1.5rem' }}
+            >
+              {error}
+            </Typography>
+          )}
           <Box
             sx={{
               display: 'flex',
               justifyContent: 'space-between',
               gap: 5,
+              mt: 2,
             }}
           >
             <Button
@@ -178,17 +189,6 @@ const CashRecievedPage = () => {
             >
               Terug
             </Button>
-            {error ? (
-              <Typography
-                variant="body1"
-                color="error"
-                sx={{ mt: 2, fontSize: '1.5rem' }}
-              >
-                {error}
-              </Typography>
-            ) : (
-              <></>
-            )}
             <Button
               variant="contained"
               color="secondary"
@@ -207,21 +207,21 @@ const CashRecievedPage = () => {
             pr: 2,
             pb: 2,
             flexDirection: 'column',
-            justifyContent: 'center',
+            justifyContent: 'flex-start',
             alignItems: 'center',
+            gap: 3,
             width: '40%',
-            // border: 'solid 2px #333',
             borderRadius: 3,
             boxShadow:
               '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
           }}
         >
           <Typography variant="h2" align="center">
-            Geld
+            Gegeven geld
           </Typography>
           <MoneyGrid>
             <BillContainer>
-              {BILLS.map((bill) => (
+              {bills.map((bill) => (
                 <li key={bill.value}>
                   <MoneyCard onClick={() => handleAddMoney(bill)}>
                     <CardMedia
@@ -235,11 +235,10 @@ const CashRecievedPage = () => {
             </BillContainer>
 
             <CoinContainer>
-              {COINS.map((coin) => (
+              {coins.map((coin) => (
                 <ListItem
                   key={coin.value}
                   sx={{
-                    // width: '50%',
                     padding: 0.5,
                   }}
                 >
@@ -269,4 +268,4 @@ const CashRecievedPage = () => {
   );
 };
 
-export default CashRecievedPage;
+export default CashReceivedPage;

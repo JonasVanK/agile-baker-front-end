@@ -7,7 +7,9 @@ import {
   Select,
   FormControl,
   InputLabel,
+  Button,
 } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 import { FetchWithToken } from '../services/DataBaseConnection';
 
 const OverviewPage = () => {
@@ -15,9 +17,27 @@ const OverviewPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [filter, setFilter] = useState('nextDay');
-  const [title, setTitle] = useState('Orders for Tomorrow');
+  const [title, setTitle] = useState('Bestellingen voor Morgen');
   const [noOrdersMessage, setNoOrdersMessage] = useState('');
   const [sites, setSites] = useState([]);
+  const navigate = useNavigate();
+
+  const getDateByDayOfWeek = (day) => {
+    const daysOfWeek = {
+      monday: 1,
+      tuesday: 2,
+      wednesday: 3,
+      thursday: 4,
+      friday: 5,
+      saturday: 6,
+      sunday: 0,
+    };
+    const date = new Date();
+    const currentDay = date.getDay();
+    const diff = (daysOfWeek[day] + 7 - currentDay) % 7;
+    date.setDate(date.getDate() + diff);
+    return date.toISOString().split('T')[0];
+  };
 
   useEffect(() => {
     const fetchSites = async () => {
@@ -33,7 +53,7 @@ const OverviewPage = () => {
         const siteData = await FetchWithToken(siteQuery);
         setSites(siteData.getSites);
       } catch (err) {
-        console.error('Error fetching sites:', err);
+        console.error('Fout bij het ophalen van sites:', err);
       }
     };
 
@@ -59,10 +79,14 @@ const OverviewPage = () => {
                     first_name
                     last_name
                   }
+                  products {
+                    product_name
+                    amount
+                  }
                 }
               }
             `;
-            setTitle('Orders for Tomorrow');
+            setTitle('Bestellingen voor Morgen');
             break;
 
           case 'nextNextDay':
@@ -75,13 +99,22 @@ const OverviewPage = () => {
                     first_name
                     last_name
                   }
+                  products {
+                    product_name
+                    amount
+                  }
                 }
               }
             `;
-            setTitle('Orders for the Day After Tomorrow');
+            setTitle('Bestellingen voor Overmorgen');
             break;
 
           case 'siteOrders': {
+            if (sites.length === 0) {
+              setLoading(false);
+              setNoOrdersMessage('Geen sites gevonden.');
+              return;
+            }
             const siteOrders = await Promise.all(
               sites.map(async (site) => {
                 const siteOrderQuery = `
@@ -99,55 +132,93 @@ const OverviewPage = () => {
                 const siteOrderData = await FetchWithToken(siteOrderQuery);
                 return {
                   siteName: site.name,
-                  orders: siteOrderData.getDefaultOrdersBySite,
+                  orders: siteOrderData.getDefaultOrdersBySite || [],
                 };
               })
             );
             setOrders(siteOrders);
-            setTitle('Site Orders');
+            setTitle('Site Bestellingen');
             setLoading(false);
             return;
           }
 
-          case 'weekOrders':
-            query = `
-              query {
-                getDefaultOrdersByDayOfWeek(day_of_week: "monday") {
-                  id
-                  products {
-                    product_name
-                    amount
-                  }
+          case 'weekOrders': {
+            const daysOfWeek = [
+              'monday',
+              'tuesday',
+              'wednesday',
+              'thursday',
+              'friday',
+              'saturday',
+              'sunday',
+            ];
+            const weekOrders = await Promise.all(
+              daysOfWeek.map(async (day) => {
+                const weekOrderQuery = `
+        query {
+          getOrdersByDate(date: "${getDateByDayOfWeek(day)}") {
+            id
+            order_date
+            products {
+              product_name
+              amount
+            }
+          }
+        }
+      `;
+                try {
+                  const weekOrderData = await FetchWithToken(weekOrderQuery);
+                  return {
+                    day,
+                    date: getDateByDayOfWeek(day),
+                    orders: weekOrderData.getOrdersByDate || [],
+                  };
+                } catch {
+                  return {
+                    day,
+                    date: getDateByDayOfWeek(day),
+                    orders: [],
+                  };
                 }
-              }
-            `;
-            setTitle('Week Orders');
-            break;
+              })
+            );
+            const sortedWeekOrders = weekOrders.sort(
+              (a, b) => new Date(a.date) - new Date(b.date)
+            );
+
+            setOrders(
+              sortedWeekOrders.flatMap((e) =>
+                e.orders.map((order) => ({ ...order, date: e.date }))
+              )
+            );
+            setTitle('Week Bestellingen');
+            setLoading(false);
+            return;
+          }
 
           default:
             break;
         }
 
         const data = await FetchWithToken(query);
-
         const formattedOrders =
           data.getOrdersByDate || data.getDefaultOrdersByDayOfWeek || [];
 
         if (formattedOrders.length === 0) {
-          setNoOrdersMessage('No orders found for this filter.');
+          setNoOrdersMessage('Geen bestellingen gevonden voor deze filter.');
         }
 
         setOrders(formattedOrders);
         setLoading(false);
       } catch (err) {
-        console.error('Error fetching orders:', err);
+        console.error('Fout bij het ophalen van bestellingen:', err);
         if (
           err.message.includes('Failed to fetch orders, no orders to fetch') ||
           err.message.includes(
             'Failed to fetch default orders, no default orders to fetch'
           )
         ) {
-          setNoOrdersMessage('No orders found for this filter.');
+          setNoOrdersMessage('Geen bestellingen gevonden voor dit filter.');
         } else {
           setError(true);
         }
@@ -157,7 +228,6 @@ const OverviewPage = () => {
 
     fetchOrders();
   }, [filter, sites]);
-
   const getNextDayDate = () => {
     const date = new Date();
     date.setDate(date.getDate() + 1);
@@ -171,7 +241,15 @@ const OverviewPage = () => {
   };
 
   const handleFilterChange = (event) => {
+    setOrders([]);
     setFilter(event.target.value);
+  };
+
+  const formatDate = (dateString) => {
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    return new Intl.DateTimeFormat('nl-NL', options).format(
+      new Date(dateString)
+    );
   };
 
   if (loading) {
@@ -200,11 +278,12 @@ const OverviewPage = () => {
           value={filter}
           onChange={handleFilterChange}
           label="Filter"
+          variant={'outlined'}
         >
-          <MenuItem value="nextDay">Next Day Orders</MenuItem>
-          <MenuItem value="nextNextDay">Next Next Day Orders</MenuItem>
-          <MenuItem value="siteOrders">Site Orders</MenuItem>
-          <MenuItem value="weekOrders">Week Orders</MenuItem>
+          <MenuItem value="nextDay">Bestellingen voor Morgen</MenuItem>
+          <MenuItem value="nextNextDay">Bestellingen voor Overmorgen</MenuItem>
+          <MenuItem value="siteOrders">Site Bestellingen</MenuItem>
+          <MenuItem value="weekOrders">Week Bestellingen</MenuItem>
         </Select>
       </FormControl>
 
@@ -218,7 +297,7 @@ const OverviewPage = () => {
       >
         {error ? (
           <Typography align="center" color="error">
-            Failed to fetch orders. Please try again later.
+            Fout bij het ophalen van bestellingen. Probeer het later opnieuw.
           </Typography>
         ) : noOrdersMessage ? (
           <Typography align="center" color="textSecondary">
@@ -232,7 +311,7 @@ const OverviewPage = () => {
               </Typography>
               {siteOrder.orders.length === 0 ? (
                 <Typography align="center" color="textSecondary">
-                  No orders found for this site.
+                  Geen bestellingen gevonden voor deze site.
                 </Typography>
               ) : (
                 siteOrder.orders.map((order) => (
@@ -244,7 +323,7 @@ const OverviewPage = () => {
                       alignItems: 'center',
                       padding: 2,
                       borderBottom: '1px solid #ddd',
-                      width: '20%',
+                      width: '45%',
                       ' &:last-child': { borderBottom: 'none' },
                     }}
                   >
@@ -276,20 +355,39 @@ const OverviewPage = () => {
                 ' &:last-child': { borderBottom: 'none' },
               }}
             >
-              <Typography variant="body1" sx={{ fontWeight: 'bold' }}>
-                {order.people
-                  ? `${order.people.first_name} ${order.people.last_name}`
-                  : 'Order'}
-              </Typography>
+              <Box>
+                <Typography variant="body1" sx={{ fontWeight: 'bold' }}>
+                  {order.people
+                    ? `${order.people.first_name} ${order.people.last_name}`
+                    : 'Bestelling'}
+                </Typography>
+                {order.products.map((product) => (
+                  <Typography key={product.product_name} variant="body2">
+                    {product.product_name} ({product.amount})
+                  </Typography>
+                ))}
+              </Box>
               <Typography variant="body2" color="textSecondary">
-                {filter === 'nextDay' || filter === 'nextNextDay'
-                  ? `Order Date: ${order.order_date}`
-                  : 'Custom Order'}
+                {filter === 'weekOrders'
+                  ? `Datum: ${formatDate(order.date)}`
+                  : filter === 'nextDay' || filter === 'nextNextDay'
+                    ? `Besteldatum: ${formatDate(order.order_date)}`
+                    : 'Aangepaste Bestelling'}
               </Typography>
             </Box>
           ))
         )}
       </Box>
+
+      <Button
+        variant="contained"
+        color="secondary"
+        size="large"
+        onClick={() => navigate(-1)}
+        sx={{ marginTop: 4 }}
+      >
+        Terug
+      </Button>
     </Box>
   );
 };

@@ -37,7 +37,6 @@ const AdminDashboardPage = () => {
   const [validationErrors, setValidationErrors] = useState([]);
 
   useEffect(() => {
-    // Fetch users from backend (mock data for now)
     const fetchUsers = async () => {
       const mockUsers = [
         {

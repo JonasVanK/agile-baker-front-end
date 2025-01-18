@@ -12,8 +12,7 @@ const PaymentSelectionPage = () => {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'space-between',
-        // minHeight: '0vh',
-        padding: { xs: 2, md: 4 }, // Adjust padding for smaller screens
+        padding: { xs: 2, md: 4 },
         backgroundColor: '#ffffff',
       }}
     >
@@ -23,60 +22,11 @@ const PaymentSelectionPage = () => {
           flexDirection: 'column',
           gap: 4,
           width: '100%',
-          maxWidth: '600px', // Wider on larger screens
+          maxWidth: '600px',
         }}
       >
-        {/* Cash Button */}
         <Button
-          onClick={() => navigate('/cash/ontvangen')} // Replace with actual route
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center',
-            padding: { xs: 3, md: 4 }, // Adjust padding for responsiveness
-            backgroundColor: '#e0e0e0',
-            borderRadius: '8px',
-            boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
-            '&:hover': {
-              backgroundColor: '#d6d6d6',
-            },
-          }}
-        >
-          <Box
-            sx={{
-              width: { xs: '60px', md: '80px' }, // Smaller icon for smaller screens
-              height: { xs: '60px', md: '80px' },
-              backgroundColor: '#c4c4c4',
-              borderRadius: '8px',
-              marginBottom: 2,
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            {/* Placeholder for Icon */}
-            <img
-              src="/icons/cash-icon.jpg" // Replace with the actual cash icon path
-              alt="Cash Icon"
-              style={{ width: '90%' }}
-            />
-          </Box>
-          <Typography
-            variant="h6"
-            sx={{
-              fontWeight: 'bold',
-              color: '#333',
-              fontSize: { xs: '1rem', md: '1.2rem' }, // Adjust font size for responsiveness
-            }}
-          >
-            Cash
-          </Typography>
-        </Button>
-
-        {/* Payconiq Button */}
-        <Button
-          onClick={() => navigate('/payconiq-payment')} // Replace with actual route
+          onClick={() => navigate('/cash/ontvangen')}
           sx={{
             display: 'flex',
             flexDirection: 'column',
@@ -103,9 +53,54 @@ const PaymentSelectionPage = () => {
               alignItems: 'center',
             }}
           >
-            {/* Placeholder for Icon */}
             <img
-              src="/icons/payconiq-icon.jpg" // Replace with the actual Payconiq icon path
+              src="/icons/cash-icon.jpg"
+              alt="Cash Icon"
+              style={{ width: '90%' }}
+            />
+          </Box>
+          <Typography
+            variant="h6"
+            sx={{
+              fontWeight: 'bold',
+              color: '#333',
+              fontSize: { xs: '1rem', md: '1.2rem' },
+            }}
+          >
+            Cash
+          </Typography>
+        </Button>
+
+        <Button
+          onClick={() => navigate('/payconiq-payment')}
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: { xs: 3, md: 4 },
+            backgroundColor: '#e0e0e0',
+            borderRadius: '8px',
+            boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
+            '&:hover': {
+              backgroundColor: '#d6d6d6',
+            },
+          }}
+        >
+          <Box
+            sx={{
+              width: { xs: '60px', md: '80px' },
+              height: { xs: '60px', md: '80px' },
+              backgroundColor: '#c4c4c4',
+              borderRadius: '8px',
+              marginBottom: 2,
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}
+          >
+            <img
+              src="/icons/payconiq-icon.jpg"
               alt="Payconiq Icon"
               style={{ width: '90%', borderRadius: '8px' }}
             />
@@ -121,18 +116,64 @@ const PaymentSelectionPage = () => {
             Payconiq
           </Typography>
         </Button>
+
+        <Button
+          onClick={() => navigate('/bankcontact')}
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: { xs: 3, md: 4 },
+            backgroundColor: '#e0e0e0',
+            borderRadius: '8px',
+            boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
+            '&:hover': {
+              backgroundColor: '#d6d6d6',
+            },
+          }}
+        >
+          <Box
+            sx={{
+              width: { xs: '60px', md: '80px' },
+              height: { xs: '60px', md: '80px' },
+              backgroundColor: '#c4c4c4',
+              borderRadius: '8px',
+              marginBottom: 2,
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}
+          >
+            <img
+              src="/icons/bankcontact-icon.jpg"
+              alt="Bancontact Icon"
+              style={{ width: '90%', borderRadius: '8px' }}
+            />
+          </Box>
+          <Typography
+            variant="h6"
+            sx={{
+              fontWeight: 'bold',
+              color: '#333',
+              fontSize: { xs: '1rem', md: '1.2rem' },
+            }}
+          >
+            Bancontact
+          </Typography>
+        </Button>
       </Box>
 
       {/* Back Button */}
       <Button
-        onClick={() => navigate(-1)} // Go back to the previous page
+        onClick={() => navigate(-1)}
         sx={{
           marginTop: 4,
-          padding: { xs: '12px 24px', md: '20px 40px' }, // Adjust padding for smaller screens
+          padding: { xs: '12px 24px', md: '20px 40px' },
           backgroundColor: '#6200ea',
           color: '#fff',
           borderRadius: '8px',
-          fontSize: { xs: '0.8rem', md: '1rem' }, // Adjust font size
+          fontSize: { xs: '0.8rem', md: '1rem' },
           fontWeight: 'bold',
           '&:hover': {
             backgroundColor: '#4500a3',

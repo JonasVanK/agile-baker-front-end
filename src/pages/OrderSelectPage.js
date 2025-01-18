@@ -11,13 +11,18 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
-import useFetchProducts from '../hooks/useFetchProducts'; // Custom hook abstraction for data fetching
+import useFetchProducts from '../hooks/useFetchProducts';
 
-// Bread images from public folder
 const BREAD_IMAGES = [
-  '/images/bread1.jpg',
-  '/images/bread2.jpg',
-  '/images/bread3.jpg',
+  '/icons/icon_big_black.png',
+  '/icons/icon_big_blue.png',
+  '/icons/icon_big_brown.png',
+  '/icons/icon_big_green.png',
+  '/icons/icon_big_orange.png',
+  '/icons/icon_big_purple.png',
+  '/icons/icon_big_red.png',
+  '/icons/icon_big_white.png',
+  '/icons/icon_big_yellow.png',
 ];
 
 const OrderSelectContainer = styled(Box)(({ theme }) => ({
@@ -30,8 +35,9 @@ const OrderSelectContainer = styled(Box)(({ theme }) => ({
 }));
 
 const ProductGrid = styled(List)(({ theme }) => ({
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+  display: 'flex',
+  flexWrap: 'wrap',
+  justifyContent: 'center',
   gap: theme.spacing(2),
   width: '100%',
   padding: 0,
@@ -41,7 +47,6 @@ const SelectedProductsContainer = styled(Box)(({ theme }) => ({
   width: '100%',
   marginTop: theme.spacing(4),
   padding: theme.spacing(2),
-  border: `2px solid ${theme.palette.primary.main}`,
   borderRadius: theme.shape.borderRadius,
   backgroundColor: theme.palette.background.paper,
   boxShadow: theme.shadows[2],
@@ -52,6 +57,7 @@ const ProductCard = styled(CardActionArea)(({ theme }) => ({
   flexDirection: 'column',
   justifyContent: 'center',
   alignItems: 'center',
+  maxWidth: 150,
   padding: theme.spacing(1),
   borderRadius: theme.shape.borderRadius,
   boxShadow: theme.shadows[2],
@@ -63,33 +69,38 @@ const ProductCard = styled(CardActionArea)(({ theme }) => ({
 
 const OrderSelectPage = () => {
   const navigate = useNavigate();
-  const [selectedProducts, setSelectedProducts] = useState({});
+  const [selectedProducts, setSelectedProducts] = useState([]);
   const { products, loading, error } = useFetchProducts('monday', BREAD_IMAGES);
 
   const handleAddProduct = (product) => {
-    setSelectedProducts((prev) => ({
+    setSelectedProducts((prev) => [
       ...prev,
-      [product.id]: {
-        ...product,
-        count: (prev[product.id]?.count || 0) + 1,
-      },
-    }));
+      { ...product, id: product.id, count: 1 },
+    ]);
   };
 
-  const handleRemoveProduct = (productId) => {
-    setSelectedProducts((prev) => {
-      const updated = { ...prev };
-      if (updated[productId].count > 1) {
-        updated[productId].count -= 1;
-      } else {
-        delete updated[productId];
-      }
-      return updated;
-    });
+  const handleRemoveProduct = (index) => {
+    setSelectedProducts((prev) => prev.filter((_, i) => i !== index));
   };
 
   const handleReady = () => {
-    localStorage.setItem('products', JSON.stringify(selectedProducts));
+    const productCounts = selectedProducts.reduce((acc, product) => {
+      if (acc[product.id]) {
+        acc[product.id].count += 1;
+      } else {
+        acc[product.id] = { ...product, count: 1 };
+      }
+      return acc;
+    }, {});
+
+    const formattedProducts = Object.values(productCounts).map((product) => ({
+      id: product.id,
+      product_name: product.product_name,
+      price: product.price,
+      count: product.count,
+    }));
+
+    localStorage.setItem('products', JSON.stringify(formattedProducts));
     navigate('/bestelling/kassabeheerder', { state: { flow: 'order' } });
   };
 
@@ -97,7 +108,7 @@ const OrderSelectPage = () => {
     return (
       <Box sx={{ textAlign: 'center', mt: 4 }}>
         <CircularProgress />
-        <Typography>Loading products...</Typography>
+        <Typography>Producten laden...</Typography>
       </Box>
     );
   }
@@ -141,8 +152,8 @@ const OrderSelectPage = () => {
               Geselecteerde producten
             </Typography>
             <ProductGrid>
-              {Object.values(selectedProducts).map((product) => (
-                <li key={product.id}>
+              {selectedProducts.map((product, index) => (
+                <li key={index}>
                   <Box
                     sx={{
                       display: 'flex',
@@ -150,7 +161,6 @@ const OrderSelectPage = () => {
                       justifyContent: 'center',
                       alignItems: 'center',
                       gap: 1,
-                      border: '1px solid grey',
                       padding: '10px',
                       borderRadius: '8px',
                     }}
@@ -170,32 +180,21 @@ const OrderSelectPage = () => {
                         >
                           {product.product_name}
                         </Typography>
-                        <Typography
-                          variant="body1"
-                          align="center"
-                          sx={{
-                            fontWeight: 'bold',
-                            fontSize: '1.5rem',
-                            color: '#a81be7',
-                          }}
-                        >
-                          Aantal: {product.count}
-                        </Typography>
                       </CardContent>
+                      <Button
+                        variant="contained"
+                        color="error"
+                        size="small"
+                        onClick={() => handleRemoveProduct(index)}
+                        aria-label={`Verwijder ${product.product_name}`}
+                        sx={{
+                          width: '80%',
+                          fontSize: '1rem',
+                        }}
+                      >
+                        Verwijder
+                      </Button>
                     </ProductCard>
-                    <Button
-                      variant="contained"
-                      color="error"
-                      size="small"
-                      onClick={() => handleRemoveProduct(product.id)}
-                      aria-label={`Remove all ${product.product_name}`}
-                      sx={{
-                        width: '80%',
-                        fontSize: '1rem',
-                      }}
-                    >
-                      Verwijder
-                    </Button>
                   </Box>
                 </li>
               ))}

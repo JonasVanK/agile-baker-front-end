@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Box, Typography, CircularProgress, Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { FetchWithToken } from '../services/DataBaseConnection';
-import { format } from 'date-fns'; // Gebruik voor het formatteren van de datum
+import { format } from 'date-fns';
 
 const PickUpPage = () => {
   const [orders, setOrders] = useState([]);
@@ -11,16 +11,15 @@ const PickUpPage = () => {
   const [error, setError] = useState(false);
   const navigate = useNavigate();
 
-  // Bereken de huidige dag
-  const currentDate = new Date();
-  const formattedDate = format(currentDate, 'EEEE dd/MM/yyyy'); // "Maandag 04/12/2024"
+  const currentDate = useMemo(() => new Date(), []);
+  const formattedDate = format(currentDate, 'yyyy-MM-dd');
 
   useEffect(() => {
     const fetchOrders = async () => {
       try {
         const query = `
           query {
-            getOrders {
+            getOrdersByDate(date: "${formattedDate}") {
               id
               completed
               order_date
@@ -33,7 +32,7 @@ const PickUpPage = () => {
         `;
         const data = await FetchWithToken(query);
 
-        const formattedOrders = data.getOrders.map((order) => ({
+        const formattedOrders = data.getOrdersByDate.map((order) => ({
           id: order.id,
           client_name: order.people
             ? `${order.people.first_name} ${order.people.last_name}`
@@ -49,7 +48,7 @@ const PickUpPage = () => {
     };
 
     fetchOrders();
-  }, []);
+  }, [formattedDate]);
 
   if (loading) {
     return (
@@ -161,7 +160,7 @@ const PickUpPage = () => {
             <Button
               variant="contained"
               onClick={(e) => {
-                e.stopPropagation(); // Prevent click event from propagating to the row
+                e.stopPropagation();
                 navigate('/pickup-details', { state: { orderId: order.id } });
               }}
               sx={{

@@ -182,8 +182,12 @@ const OverviewPage = () => {
                 }
               })
             );
+            const sortedWeekOrders = weekOrders.sort(
+              (a, b) => new Date(a.date) - new Date(b.date)
+            );
+
             setOrders(
-              weekOrders.flatMap((e) =>
+              sortedWeekOrders.flatMap((e) =>
                 e.orders.map((order) => ({ ...order, date: e.date }))
               )
             );
@@ -224,11 +228,6 @@ const OverviewPage = () => {
 
     fetchOrders();
   }, [filter, sites]);
-
-  useEffect(() => {
-    console.log('EFFECT ORDERS', orders);
-  }, [orders]);
-
   const getNextDayDate = () => {
     const date = new Date();
     date.setDate(date.getDate() + 1);

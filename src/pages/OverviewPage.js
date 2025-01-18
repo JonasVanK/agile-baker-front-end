@@ -158,6 +158,7 @@ const OverviewPage = () => {
         query {
           getOrdersByDate(date: "${getDateByDayOfWeek(day)}") {
             id
+            order_date
             products {
               product_name
               amount
@@ -169,17 +170,23 @@ const OverviewPage = () => {
                   const weekOrderData = await FetchWithToken(weekOrderQuery);
                   return {
                     day,
+                    date: getDateByDayOfWeek(day),
                     orders: weekOrderData.getOrdersByDate || [],
                   };
                 } catch {
                   return {
                     day,
+                    date: getDateByDayOfWeek(day),
                     orders: [],
                   };
                 }
               })
             );
-            setOrders(weekOrders.flatMap((e) => e.orders));
+            setOrders(
+              weekOrders.flatMap((e) =>
+                e.orders.map((order) => ({ ...order, date: e.date }))
+              )
+            );
             setTitle('Week Bestellingen');
             setLoading(false);
             return;
@@ -355,9 +362,11 @@ const OverviewPage = () => {
                 ))}
               </Box>
               <Typography variant="body2" color="textSecondary">
-                {filter === 'nextDay' || filter === 'nextNextDay'
-                  ? `Besteldatum: ${order.order_date}`
-                  : 'Aangepaste Bestelling'}
+                {filter === 'weekOrders'
+                  ? `Datum: ${order.date}`
+                  : filter === 'nextDay' || filter === 'nextNextDay'
+                    ? `Besteldatum: ${order.order_date}`
+                    : 'Aangepaste Bestelling'}
               </Typography>
             </Box>
           ))

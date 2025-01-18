@@ -246,6 +246,13 @@ const OverviewPage = () => {
     setFilter(event.target.value);
   };
 
+  const formatDate = (dateString) => {
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    return new Intl.DateTimeFormat('nl-NL', options).format(
+      new Date(dateString)
+    );
+  };
+
   if (loading) {
     return (
       <Box
@@ -363,9 +370,9 @@ const OverviewPage = () => {
               </Box>
               <Typography variant="body2" color="textSecondary">
                 {filter === 'weekOrders'
-                  ? `Datum: ${order.date}`
+                  ? `Datum: ${formatDate(order.date)}`
                   : filter === 'nextDay' || filter === 'nextNextDay'
-                    ? `Besteldatum: ${order.order_date}`
+                    ? `Besteldatum: ${formatDate(order.order_date)}`
                     : 'Aangepaste Bestelling'}
               </Typography>
             </Box>

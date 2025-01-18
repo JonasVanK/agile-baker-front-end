@@ -32,7 +32,7 @@ const PickUpPage = () => {
         `;
         const data = await FetchWithToken(query);
 
-        const formattedOrders = data.getOrders.map((order) => ({
+        const formattedOrders = data.getOrdersByDate.map((order) => ({
           id: order.id,
           client_name: order.people
             ? `${order.people.first_name} ${order.people.last_name}`

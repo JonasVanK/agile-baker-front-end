@@ -165,14 +165,21 @@ const OverviewPage = () => {
           }
         }
       `;
-                const weekOrderData = await FetchWithToken(weekOrderQuery);
-                return {
-                  day,
-                  orders: weekOrderData.getOrdersByDate || [],
-                };
+                try {
+                  const weekOrderData = await FetchWithToken(weekOrderQuery);
+                  return {
+                    day,
+                    orders: weekOrderData.getOrdersByDate || [],
+                  };
+                } catch {
+                  return {
+                    day,
+                    orders: [],
+                  };
+                }
               })
             );
-            setOrders(weekOrders);
+            setOrders(weekOrders.flatMap((e) => e.orders));
             setTitle('Week Bestellingen');
             setLoading(false);
             return;
@@ -183,7 +190,6 @@ const OverviewPage = () => {
         }
 
         const data = await FetchWithToken(query);
-
         const formattedOrders =
           data.getOrdersByDate || data.getDefaultOrdersByDayOfWeek || [];
 
@@ -212,6 +218,10 @@ const OverviewPage = () => {
     fetchOrders();
   }, [filter, sites]);
 
+  useEffect(() => {
+    console.log('EFFECT ORDERS', orders);
+  }, [orders]);
+
   const getNextDayDate = () => {
     const date = new Date();
     date.setDate(date.getDate() + 1);
@@ -225,8 +235,8 @@ const OverviewPage = () => {
   };
 
   const handleFilterChange = (event) => {
-    setFilter(event.target.value);
     setOrders([]);
+    setFilter(event.target.value);
   };
 
   if (loading) {

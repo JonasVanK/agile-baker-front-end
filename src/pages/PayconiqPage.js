@@ -12,7 +12,7 @@ const PayconiqPage = () => {
 
   useEffect(() => {
     setTimeout(() => {
-      const paymentUrl = `https://payconiq.com/pay?amount=${totalAmount}`;
+      const paymentUrl = `https://payconiq.com/`;
       setQrCodeUrl(paymentUrl);
       setLoading(false);
     }, 2000);

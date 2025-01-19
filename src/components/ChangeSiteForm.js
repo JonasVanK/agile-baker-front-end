@@ -72,7 +72,7 @@ const ChangeSiteForm = ({
     setCurrentDefaultOrder(defaultorderValue);
   };
   const handleNewOrder = () => {
-    setProduct('');
+    setProduct(products[0].id);
     setCurrentDay(1);
     setCurrentProduct('');
     setDayOfWeek(1);

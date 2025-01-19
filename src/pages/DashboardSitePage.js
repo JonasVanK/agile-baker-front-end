@@ -79,7 +79,7 @@ const DashboardProductPage = () => {
   const handleChangeName = (e) => {
     const error = validateProductName(e);
     if (error) {
-      setNameError(error);
+      setNameError('Geef een geldige site naam in');
     } else {
       setNameError('');
     }
@@ -108,7 +108,6 @@ const DashboardProductPage = () => {
     >
       {!error ? (
         <>
-          <Typography>hello</Typography>
           <SiteSelectionList
             Sites={sites}
             selectedSite={selected}

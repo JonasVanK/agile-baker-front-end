@@ -34,7 +34,6 @@ const useFetchAllSites = () => {
               orderList,
             };
           } catch (e) {
-            console.error(e);
             return {
               site_id: site.id,
               site_name: site.name,

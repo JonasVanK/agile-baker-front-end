@@ -22,6 +22,7 @@ const AdminDashboard = React.lazy(() => import('./pages/AdminDashboardPage'));
 const DashboardProductPage = React.lazy(
   () => import('./pages/DashboardProductPage')
 );
+const DashboardSitePage = React.lazy(() => import('./pages/DashboardSitePage'));
 const BankcontactPage = React.lazy(() => import('./pages/BankcontactPage'));
 const CashReceivedPage = React.lazy(() => import('./pages/CashReceivedPage'));
 const CashReturnPage = React.lazy(() => import('./pages/CashReturnPage'));
@@ -139,6 +140,10 @@ function App() {
                         <Route
                           path="/producten-dashboard"
                           element={<DashboardProductPage />}
+                        />
+                        <Route
+                          path="/site-dashboard"
+                          element={<DashboardSitePage />}
                         />
                       </>
                     )}

@@ -19,6 +19,9 @@ const OverviewPage = React.lazy(() => import('./pages/OverviewPage'));
 const PickUpPage = React.lazy(() => import('./pages/PickUpPage'));
 const PickUpPageDetails = React.lazy(() => import('./pages/PickUpPageDetails'));
 const AdminDashboard = React.lazy(() => import('./pages/AdminDashboardPage'));
+const DashboardProductPage = React.lazy(
+  () => import('./pages/DashboardProductPage')
+);
 const BankcontactPage = React.lazy(() => import('./pages/BankcontactPage'));
 const CashReceivedPage = React.lazy(() => import('./pages/CashReceivedPage'));
 const CashReturnPage = React.lazy(() => import('./pages/CashReturnPage'));
@@ -128,10 +131,16 @@ function App() {
                     />
                     {/* Admin-only route */}
                     {user === 'admin' && (
-                      <Route
-                        path="/admin-dashboard"
-                        element={<AdminDashboard />}
-                      />
+                      <>
+                        <Route
+                          path="/admin-dashboard"
+                          element={<AdminDashboard />}
+                        />
+                        <Route
+                          path="/producten-dashboard"
+                          element={<DashboardProductPage />}
+                        />
+                      </>
                     )}
                     <Route path="/" element={<Navigate to="/landing" />} />
                   </>

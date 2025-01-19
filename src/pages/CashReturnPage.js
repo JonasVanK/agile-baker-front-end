@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
-import { bills, coins } from '../components/Money';
+import { bills, coins } from '../utils/Money';
 
 const CashReturnContainer = styled(Box)(({ theme }) => ({
   display: 'flex',

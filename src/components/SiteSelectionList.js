@@ -44,7 +44,16 @@ const SiteSelectionList = ({ Sites, onSelect, selectedSite }) => {
           width: '100%',
         }}
       >
-        <Typography>Alle sites</Typography>
+        <Typography
+          sx={{
+            fontWeight: 'bold',
+            marginLeft: 2,
+            alignItems: 'center',
+            display: 'flex',
+          }}
+        >
+          Alle sites
+        </Typography>
         <Button
           type="submit"
           variant="contained"
@@ -90,7 +99,7 @@ const SiteSelectionList = ({ Sites, onSelect, selectedSite }) => {
                     backgroundColor:
                       selectedId === site.site_id ? '#6200EE' : '#FAFAFA',
                     color: selectedId === site.site_id ? '#fff' : '#000',
-                    width: site.site_name.length > 10 ? 290 : 133,
+                    width: 290,
                     boxShadow: 4,
                     justifyContent: 'center',
                     gap: 1,

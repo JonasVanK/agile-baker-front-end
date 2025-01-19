@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FetchWithToken } from '../services/DataBaseConnection';
+import { dayOfWeekToNumber } from '../utils/DayOfWeek';
 
 const useFetchAllSites = () => {
   const [sites, setSites] = useState([]);
@@ -23,7 +24,10 @@ const useFetchAllSites = () => {
           try {
             const query = `query { getDefaultOrdersBySite(id: ${site.id}) { id, day_of_week, products { id, product_name, price, image, amount } } }`;
             const data = await FetchWithToken(query);
-            const orderList = data.getDefaultOrdersBySite;
+            const orderList = data.getDefaultOrdersBySite.map((order) => ({
+              ...order,
+              day_of_week: dayOfWeekToNumber(order.day_of_week),
+            }));
             return {
               site_id: site.id,
               site_name: site.name,
@@ -31,6 +35,11 @@ const useFetchAllSites = () => {
             };
           } catch (e) {
             console.error(e);
+            return {
+              site_id: site.id,
+              site_name: site.name,
+              orderList: [],
+            };
           }
         })
       );

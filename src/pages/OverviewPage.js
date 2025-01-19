@@ -154,18 +154,7 @@ const OverviewPage = () => {
             ];
             const weekOrders = await Promise.all(
               daysOfWeek.map(async (day) => {
-                const weekOrderQuery = `
-        query {
-          getOrdersByDate(date: "${getDateByDayOfWeek(day)}") {
-            id
-            order_date
-            products {
-              product_name
-              amount
-            }
-          }
-        }
-      `;
+                const weekOrderQuery = `query {getOrdersByDate(date: "${getDateByDayOfWeek(day)}") {id order_date products { product_name amount } } }`;
                 try {
                   const weekOrderData = await FetchWithToken(weekOrderQuery);
                   return {

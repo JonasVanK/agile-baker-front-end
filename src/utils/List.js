@@ -1,0 +1,32 @@
+export const BREAD_IMAGES = [
+  '/icons/icon_big_black.png',
+  '/icons/icon_big_blue.png',
+  '/icons/icon_big_brown.png',
+  '/icons/icon_big_green.png',
+  '/icons/icon_big_orange.png',
+  '/icons/icon_big_purple.png',
+  '/icons/icon_big_red.png',
+  '/icons/icon_big_white.png',
+  '/icons/icon_big_yellow.png',
+];
+
+export const BREAD_IMAGES_LABEL = [
+  'Groot zwart',
+  'Groot blauw',
+  'Groot bruin',
+  'Groot groen',
+  'Groot orange',
+  'Groot paars',
+  'Groot rood',
+  'Groot wit',
+  'Groot geel',
+  'klein zwart',
+  'klein blauw',
+  'klein bruin',
+  'klein groen',
+  'klein orange',
+  'klein paars',
+  'klein rood',
+  'klein wit',
+  'klein geel',
+];

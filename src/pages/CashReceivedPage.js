@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
-import { bills, coins } from '../utils/Money';
+import { BILLS, COINS } from '../services/Money';
 
 const CashReceivedContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
@@ -291,7 +291,6 @@ const CashReceivedPage = () => {
                   <ListItem
                     key={coin.value}
                     sx={{
-                      // width: '50%',
                       padding: 0.5,
                     }}
                   >

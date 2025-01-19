@@ -97,7 +97,6 @@ const CashReturnPage = () => {
       setError('5 Eurocent kan je niet wisselen. Vraag om hulp.');
     } else {
       setError('');
-      // Find the first item matching the value
       const foundItemIndex = returnMoney.findIndex(
         (bill) => bill.value === valueToFind
       );
@@ -107,7 +106,6 @@ const CashReturnPage = () => {
           (bill, index) => index !== foundItemIndex
         );
 
-        // Update `availableMoney` to remove the selected money
         const updatedAvailableMoney = availableMoney.filter(
           (item) => item.value !== money.value
         );

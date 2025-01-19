@@ -16,7 +16,7 @@ const theme = createTheme({
       main: '#000000',
     },
     error: {
-      main: '#f44336',
+      main: '#FA0547',
     },
     secondaryHover: {
       main: '#5a06cc',

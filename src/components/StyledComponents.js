@@ -42,3 +42,13 @@ export const visuallyHidden = {
   whiteSpace: 'nowrap',
   border: 0,
 };
+export const ProductCardContainer = styled(Paper)(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  width: '100%',
+  maxWidth: '1000px',
+  padding: theme.spacing(2),
+  marginBottom: theme.spacing(2),
+  boxShadow: theme.shadows[2],
+}));

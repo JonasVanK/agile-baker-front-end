@@ -71,7 +71,7 @@ const Header = ({ user, onLogout }) => {
                 mb: { xs: 1, sm: 0 },
               }}
               onClick={() => navigate('/')}
-              onKeyPress={(e) => {
+              onKeyDown={(e) => {
                 if (e.key === 'Enter') navigate('/');
               }}
             />

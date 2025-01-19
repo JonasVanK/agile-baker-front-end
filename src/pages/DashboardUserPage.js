@@ -128,14 +128,12 @@ const DashboardUserPage = () => {
         mutation {
           updateEmployee(employee: {
             id: ${editingUser.id},
-            first_name: "${newFirstName}",
-            last_name: "${newLastName}",
             difficulty: ${newDifficulty},
             active: ${newActive},
-            is_admin: ${newIsAdmin},
-            image: "${newImage ? newImage.name : editingUser.image}"
           }) {
             id
+            difficulty
+            active
           }
         }
       `
@@ -148,7 +146,7 @@ const DashboardUserPage = () => {
             difficulty: ${newDifficulty},
             active: ${newActive},
             is_admin: ${newIsAdmin},
-            image: "${newImage ? newImage.name : ''}"
+            image: "${newImage ? newImage : ''}"
           }) {
             id
           }
@@ -192,26 +190,62 @@ const DashboardUserPage = () => {
   const handleToggleActive = async (id, active) => {
     try {
       const mutation = `
-        mutation {
-          updateEmployee(employee: {
-            id: ${id},
-            active: ${active}
-          }) {
-            id
-          }
+      mutation {
+        updateEmployee(employee: {
+          id: ${id},
+          active: ${active}
+        }) {
+          id
+          active
         }
-      `;
+      }
+    `;
       await FetchWithToken(mutation);
-      fetchUsers();
+      setUsers((prevUsers) =>
+        prevUsers.map((user) => (user.id === id ? { ...user, active } : user))
+      );
     } catch (error) {
       console.error('Error toggling active status:', error);
     }
   };
 
-  const handleImageChange = (e) => {
+  const handleImageChange = async (e) => {
     const file = e.target.files[0];
-    setNewImage(file);
-    setNewImageName(file ? file.name : '');
+    if (file) {
+      setNewImageName(file.name);
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      try {
+        const token = localStorage.getItem('token');
+        const response = await fetch(
+          process.env.REACT_APP_API_URL + '/upload',
+          {
+            method: 'POST',
+            headers: {
+              Accept: 'application/json',
+              Authorization: `Bearer ${token}`,
+            },
+            body: formData,
+          }
+        );
+
+        const result = await response.json();
+        if (response.ok) {
+          setNewImage(
+            `${process.env.REACT_APP_API_URL}/images/${result.fileName}`
+          );
+        } else {
+          console.error('Error uploading file:', result.message);
+        }
+      } catch (error) {
+        console.error('Error uploading file:', error);
+      }
+    } else {
+      setNewImage(null);
+      setNewImageName('');
+    }
   };
 
   const toggleDrawer = (open) => (event) => {
@@ -337,13 +371,13 @@ const DashboardUserPage = () => {
             />
           )}
           <Select
-            value={newDifficulty}
+            value={newDifficulty ? 'Extra Hulp' : 'Geen Hulp'}
             onChange={(e) => setNewDifficulty(e.target.value === 'Extra Hulp')}
             fullWidth
             margin="normal"
           >
-            <MenuItem value={false}>Geen Hulp</MenuItem>
-            <MenuItem value={true}>Extra Hulp</MenuItem>
+            <MenuItem value="Geen Hulp">Geen Hulp</MenuItem>
+            <MenuItem value="Extra Hulp">Extra Hulp</MenuItem>
           </Select>
           <Box display="flex" alignItems="center" mt={2}>
             <Typography sx={{ marginLeft: 1 }}>Actief:</Typography>

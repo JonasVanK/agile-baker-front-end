@@ -7,10 +7,10 @@ setDefaultOptions({ locale: nlBE });
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#ffffff', // Brown for bakery theme
+      main: '#ffffff',
     },
     secondary: {
-      main: '#6200EE', // Yellow for highlights
+      main: '#6200EE',
     },
     black: {
       main: '#000000',
@@ -18,9 +18,15 @@ const theme = createTheme({
     error: {
       main: '#FA0547',
     },
+    secondaryHover: {
+      main: '#5a06cc',
+    },
+    grey: {
+      main: '#727272',
+    },
   },
   typography: {
-    fontFamily: 'Poppins, Arial', // Use default fonts
+    fontFamily: 'Poppins, Arial',
     h1: {
       fontSize: 50,
       marginBottom: 20,

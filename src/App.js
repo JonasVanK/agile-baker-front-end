@@ -12,7 +12,6 @@ import {
   Navigate,
 } from 'react-router-dom';
 
-// Lazy-loaded components for improved performance.
 const AdminLogin = React.lazy(() => import('./pages/LoginPage'));
 const LandingPage = React.lazy(() => import('./pages/LandingPage'));
 const OverviewPage = React.lazy(() => import('./pages/OverviewPage'));
@@ -37,25 +36,26 @@ const OrderCashierPage = React.lazy(() => import('./pages/OrderCashierPage'));
 const PaymentSelectionPage = React.lazy(
   () => import('./pages/PaymentSelectionPage')
 );
+const DashboardUserPage = React.lazy(() => import('./pages/DashboardUserPage'));
 
 function App() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    const token = localStorage.getItem('accessToken'); // Check for stored token
+    const token = localStorage.getItem('accessToken');
     if (token) {
       try {
         const decodedToken = jwtDecode(token);
         setUser(decodedToken.is_admin ? 'admin' : 'user');
       } catch (err) {
         console.error('Invalid token:', err);
-        localStorage.removeItem('accessToken'); // Clean up invalid token
+        localStorage.removeItem('accessToken');
       }
     }
   }, []);
 
   const handleLogin = (userData) => {
-    setUser(userData.user); // Sets 'admin' or 'user'
+    setUser(userData.user);
   };
 
   const handleLogout = () => {
@@ -103,7 +103,7 @@ function App() {
                       element={<PickUpPageDetails />}
                     />
                     <Route
-                      path="/payconiq-payment"
+                      path="/payconiq-betaling"
                       element={<PayconiqPage />}
                     />
                     <Route
@@ -119,23 +119,27 @@ function App() {
                       element={<OrderFinishPage />}
                     />
                     <Route
-                      path="/PaymentSelectionPage"
+                      path="/Betaling-selectie"
                       element={<PaymentSelectionPage />}
                     />
                     <Route
-                      path="/cash/ontvangen"
+                      path="/geld/ontvangen"
                       element={<CashReceivedPage />}
                     />
                     <Route
-                      path="/cash/teruggeven"
+                      path="/geld/teruggeven"
                       element={<CashReturnPage />}
                     />
-                    {/* Admin-only route */}
+
                     {user === 'admin' && (
                       <>
                         <Route
                           path="/admin-dashboard"
                           element={<AdminDashboard />}
+                        />
+                        <Route
+                          path="/dashboard/gebruiker"
+                          element={<DashboardUserPage />}
                         />
                         <Route
                           path="/producten-dashboard"

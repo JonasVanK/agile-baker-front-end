@@ -1,28 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import {
-  Box,
-  Typography,
-  Button,
-  Stack,
-  TextField,
-  Alert,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
-  Select,
-  MenuItem,
-  IconButton,
-} from '@mui/material';
+// src/pages/AdminDashboardPage.js
+import React, { useEffect, useState } from 'react';
+import { Box, Typography, Stack, Divider, Button } from '@mui/material';
 import { styled } from '@mui/system';
-import { Delete, Edit } from '@mui/icons-material';
+import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
+import BurgerMenu from '../components/BurgerMenu';
 
 const DashboardContainer = styled(Box)(() => ({
   display: 'flex',
+  maxWidth: '1200px',
+  margin: '0 auto',
 }));
 
 const Content = styled(Box)(({ theme }) => ({
@@ -30,167 +17,99 @@ const Content = styled(Box)(({ theme }) => ({
   padding: theme.spacing(3),
 }));
 
+const ActionButton = styled(Button)(({ theme }) => ({
+  width: '100%',
+  maxWidth: 300,
+  padding: theme.spacing(2),
+  fontSize: theme.typography.h6.fontSize,
+  backgroundColor: theme.palette.primary.main,
+  margin: theme.spacing(1),
+  borderRadius: '8px',
+  boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
+  textTransform: 'none',
+  '&:hover': {
+    boxShadow: '0 6px 12px rgba(0, 0, 0, 0.2)',
+  },
+}));
+
 const AdminDashboardPage = () => {
-  const [users, setUsers] = useState([]);
-  const [newUsername, setNewUsername] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [validationErrors, setValidationErrors] = useState([]);
+  const navigate = useNavigate();
+  const [drawerOpen, setDrawerOpen] = useState(true);
+
+  const handleNavigation = (path) => {
+    navigate(path);
+  };
+
+  const toggleDrawer = (open) => (event) => {
+    if (
+      event.type === 'keydown' &&
+      (event.key === 'Tab' || event.key === 'Shift')
+    ) {
+      return;
+    }
+    setDrawerOpen(open);
+  };
 
   useEffect(() => {
-    const fetchUsers = async () => {
-      const mockUsers = [
-        {
-          id: 1,
-          name: 'John Doe',
-          image: '/images/john_doe.png',
-          difficulty: 'Green Thumb',
-        },
-        {
-          id: 2,
-          name: 'Jane Smith',
-          image: '/images/jane_smith.png',
-          difficulty: 'Extra Help',
-        },
-        {
-          id: 3,
-          name: 'Jim Beam',
-          image: '/images/jim_beam.png',
-          difficulty: 'Green Thumb',
-        },
-      ];
-      setUsers(mockUsers);
-    };
-
-    fetchUsers();
+    setDrawerOpen(true);
   }, []);
-
-  const handleCreateUser = () => {
-    const errors = [];
-    if (newUsername.trim() === '') errors.push("Username can't be empty.");
-    if (newPassword.length < 8)
-      errors.push('Password must be at least 8 characters.');
-
-    if (errors.length > 0) {
-      setValidationErrors(errors);
-    } else {
-      const newUser = {
-        id: users.length + 1,
-        name: newUsername,
-        image: '/images/default-profile.jpg',
-        difficulty: 'Green Thumb',
-      };
-      setUsers([...users, newUser]);
-      setNewUsername('');
-      setNewPassword('');
-      setValidationErrors([]);
-    }
-  };
-
-  const handleDeleteUser = (id) => {
-    setUsers(users.filter((user) => user.id !== id));
-  };
-
-  const handleDifficultyChange = (id, newDifficulty) => {
-    setUsers(
-      users.map((user) =>
-        user.id === id ? { ...user, difficulty: newDifficulty } : user
-      )
-    );
-  };
 
   return (
     <DashboardContainer>
       <Helmet>
-        <title>Dashboard | Vzw Kompas</title>
+        <title>Admin Dashboard | Vzw Kompas</title>
       </Helmet>
 
-      {/* Main Content */}
+      <BurgerMenu drawerOpen={drawerOpen} toggleDrawer={toggleDrawer} />
+
       <Content>
-        <Typography variant="h1" gutterBottom>
+        <Typography variant="h1" align="center" gutterBottom>
           Admin Dashboard
         </Typography>
-
-        {/* User Management Table */}
-        <Typography variant="h6" gutterBottom>
-          Current Users
-        </Typography>
-        <TableContainer component={Paper}>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell>Image</TableCell>
-                <TableCell>Name</TableCell>
-                <TableCell>Difficulty</TableCell>
-                <TableCell>Actions</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {users.map((user) => (
-                <TableRow key={user.id}>
-                  <TableCell>
-                    <img
-                      src={user.image}
-                      alt={user.name}
-                      style={{ width: 50, height: 50, borderRadius: '50%' }}
-                    />
-                  </TableCell>
-                  <TableCell>{user.name}</TableCell>
-                  <TableCell>
-                    <Select
-                      value={user.difficulty}
-                      onChange={(e) =>
-                        handleDifficultyChange(user.id, e.target.value)
-                      }
-                      fullWidth
-                    >
-                      <MenuItem value="Green Thumb">Green Thumb</MenuItem>
-                      <MenuItem value="Extra Help">Extra Help</MenuItem>
-                    </Select>
-                  </TableCell>
-                  <TableCell>
-                    <IconButton
-                      color="error"
-                      onClick={() => handleDeleteUser(user.id)}
-                    >
-                      <Delete />
-                    </IconButton>
-                    <IconButton color="primary">
-                      <Edit />
-                    </IconButton>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-
-        {/* Create User Form */}
-        <Stack spacing={2} sx={{ mt: 4 }}>
-          <Typography variant="h6">Create a New User</Typography>
-          <TextField
-            label="Username"
-            value={newUsername}
-            onChange={(e) => setNewUsername(e.target.value)}
-            fullWidth
-          />
-          <TextField
-            label="Password"
-            type="password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            fullWidth
-          />
-          {validationErrors.length > 0 && (
-            <Alert severity="error">
-              {validationErrors.map((error, index) => (
-                <Typography key={index}>{error}</Typography>
-              ))}
-            </Alert>
-          )}
-          <Button variant="contained" onClick={handleCreateUser}>
-            Create User
-          </Button>
-        </Stack>
+        <Box
+          sx={{
+            width: '100%',
+            maxWidth: 450,
+            backgroundColor: '#dcdcdc',
+            borderRadius: '8px',
+            boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
+            padding: 4,
+          }}
+        >
+          <Stack spacing={2} alignItems="center" sx={{ width: '100%' }}>
+            <ActionButton
+              variant="contained"
+              color="primary"
+              onClick={() => handleNavigation('/dashboard/gebruiker')}
+            >
+              Manage Users
+            </ActionButton>
+            <Divider flexItem />
+            <ActionButton
+              variant="contained"
+              color="primary"
+              onClick={() => handleNavigation('/dashboard/product')}
+            >
+              Manage Products
+            </ActionButton>
+            <Divider flexItem />
+            <ActionButton
+              variant="contained"
+              color="primary"
+              onClick={() => handleNavigation('/dashboard/site')}
+            >
+              Manage Sites
+            </ActionButton>
+            <Divider flexItem />
+            <ActionButton
+              variant="contained"
+              color="primary"
+              onClick={() => handleNavigation('/dashboard/boekhouding')}
+            >
+              Manage Accounting
+            </ActionButton>
+          </Stack>
+        </Box>
       </Content>
     </DashboardContainer>
   );

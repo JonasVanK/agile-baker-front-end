@@ -99,12 +99,14 @@ const CashReturnPage = () => {
       <Typography variant="h1" align="center" sx={{ mb: 0 }}>
         Cash Teruggeven
       </Typography>
-      <PaymentContainer>
+      <PaymentContainer
+        sx={{ justifyContent: employeeDifficulty ? 'space-between' : 'center' }}
+      >
         <Box
           sx={{
             display: 'flex',
             flexDirection: 'column',
-            width: '100%',
+            width: employeeDifficulty ? '100%' : '50%',
             pl: 2,
             pr: 2,
             pb: 2,

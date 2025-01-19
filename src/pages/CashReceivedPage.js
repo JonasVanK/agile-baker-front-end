@@ -74,12 +74,14 @@ const CashRecievedPage = () => {
       >
         Cash Selecteren
       </Typography>
-      <PaymentContainer>
+      <PaymentContainer
+        sx={{ justifyContent: employeeDifficulty ? 'space-between' : 'center' }}
+      >
         <Box
           sx={{
             display: 'flex',
             flexDirection: 'column',
-            width: '100%',
+            width: employeeDifficulty ? '100%' : '50%',
             pl: 2,
             pr: 2,
             pb: 2,
@@ -157,6 +159,9 @@ const CashRecievedPage = () => {
                   event.target.select();
                 }}
                 color="black"
+                InputLabelProps={{
+                  style: { color: 'black' },
+                }}
                 sx={{ mb: 10, mt: 10, width: '50%', alignSelf: 'center' }}
               />
             </>

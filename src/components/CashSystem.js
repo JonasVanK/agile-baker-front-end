@@ -13,7 +13,6 @@ export const CashDisplayContainer = styled(Box)(({ theme }) => ({
 export const PaymentContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'row',
-  justifyContent: 'space-between',
   alignItems: 'stretch',
   gap: theme.spacing(4),
   padding: theme.spacing(2),

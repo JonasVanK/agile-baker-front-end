@@ -1,80 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { styled } from '@mui/system';
 import {
   Box,
-  CardActionArea,
   CardMedia,
-  List,
   Typography,
   Button,
   ListItem,
   Modal,
 } from '@mui/material';
-import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 import { BILLS, COINS } from '../services/Money';
-
-const CashReturnContainer = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  justifyContent: 'center',
-  alignItems: 'center',
-  gap: theme.spacing(4),
-  padding: theme.spacing(2),
-}));
-
-const PaymentContainer = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  alignItems: 'stretch',
-  gap: theme.spacing(4),
-  padding: theme.spacing(2),
-  width: '100%',
-}));
-
-const BillContainer = styled(Box)(() => ({
-  display: 'flex',
-  flexDirection: 'column',
-  flexWrap: 'wrap',
-  width: '70%',
-  gap: 5,
-}));
-
-const CoinContainer = styled(Box)(() => ({
-  display: 'flex',
-  flexDirection: 'column',
-  flexWrap: 'wrap',
-  width: '25%',
-}));
-
-const MoneyGrid = styled(List)(() => ({
-  display: 'flex',
-  flexDirection: 'row',
-  justifyContent: 'space-around',
-  width: '100%',
-  padding: 0,
-}));
-
-const SelectedMoneyGrid = styled(List)(() => ({
-  display: 'flex',
-  flexDirection: 'row',
-  justifyContent: 'center',
-  alignItems: 'flex-start',
-  flexWrap: 'wrap',
-  flexGrow: 1,
-}));
-
-const MoneyCard = styled(CardActionArea)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  justifyContent: 'center',
-  alignItems: 'center',
-  boxShadow: theme.shadows[2],
-  backgroundColor: theme.palette.background.paper,
-  '&:hover': {
-    boxShadow: theme.shadows[4],
-  },
-}));
+import {
+  BillContainer,
+  CashDisplayContainer,
+  CoinContainer,
+  MoneyCard,
+  MoneyGrid,
+  PaymentContainer,
+  SelectedMoneyGrid,
+} from '../components/CashSystem';
 
 const CashReturnPage = () => {
   const navigate = useNavigate();
@@ -164,7 +108,7 @@ const CashReturnPage = () => {
   };
 
   return (
-    <CashReturnContainer>
+    <CashDisplayContainer>
       <Typography variant="h1" align="center" sx={{ mb: 0 }}>
         Cash Teruggeven
       </Typography>
@@ -350,7 +294,7 @@ const CashReturnPage = () => {
           <Typography variant="h4">Betaling geslaagd</Typography>
         </Box>
       </Modal>
-    </CashReturnContainer>
+    </CashDisplayContainer>
   );
 };
 

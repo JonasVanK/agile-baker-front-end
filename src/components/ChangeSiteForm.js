@@ -81,10 +81,12 @@ const ChangeSiteForm = ({
     setCurrentDefaultOrder(null);
   };
   const handleChangeAantal = (aantalValue) => {
-    if (typeof number !== 'number' || isNaN(aantalValue)) {
+    if (aantalValue === '' || isNaN(aantalValue)) {
       setAantalError('Geef een geldig aantal in');
     } else if (aantalValue < 1) {
       setAantalError('Je moet minstens 1 aanduiden');
+    } else {
+      setAantalError('');
     }
 
     setAantal(aantalValue);
@@ -92,6 +94,8 @@ const ChangeSiteForm = ({
   const handleChangeProduct = (product) => {
     if (products.filter((e) => e.id === product).length === 0) {
       setProductError('geef een geldig product in');
+    } else {
+      setProductError('');
     }
     setProduct(product);
   };
@@ -99,6 +103,8 @@ const ChangeSiteForm = ({
     const error = validateDayOfWeek(dayOfWeek);
     if (error) {
       setDayOfWeekError(error);
+    } else {
+      setDayOfWeekError('');
     }
     setDayOfWeek(dayOfWeek);
   };

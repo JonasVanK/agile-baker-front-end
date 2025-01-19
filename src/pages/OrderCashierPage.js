@@ -90,7 +90,6 @@ const OrderCashierPage = () => {
         Wie regelt deze bestelling nu?
       </Typography>
 
-      {/* Cashiers grid */}
       <Box
         sx={{
           display: 'flex',
@@ -109,7 +108,6 @@ const OrderCashierPage = () => {
         ))}
       </Box>
 
-      {/* Ready button */}
       <Box sx={{ textAlign: 'center', mt: 4 }}>
         <Button
           variant="contained"

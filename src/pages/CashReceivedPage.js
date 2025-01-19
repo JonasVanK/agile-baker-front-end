@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
-import { BILLS, COINS } from '../services/Money'; // Custom hook abstraction for data fetching
+import { BILLS, COINS } from '../services/Money';
 
 const CashReceivedContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
@@ -62,7 +62,6 @@ const SelectedMoneyGrid = styled(List)(() => ({
   justifyContent: 'center',
   flexWrap: 'wrap',
   flexGrow: 1,
-  // width: '100%',
 }));
 
 const MoneyCard = styled(CardActionArea)(({ theme }) => ({
@@ -302,7 +301,6 @@ const CashRecievedPage = () => {
                   <ListItem
                     key={coin.value}
                     sx={{
-                      // width: '50%',
                       padding: 0.5,
                     }}
                   >

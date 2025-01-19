@@ -12,6 +12,7 @@ import {
 import { Box, styled } from '@mui/system';
 import useFetchAllProducts from '../hooks/useFetchAllProducts';
 import { numberToDayOfWeek, numberToDutchDayOfWeek } from '../utils/DayOfWeek';
+import { validateDayOfWeek } from '../utils/ValidateProduct';
 
 const FormContainer = styled(Box)({
   display: 'flex',
@@ -80,12 +81,25 @@ const ChangeSiteForm = ({
     setCurrentDefaultOrder(null);
   };
   const handleChangeAantal = (aantalValue) => {
+    if (typeof number !== 'number' || isNaN(aantalValue)) {
+      setAantalError('Geef een geldig aantal in');
+    } else if (aantalValue < 1) {
+      setAantalError('Je moet minstens 1 aanduiden');
+    }
+
     setAantal(aantalValue);
   };
   const handleChangeProduct = (product) => {
+    if (products.filter((e) => e.id === product).length === 0) {
+      setProductError('geef een geldig product in');
+    }
     setProduct(product);
   };
   const handleChangeDayOfWeek = (dayOfWeek) => {
+    const error = validateDayOfWeek(dayOfWeek);
+    if (error) {
+      setDayOfWeekError(error);
+    }
     setDayOfWeek(dayOfWeek);
   };
   const handleEdit = () => {

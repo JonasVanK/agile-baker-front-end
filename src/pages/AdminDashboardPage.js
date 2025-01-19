@@ -20,7 +20,6 @@ import {
 import { styled } from '@mui/system';
 import { Delete, Edit } from '@mui/icons-material';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
 
 const DashboardContainer = styled(Box)(() => ({
   display: 'flex',

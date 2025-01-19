@@ -20,6 +20,7 @@ import {
 import { styled } from '@mui/system';
 import { Delete, Edit } from '@mui/icons-material';
 import { Helmet } from 'react-helmet';
+import { useNavigate } from 'react-router-dom';
 
 const DashboardContainer = styled(Box)(() => ({
   display: 'flex',
@@ -31,6 +32,7 @@ const Content = styled(Box)(({ theme }) => ({
 }));
 
 const AdminDashboardPage = () => {
+  const navigate = useNavigate();
   const [users, setUsers] = useState([]);
   const [newUsername, setNewUsername] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -189,6 +191,12 @@ const AdminDashboardPage = () => {
           )}
           <Button variant="contained" onClick={handleCreateUser}>
             Create User
+          </Button>
+          <Button
+            variant="contained"
+            onClick={() => navigate('/site-dashboard')}
+          >
+            Update Site
           </Button>
         </Stack>
       </Content>

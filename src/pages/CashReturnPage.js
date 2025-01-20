@@ -23,6 +23,7 @@ import {
 const CashReturnPage = () => {
   const navigate = useNavigate();
   const [availableMoney, setAvailableMoney] = useState([...BILLS, ...COINS]);
+  const [availableHistory, setAvailableHistory] = useState([]);
   const [returnMoney, setReturnMoney] = useState([]);
   const [showSuccess, setShowSuccess] = useState(false);
   const [returnHistory, setReturnHistory] = useState([]);
@@ -69,6 +70,7 @@ const CashReturnPage = () => {
         setReturnMoney(newReturnMoney);
         setAvailableMoney(updatedAvailableMoney);
         setReturnHistory((prev) => [...prev, [...newReturnMoney]]);
+        setAvailableHistory((prev) => [...prev, [...updatedAvailableMoney]]);
       }
     }
   };
@@ -77,7 +79,11 @@ const CashReturnPage = () => {
     if (returnHistory.length !== 1) {
       returnHistory.pop();
       const prevReturn = returnHistory.at(-1);
+      availableHistory.pop();
+      const prevAvailable = availableHistory.at(-1);
+
       setReturnMoney(prevReturn);
+      setAvailableMoney(prevAvailable);
     }
   };
 
@@ -97,6 +103,7 @@ const CashReturnPage = () => {
     });
     setReturnMoney(changeDetails);
     setReturnHistory([changeDetails]);
+    setAvailableHistory([[...BILLS, ...COINS]]);
   }, [cashReceived, price]);
 
   const handleReady = () => {

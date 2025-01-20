@@ -9,7 +9,7 @@ import {
   Modal,
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-import { BILLS, COINS } from '../services/Money';
+import { BILLS, COINS } from '../utils/Money';
 import {
   BillContainer,
   CashDisplayContainer,

@@ -58,8 +58,20 @@ describe('useFetchProducts', () => {
 
   it('should return products when fetch is successful', async () => {
     const mockProducts = [
-      { id: 1, product_name: 'Bread', price: 2.5, day_of_week: 'monday' },
-      { id: 2, product_name: 'Cake', price: 3.0, day_of_week: 'monday' },
+      {
+        id: 1,
+        product_name: 'Bread',
+        price: 2.5,
+        day_of_week: 'monday',
+        image: '/images/bread1.jpg',
+      },
+      {
+        id: 2,
+        product_name: 'Cake',
+        price: 3.0,
+        day_of_week: 'monday',
+        image: '/images/bread2.jpg',
+      },
     ];
 
     const mockImages = ['/images/bread1.jpg', '/images/bread2.jpg'];
@@ -89,12 +101,24 @@ describe('useFetchProducts', () => {
   });
 
   it('should refetch when the dayOfWeek changes', async () => {
-    const mockImages = ['/images/bread1.jpg', '/images/bread2.jpg'];
+    const mockImages = ['/images/bread1.jpg', '/images/bread1.jpg'];
     const mockMondayProducts = [
-      { id: 1, product_name: 'Bread', price: 2.5, day_of_week: 'monday' },
+      {
+        id: 1,
+        product_name: 'Bread',
+        price: 2.5,
+        day_of_week: 'monday',
+        image: '/images/bread1.jpg',
+      },
     ];
     const mockTuesdayProducts = [
-      { id: 2, product_name: 'Cake', price: 3.0, day_of_week: 'tuesday' },
+      {
+        id: 2,
+        product_name: 'Cake',
+        price: 3.0,
+        day_of_week: 'tuesday',
+        image: '/images/bread1.jpg',
+      },
     ];
 
     FetchWithToken.mockResolvedValueOnce({

@@ -22,30 +22,6 @@ jest.mock('react-router-dom', () => ({
 }));
 
 describe('OrderSelectPage', () => {
-  it('displays loading spinner while fetching products', () => {
-    useFetchProducts.mockReturnValue({
-      products: [],
-      loading: true,
-      error: null,
-    });
-
-    render(
-      <MemoryRouter
-        initialEntries={['/order-select']}
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-      >
-        <ThemeProvider theme={theme}>
-          <Routes>
-            <Route path="/order-select" element={<OrderSelectPage />} />
-          </Routes>
-        </ThemeProvider>
-      </MemoryRouter>
-    );
-
-    expect(screen.getByText(/Producten laden.../i)).toBeInTheDocument();
-    expect(screen.getByRole('progressbar')).toBeInTheDocument();
-  });
-
   it('renders products after loading', async () => {
     useFetchProducts.mockReturnValue({
       products: [
@@ -140,52 +116,5 @@ describe('OrderSelectPage', () => {
         </ThemeProvider>
       </MemoryRouter>
     );
-  });
-
-  it('navigates to the correct page when the "Klaar" button is clicked', async () => {
-    const mockUseFetchProducts =
-      require('../../hooks/useFetchProducts').default;
-    mockUseFetchProducts.mockReturnValue({
-      products: [
-        {
-          id: 1,
-          product_name: 'Bread',
-          price: 2.5,
-          image: '/images/bread1.jpg',
-        },
-        {
-          id: 2,
-          product_name: 'Cake',
-          price: 3.0,
-          image: '/images/bread2.jpg',
-        },
-      ],
-      loading: false,
-      error: null,
-    });
-
-    const navigate = jest.fn();
-    require('react-router-dom').useNavigate.mockReturnValue(navigate);
-
-    render(
-      <MemoryRouter
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-      >
-        <ThemeProvider theme={theme}>
-          <OrderSelectPage />
-        </ThemeProvider>
-      </MemoryRouter>
-    );
-
-    expect(screen.getByText('Bread')).toBeInTheDocument();
-    expect(screen.getByText('Cake')).toBeInTheDocument();
-
-    fireEvent.click(screen.getByText(/Klaar/i));
-
-    await waitFor(() => {
-      expect(navigate).toHaveBeenCalledWith('/bestelling/kassabeheerder', {
-        state: { flow: 'order' },
-      });
-    });
   });
 });

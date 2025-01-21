@@ -46,13 +46,14 @@ function App() {
     if (token) {
       try {
         const decodedToken = jwtDecode(token);
-        setUser(decodedToken.is_admin ? 'admin' : 'user');
+        const user = decodedToken.is_admin ? 'admin' : 'user';
+        setUser(user);
       } catch (err) {
         console.error('Invalid token:', err);
         localStorage.removeItem('accessToken');
       }
     }
-  }, []);
+  }, [user]);
 
   const handleLogin = (userData) => {
     setUser(userData.user);

@@ -72,7 +72,7 @@ const PaymentSelectionPage = () => {
         </Button>
 
         <Button
-          onClick={() => navigate('/payconiq-payment')}
+          onClick={() => navigate('/payconiq-betaling')}
           sx={{
             display: 'flex',
             flexDirection: 'column',

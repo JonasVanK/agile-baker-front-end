@@ -1,13 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { styled } from '@mui/system';
-import {
-  Box,
-  CardMedia,
-  Typography,
-  Button,
-  ListItem,
-  Modal,
-} from '@mui/material';
+import { Box, CardMedia, Typography, Button, ListItem } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { BILLS, COINS } from '../utils/Money';
 import {
@@ -19,6 +11,8 @@ import {
   PaymentContainer,
   SelectedMoneyGrid,
 } from '../components/CashSystem';
+import { PaymentSuccededModal } from '../components/PaymentSuccededModal';
+import useUpdateOrder from '../hooks/useUpdateOrder';
 
 const CashReturnPage = () => {
   const navigate = useNavigate();
@@ -106,12 +100,16 @@ const CashReturnPage = () => {
     setAvailableHistory([[...BILLS, ...COINS]]);
   }, [cashReceived, price]);
 
+  const { updateOrder, loading, fetchError } = useUpdateOrder();
   const handleReady = () => {
+    const orderID = localStorage.getItem('orderId');
+    const employeeId = JSON.parse(localStorage.getItem('selectedCashier')).id;
+    updateOrder(orderID, employeeId, '"cash"');
     setShowSuccess(true);
     setTimeout(() => {
       setShowSuccess(false);
       navigate('/landing');
-    }, 2000);
+    }, 3000);
   };
 
   return (
@@ -182,6 +180,17 @@ const CashReturnPage = () => {
               </Typography>
             </>
           )}
+          {error ? (
+            <Typography
+              variant="body1"
+              color="error"
+              sx={{ mt: 2, fontSize: '1.5rem', alignSelf: 'center' }}
+            >
+              {error}
+            </Typography>
+          ) : (
+            <></>
+          )}
           <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
             <Button
               variant="contained"
@@ -192,17 +201,6 @@ const CashReturnPage = () => {
             >
               Terug
             </Button>
-            {error ? (
-              <Typography
-                variant="body1"
-                color="error"
-                sx={{ mt: 2, fontSize: '1.5rem' }}
-              >
-                {error}
-              </Typography>
-            ) : (
-              <></>
-            )}
             <Button
               variant="contained"
               color="secondary"
@@ -286,23 +284,11 @@ const CashReturnPage = () => {
           <></>
         )}
       </PaymentContainer>
-      <Modal open={showSuccess}>
-        <Box
-          sx={{
-            position: 'absolute',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            width: 300,
-            bgcolor: 'background.paper',
-            boxShadow: 24,
-            p: 4,
-            textAlign: 'center',
-          }}
-        >
-          <Typography variant="h4">Betaling geslaagd</Typography>
-        </Box>
-      </Modal>
+      <PaymentSuccededModal
+        showSuccess={showSuccess}
+        error={fetchError}
+        loading={loading}
+      />
     </CashDisplayContainer>
   );
 };

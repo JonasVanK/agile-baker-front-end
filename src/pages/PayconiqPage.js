@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Box, Button, CircularProgress, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { QRCodeCanvas } from 'qrcode.react';
+import { PaymentSuccededModal } from '../components/PaymentSuccededModal';
+import useUpdateOrder from '../hooks/useUpdateOrder';
 
 const PayconiqPage = () => {
   const navigate = useNavigate();
@@ -18,8 +20,16 @@ const PayconiqPage = () => {
     }, 2000);
   }, [totalAmount]);
 
+  const { updateOrder, loadingFetch, fetchError } = useUpdateOrder();
   const handleComplete = () => {
+    const orderID = localStorage.getItem('orderId');
+    const employeeId = JSON.parse(localStorage.getItem('selectedCashier')).id;
+    updateOrder(orderID, employeeId, '"cash"');
     setSuccess(true);
+    setTimeout(() => {
+      setSuccess(false);
+      navigate('/landing');
+    }, 3000);
   };
 
   return (
@@ -45,21 +55,6 @@ const PayconiqPage = () => {
           <Typography variant="body1" sx={{ mt: 2, fontSize: '1.5rem' }}>
             QR code genereren...
           </Typography>
-        </>
-      ) : success ? (
-        <>
-          <Typography variant="body1" sx={{ mt: 2, fontSize: '1.5rem' }}>
-            Betaling succesvol!
-          </Typography>
-          <Button
-            variant="contained"
-            color="primary"
-            size="large"
-            onClick={() => navigate('/order-complete')}
-            sx={{ marginTop: 4, fontSize: '1.5rem', padding: '15px 30px' }}
-          >
-            Klaar
-          </Button>
         </>
       ) : (
         <>
@@ -89,6 +84,11 @@ const PayconiqPage = () => {
           Terug
         </Button>
       )}
+      <PaymentSuccededModal
+        showSuccess={success}
+        error={fetchError}
+        loading={loadingFetch}
+      />
     </Box>
   );
 };

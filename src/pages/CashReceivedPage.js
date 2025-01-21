@@ -166,6 +166,17 @@ const CashReceivedPage = () => {
               />
             </>
           )}
+          {error ? (
+            <Typography
+              variant="body1"
+              color="error"
+              sx={{ mt: 2, fontSize: '1.5rem', alignSelf: 'center' }}
+            >
+              {error}
+            </Typography>
+          ) : (
+            <></>
+          )}
           <Box
             sx={{
               display: 'flex',

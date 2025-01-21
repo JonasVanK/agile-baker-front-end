@@ -70,7 +70,10 @@ const ProductCard = styled(CardActionArea)(({ theme }) => ({
 const OrderSelectPage = () => {
   const navigate = useNavigate();
   const [selectedProducts, setSelectedProducts] = useState([]);
-  const { products, loading, error } = useFetchProducts('monday', BREAD_IMAGES);
+  const { products, loading, error } = useFetchProducts(
+    localStorage.getItem('day'),
+    BREAD_IMAGES
+  );
 
   const handleAddProduct = (product) => {
     setSelectedProducts((prev) => [

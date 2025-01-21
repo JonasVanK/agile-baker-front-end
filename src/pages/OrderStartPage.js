@@ -5,6 +5,7 @@ import { styled } from '@mui/system';
 import CustomWeekPicker from '../components/WeekPicker';
 import { format, parseISO, isBefore, startOfDay } from 'date-fns';
 import { Helmet } from 'react-helmet';
+import { enGB } from 'date-fns/locale';
 
 const OrderStartContainer = styled(Box)({
   display: 'flex',
@@ -64,9 +65,13 @@ const OrderStartPage = () => {
 
     if (!error) {
       const isoDate = format(new Date(date), 'yyyy-MM-dd');
+      const day = format(new Date(date), 'iiii', {
+        locale: enGB,
+      }).toLowerCase();
       localStorage.setItem('first_name', firstName);
       localStorage.setItem('last_name', lastName);
       localStorage.setItem('date', isoDate);
+      localStorage.setItem('day', day);
 
       navigate('/bestelling/selecteer');
     }

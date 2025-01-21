@@ -10,20 +10,8 @@ import {
   Button,
 } from '@mui/material';
 import { styled } from '@mui/system';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import useFetchProducts from '../hooks/useFetchProducts';
-
-const BREAD_IMAGES = [
-  '/icons/icon_big_black.png',
-  '/icons/icon_big_blue.png',
-  '/icons/icon_big_brown.png',
-  '/icons/icon_big_green.png',
-  '/icons/icon_big_orange.png',
-  '/icons/icon_big_purple.png',
-  '/icons/icon_big_red.png',
-  '/icons/icon_big_white.png',
-  '/icons/icon_big_yellow.png',
-];
 
 const OrderSelectContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
@@ -69,8 +57,10 @@ const ProductCard = styled(CardActionArea)(({ theme }) => ({
 
 const OrderSelectPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const selectedDate = location.state?.selectedDate || 'monday'; // Default to 'monday' if no date is provided
   const [selectedProducts, setSelectedProducts] = useState([]);
-  const { products, loading, error } = useFetchProducts('monday', BREAD_IMAGES);
+  const { products, loading, error } = useFetchProducts(selectedDate);
 
   const handleAddProduct = (product) => {
     setSelectedProducts((prev) => [
@@ -101,14 +91,14 @@ const OrderSelectPage = () => {
     }));
 
     localStorage.setItem('products', JSON.stringify(formattedProducts));
-    navigate('/bestelling/kassabeheerder', { state: { flow: 'order' } });
+    navigate('/order/cashier', { state: { flow: 'order' } });
   };
 
   if (loading) {
     return (
       <Box sx={{ textAlign: 'center', mt: 4 }}>
         <CircularProgress />
-        <Typography>Producten laden...</Typography>
+        <Typography>Loading products...</Typography>
       </Box>
     );
   }
@@ -116,13 +106,13 @@ const OrderSelectPage = () => {
   return (
     <OrderSelectContainer>
       <Typography variant="h1" align="center">
-        Producten Selecteren
+        Select Products
       </Typography>
 
       {!error ? (
         <>
           <Typography variant="h2" align="center">
-            Beschikbare producten
+            Available Products
           </Typography>
           <ProductGrid>
             {products.map((product) => (
@@ -132,7 +122,7 @@ const OrderSelectPage = () => {
                     component="img"
                     height="100"
                     image={product.image}
-                    alt={`Afbeelding van ${product.product_name}`}
+                    alt={`Image of ${product.product_name}`}
                   />
                   <CardContent>
                     <Typography variant="body1" align="center">
@@ -149,7 +139,7 @@ const OrderSelectPage = () => {
 
           <SelectedProductsContainer>
             <Typography variant="h2" align="center">
-              Geselecteerde producten
+              Selected Products
             </Typography>
             <ProductGrid>
               {selectedProducts.map((product, index) => (
@@ -170,7 +160,7 @@ const OrderSelectPage = () => {
                         component="img"
                         height="100"
                         image={product.image}
-                        alt={`Afbeelding van ${product.product_name}`}
+                        alt={`Image of ${product.product_name}`}
                       />
                       <CardContent>
                         <Typography
@@ -186,13 +176,13 @@ const OrderSelectPage = () => {
                         color="error"
                         size="small"
                         onClick={() => handleRemoveProduct(index)}
-                        aria-label={`Verwijder ${product.product_name}`}
+                        aria-label={`Remove ${product.product_name}`}
                         sx={{
                           width: '80%',
                           fontSize: '1rem',
                         }}
                       >
-                        Verwijder
+                        Remove
                       </Button>
                     </ProductCard>
                   </Box>
@@ -207,15 +197,14 @@ const OrderSelectPage = () => {
                 onClick={handleReady}
                 sx={{ fontSize: '1.2rem', padding: '10px 20px' }}
               >
-                Klaar
+                Ready
               </Button>
             </Box>
           </SelectedProductsContainer>
         </>
       ) : (
         <Typography variant="body1" color="error">
-          Er is een probleem met het laden van de producten. Probeer het later
-          nog eens.
+          There is a problem loading the products. Please try again later.
         </Typography>
       )}
     </OrderSelectContainer>

@@ -63,12 +63,12 @@ const OrderStartPage = () => {
     }
 
     if (!error) {
-      const isoDate = format(new Date(date), 'yyyy-MM-dd');
+      const dayOfWeek = format(new Date(date), 'EEEE').toLowerCase();
       localStorage.setItem('first_name', firstName);
       localStorage.setItem('last_name', lastName);
-      localStorage.setItem('date', isoDate);
+      localStorage.setItem('date', dayOfWeek);
 
-      navigate('/bestelling/selecteer');
+      navigate('/bestelling/selecteer', { state: { selectedDate: dayOfWeek } });
     }
   };
 

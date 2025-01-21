@@ -58,6 +58,7 @@ const LandingPage = () => {
           variant="contained"
           style={{ backgroundColor: '#983BF5' }}
           aria-label="Go to Pick-Up Orders page"
+          color="secondary"
         >
           Afhalen
         </ActionButton>

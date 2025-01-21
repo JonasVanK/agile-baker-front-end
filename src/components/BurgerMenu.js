@@ -82,7 +82,7 @@ const BurgerMenu = ({ drawerOpen, toggleDrawer }) => {
         <List>
           {menuItems.map((item) => (
             <StyledListItem
-              button
+              button="true"
               key={item.text}
               onClick={() => navigate(item.path)}
               selected={location.pathname === item.path}
@@ -92,7 +92,11 @@ const BurgerMenu = ({ drawerOpen, toggleDrawer }) => {
             </StyledListItem>
           ))}
           <Divider sx={{ my: 2 }} />
-          <StyledListItem button onClick={() => navigate('/')} sx={{ mt: 2 }}>
+          <StyledListItem
+            button="true"
+            onClick={() => navigate('/')}
+            sx={{ mt: 2 }}
+          >
             <ListItemIcon>
               <HomeIcon />
             </ListItemIcon>

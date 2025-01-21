@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Box, Button, CircularProgress, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { QRCodeCanvas } from 'qrcode.react';
-import { PaymentSuccededModal } from '../components/PaymentSuccededModal';
+import { PaymentSucceededModal } from '../components/PaymentSucceededModal';
 import useUpdateOrder from '../hooks/useUpdateOrder';
 
 const PayconiqPage = () => {
@@ -84,7 +84,7 @@ const PayconiqPage = () => {
           Terug
         </Button>
       )}
-      <PaymentSuccededModal
+      <PaymentSucceededModal
         showSuccess={success}
         error={fetchError}
         loading={loadingFetch}

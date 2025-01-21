@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, CircularProgress, Modal, Typography } from '@mui/material';
 
-export const PaymentSuccededModal = ({ showSuccess, error, loading }) => {
+export const PaymentSucceededModal = ({ showSuccess, error, loading }) => {
   return (
     <Modal open={showSuccess}>
       <Box

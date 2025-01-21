@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Box, CardMedia, Typography, Button, ListItem } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-import { BILLS, COINS } from '../utils/Money';
+import { bills, coins } from '../utils/Money';
 import {
   BillContainer,
   CashDisplayContainer,
@@ -11,12 +11,12 @@ import {
   PaymentContainer,
   SelectedMoneyGrid,
 } from '../components/CashSystem';
-import { PaymentSuccededModal } from '../components/PaymentSuccededModal';
+import { PaymentSucceededModal } from '../components/PaymentSucceededModal';
 import useUpdateOrder from '../hooks/useUpdateOrder';
 
 const CashReturnPage = () => {
   const navigate = useNavigate();
-  const [availableMoney, setAvailableMoney] = useState([...BILLS, ...COINS]);
+  const [availableMoney, setAvailableMoney] = useState([...bills, ...coins]);
   const [availableHistory, setAvailableHistory] = useState([]);
   const [returnMoney, setReturnMoney] = useState([]);
   const [showSuccess, setShowSuccess] = useState(false);
@@ -89,7 +89,7 @@ const CashReturnPage = () => {
     let change = cashReceived - price;
     const changeDetails = [];
 
-    [...BILLS, ...COINS].forEach((money) => {
+    [...bills, ...coins].forEach((money) => {
       while (change >= money.value) {
         change = (change - money.value).toFixed(2);
         changeDetails.push({ ...money, id: idRef.current++ });
@@ -97,7 +97,7 @@ const CashReturnPage = () => {
     });
     setReturnMoney(changeDetails);
     setReturnHistory([changeDetails]);
-    setAvailableHistory([[...BILLS, ...COINS]]);
+    setAvailableHistory([[...bills, ...coins]]);
   }, [cashReceived, price]);
 
   const { updateOrder, loading, fetchError } = useUpdateOrder();
@@ -238,7 +238,7 @@ const CashReturnPage = () => {
             </Typography>
             <MoneyGrid>
               <BillContainer>
-                {BILLS.map((bill) => (
+                {bills.map((bill) => (
                   <li key={bill.value}>
                     <MoneyCard onClick={() => handleChangeMoney(bill)}>
                       <CardMedia
@@ -253,7 +253,7 @@ const CashReturnPage = () => {
               </BillContainer>
 
               <CoinContainer>
-                {COINS.map((coin) => (
+                {coins.map((coin) => (
                   <ListItem key={coin.value} sx={{ padding: 0.5 }}>
                     <MoneyCard
                       sx={{ width: '100%', borderRadius: '100%' }}
@@ -284,7 +284,7 @@ const CashReturnPage = () => {
           <></>
         )}
       </PaymentContainer>
-      <PaymentSuccededModal
+      <PaymentSucceededModal
         showSuccess={showSuccess}
         error={fetchError}
         loading={loading}

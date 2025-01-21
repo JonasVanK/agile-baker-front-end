@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Box, Button, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-import { PaymentSuccededModal } from '../components/PaymentSuccededModal';
+import { PaymentSucceededModal } from '../components/PaymentSucceededModal';
 import useUpdateOrder from '../hooks/useUpdateOrder';
 
 const BankcontactPage = () => {
@@ -58,7 +58,7 @@ const BankcontactPage = () => {
           Terug
         </Button>
       )}
-      <PaymentSuccededModal
+      <PaymentSucceededModal
         showSuccess={success}
         error={fetchError}
         loading={loading}

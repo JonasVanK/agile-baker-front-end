@@ -8,7 +8,7 @@ import {
   TextField,
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-import { BILLS, COINS } from '../utils/Money';
+import { bills, coins } from '../utils/Money';
 import {
   BillContainer,
   CashDisplayContainer,
@@ -231,7 +231,7 @@ const CashReceivedPage = () => {
             </Typography>
             <MoneyGrid>
               <BillContainer>
-                {BILLS.map((bill) => (
+                {bills.map((bill) => (
                   <li key={bill.value}>
                     <MoneyCard onClick={() => handleAddMoney(bill)}>
                       <CardMedia
@@ -245,7 +245,7 @@ const CashReceivedPage = () => {
               </BillContainer>
 
               <CoinContainer>
-                {COINS.map((coin) => (
+                {coins.map((coin) => (
                   <ListItem
                     key={coin.value}
                     sx={{

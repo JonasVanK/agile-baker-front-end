@@ -7,9 +7,7 @@ import {
   List,
   Typography,
   Button,
-  CardActions,
   Card,
-  CardActionArea,
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -93,7 +91,7 @@ const OrderSelectPage = () => {
     }));
 
     localStorage.setItem('products', JSON.stringify(formattedProducts));
-    navigate('/order/cashier', { state: { flow: 'order' } });
+    navigate('/bestelling/kassabeheerder', { state: { flow: 'order' } });
   };
 
   if (loading) {
@@ -108,13 +106,13 @@ const OrderSelectPage = () => {
   return (
     <OrderSelectContainer>
       <Typography variant="h1" align="center">
-        Select Products
+        Bestelling plaatsen
       </Typography>
 
       {!error ? (
         <>
           <Typography variant="h2" align="center">
-            Available Products
+            Beschikbare producten
           </Typography>
           <ProductGrid>
             {products.map((product) => (
@@ -141,7 +139,7 @@ const OrderSelectPage = () => {
 
           <SelectedProductsContainer>
             <Typography variant="h2" align="center">
-              Selected Products
+              Geselecteerde producten
             </Typography>
             <ProductGrid>
               {selectedProducts.map((product, index) => (
@@ -180,11 +178,10 @@ const OrderSelectPage = () => {
                         onClick={() => handleRemoveProduct(index)}
                         aria-label={`Remove ${product.product_name}`}
                         sx={{
-                          width: '80%',
                           fontSize: '1rem',
                         }}
                       >
-                        Remove
+                        Verwijder
                       </Button>
                     </ProductCard>
                   </Box>
@@ -199,14 +196,15 @@ const OrderSelectPage = () => {
                 onClick={handleReady}
                 sx={{ fontSize: '1.2rem', padding: '10px 20px' }}
               >
-                Ready
+                Klaar
               </Button>
             </Box>
           </SelectedProductsContainer>
         </>
       ) : (
         <Typography variant="body1" color="error">
-          There is a problem loading the products. Please try again later.
+          Er is een probleem met het laden van de producten. Probeer het later
+          opnieuw.
         </Typography>
       )}
     </OrderSelectContainer>

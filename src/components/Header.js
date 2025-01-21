@@ -77,7 +77,13 @@ const Header = ({ user, onLogout }) => {
             />
           </Box>
 
-          <Box sx={{ display: 'flex', justifyContent: 'center', flexGrow: 1 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'center',
+              flexGrow: 1,
+            }}
+          >
             <Button
               color="error"
               style={{ fontSize: '1.2rem', padding: '10px 20px' }}
@@ -88,35 +94,37 @@ const Header = ({ user, onLogout }) => {
               PANIEK
             </Button>
           </Box>
-
-          {user && (
-            <Box
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', sm: 'row' },
+              alignItems: 'center',
+            }}
+          >
+            <Button
+              color="inherit"
+              onClick={() => navigate('/admin-dashboard')}
               sx={{
-                display: 'flex',
-                flexDirection: { xs: 'column', sm: 'row' },
-                alignItems: 'center',
+                my: { xs: 1, sm: 0 },
+                mx: { sm: 1 },
+                visibility: user === 'admin' ? 'visible' : 'hidden',
               }}
+              aria-label="Go to Admin Dashboard"
             >
-              {user === 'admin' && (
-                <Button
-                  color="inherit"
-                  onClick={() => navigate('/admin-dashboard')}
-                  sx={{ my: { xs: 1, sm: 0 }, mx: { sm: 1 } }}
-                  aria-label="Go to Admin Dashboard"
-                >
-                  Admin Dashboard
-                </Button>
-              )}
-              <Button
-                color="inherit"
-                onClick={handleLogoutClick}
-                sx={{ my: { xs: 1, sm: 0 } }}
-                aria-label="Logout"
-              >
-                Logout
-              </Button>
-            </Box>
-          )}
+              Admin Dashboard
+            </Button>
+            <Button
+              color="inherit"
+              onClick={handleLogoutClick}
+              sx={{
+                my: { xs: 1, sm: 0 },
+                visibility: user ? 'visible' : 'hidden',
+              }}
+              aria-label="Logout"
+            >
+              Logout
+            </Button>
+          </Box>
         </Toolbar>
       </AppBar>
     </nav>

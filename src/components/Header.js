@@ -1,6 +1,6 @@
 import React from 'react';
 import { AppBar, Toolbar, Button, Box, Link } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { styled } from '@mui/material/styles';
 
 const SkipLink = styled(Link)(({ theme }) => ({
@@ -23,6 +23,8 @@ const SkipLink = styled(Link)(({ theme }) => ({
 
 const Header = ({ user, onLogout }) => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const isLoginPage = location.pathname === '/';
 
   const handleLogoutClick = () => {
     onLogout();
@@ -50,64 +52,69 @@ const Header = ({ user, onLogout }) => {
       <AppBar position="static" sx={{ ariaLabel: 'Header navigation bar' }}>
         <Toolbar
           sx={{
-            display: 'flex',
+            flexDirection: 'row',
             justifyContent: 'space-between',
-            alignItems: 'center',
             py: { xs: 1, sm: 2 },
           }}
         >
-          <Box
-            component="img"
-            src="/images/Logo-main.png"
-            alt="Bakery Logo"
-            tabIndex="0"
-            role="link"
-            aria-label="Go to home page"
-            sx={{
-              height: { xs: 40, sm: 50 },
-              width: 'auto',
-              cursor: 'pointer',
-              textAlign: { xs: 'center', sm: 'left' },
-              mb: { xs: 1, sm: 0 },
-            }}
-            onClick={() => navigate('/')}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') navigate('/');
-            }}
-          />
-
-          <Box sx={{ flexGrow: 1, display: 'flex', justifyContent: 'center' }}>
-            <Button
-              color="error"
-              style={{ fontSize: '1.2rem', padding: '10px 20px' }}
-              variant="contained"
-              onClick={handlePanicButtonClick}
-              aria-label="Panic Button"
-            >
-              PANIEK
-            </Button>
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <Box
+              component="img"
+              src="/images/Logo-main.png"
+              alt="Bakery Logo"
+              tabIndex="0"
+              role="link"
+              aria-label="Go to home page"
+              sx={{
+                height: { xs: 40, sm: 50 },
+                width: 'auto',
+                cursor: 'pointer',
+                textAlign: { xs: 'center', sm: 'left' },
+                mb: { xs: 1, sm: 0 },
+              }}
+              onClick={() => navigate('/')}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') navigate('/');
+              }}
+            />
           </Box>
 
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: { xs: 'column', sm: 'row' },
-              alignItems: 'center',
-            }}
-          >
-            {user === 'admin' ? (
+          {!isLoginPage && (
+            <Box
+              sx={{ display: 'flex', justifyContent: 'center', flexGrow: 1 }}
+            >
+              <Button
+                color="error"
+                style={{ fontSize: '1.2rem', padding: '10px 20px' }}
+                variant="contained"
+                onClick={handlePanicButtonClick}
+                aria-label="Panic Button"
+              >
+                PANIEK
+              </Button>
+            </Box>
+          )}
+
+          {user && (
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: { xs: 'column', sm: 'row' },
+                alignItems: 'center',
+              }}
+            >
               <Button
                 color="inherit"
-                onClick={() => navigate('/dashboard/gebruiker')}
-                sx={{ my: { xs: 1, sm: 0 }, mx: { sm: 1 } }}
+                onClick={() => navigate('/admin-dashboard')}
+                sx={{
+                  my: { xs: 1, sm: 0 },
+                  mx: { sm: 1 },
+                  visibility: user === 'admin' ? 'visible' : 'hidden',
+                }}
                 aria-label="Go to Admin Dashboard"
               >
                 Admin Dashboard
               </Button>
-            ) : (
-              <Box sx={{ width: '120px', height: '48px' }} />
-            )}
-            {user && (
               <Button
                 color="inherit"
                 onClick={handleLogoutClick}
@@ -116,8 +123,8 @@ const Header = ({ user, onLogout }) => {
               >
                 Logout
               </Button>
-            )}
-          </Box>
+            </Box>
+          )}
         </Toolbar>
       </AppBar>
     </nav>

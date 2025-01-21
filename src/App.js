@@ -118,7 +118,7 @@ function App() {
                       element={<OrderFinishPage />}
                     />
                     <Route
-                      path="/Betaling-selectie"
+                      path="/betaling-selectie"
                       element={<PaymentSelectionPage />}
                     />
                     <Route

@@ -50,34 +50,33 @@ const Header = ({ user, onLogout }) => {
       <AppBar position="static" sx={{ ariaLabel: 'Header navigation bar' }}>
         <Toolbar
           sx={{
-            flexDirection: 'row',
+            display: 'flex',
             justifyContent: 'space-between',
+            alignItems: 'center',
             py: { xs: 1, sm: 2 },
           }}
         >
-          <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            <Box
-              component="img"
-              src="/images/Logo-main.png"
-              alt="Bakery Logo"
-              tabIndex="0"
-              role="link"
-              aria-label="Go to home page"
-              sx={{
-                height: { xs: 40, sm: 50 },
-                width: 'auto',
-                cursor: 'pointer',
-                textAlign: { xs: 'center', sm: 'left' },
-                mb: { xs: 1, sm: 0 },
-              }}
-              onClick={() => navigate('/')}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') navigate('/');
-              }}
-            />
-          </Box>
+          <Box
+            component="img"
+            src="/images/Logo-main.png"
+            alt="Bakery Logo"
+            tabIndex="0"
+            role="link"
+            aria-label="Go to home page"
+            sx={{
+              height: { xs: 40, sm: 50 },
+              width: 'auto',
+              cursor: 'pointer',
+              textAlign: { xs: 'center', sm: 'left' },
+              mb: { xs: 1, sm: 0 },
+            }}
+            onClick={() => navigate('/')}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') navigate('/');
+            }}
+          />
 
-          <Box sx={{ display: 'flex', justifyContent: 'center', flexGrow: 1 }}>
+          <Box sx={{ flexGrow: 1, display: 'flex', justifyContent: 'center' }}>
             <Button
               color="error"
               style={{ fontSize: '1.2rem', padding: '10px 20px' }}
@@ -89,24 +88,26 @@ const Header = ({ user, onLogout }) => {
             </Button>
           </Box>
 
-          {user && (
-            <Box
-              sx={{
-                display: 'flex',
-                flexDirection: { xs: 'column', sm: 'row' },
-                alignItems: 'center',
-              }}
-            >
-              {user === 'admin' && (
-                <Button
-                  color="inherit"
-                  onClick={() => navigate('/admin-dashboard')}
-                  sx={{ my: { xs: 1, sm: 0 }, mx: { sm: 1 } }}
-                  aria-label="Go to Admin Dashboard"
-                >
-                  Admin Dashboard
-                </Button>
-              )}
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', sm: 'row' },
+              alignItems: 'center',
+            }}
+          >
+            {user === 'admin' ? (
+              <Button
+                color="inherit"
+                onClick={() => navigate('/dashboard/gebruiker')}
+                sx={{ my: { xs: 1, sm: 0 }, mx: { sm: 1 } }}
+                aria-label="Go to Admin Dashboard"
+              >
+                Admin Dashboard
+              </Button>
+            ) : (
+              <Box sx={{ width: '120px', height: '48px' }} />
+            )}
+            {user && (
               <Button
                 color="inherit"
                 onClick={handleLogoutClick}
@@ -115,8 +116,8 @@ const Header = ({ user, onLogout }) => {
               >
                 Logout
               </Button>
-            </Box>
-          )}
+            )}
+          </Box>
         </Toolbar>
       </AppBar>
     </nav>

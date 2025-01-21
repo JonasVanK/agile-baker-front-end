@@ -21,6 +21,8 @@ const OrderCashierPage = () => {
               id
               first_name
               last_name
+              difficulty
+              image
             }
           }
         `;
@@ -64,7 +66,7 @@ const OrderCashierPage = () => {
       if (flow === 'order') {
         navigate('/bestelling/afronden');
       } else {
-        navigate('/PaymentSelectionPage');
+        navigate('/Betaling-selectie');
       }
     }
   };

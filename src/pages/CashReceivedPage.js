@@ -1,84 +1,33 @@
 import React, { useRef, useState } from 'react';
 import {
   Box,
-  CardActionArea,
   CardMedia,
-  List,
   Typography,
   Button,
   ListItem,
+  TextField,
 } from '@mui/material';
-import { styled } from '@mui/system';
 import { useNavigate } from 'react-router-dom';
 import { bills, coins } from '../utils/Money';
-
-const CashReceivedContainer = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  justifyContent: 'center',
-  alignItems: 'center',
-  gap: theme.spacing(4),
-  padding: theme.spacing(2),
-}));
-
-const PaymentContainer = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  alignItems: 'stretch',
-  gap: theme.spacing(4),
-  padding: theme.spacing(2),
-}));
-
-const BillContainer = styled(Box)(() => ({
-  display: 'flex',
-  flexDirection: 'column',
-  flexWrap: 'wrap',
-  width: '70%',
-  gap: 5,
-}));
-
-const CoinContainer = styled(Box)(() => ({
-  display: 'flex',
-  flexDirection: 'column',
-  flexWrap: 'wrap',
-  width: '25%',
-}));
-
-const MoneyGrid = styled(List)(() => ({
-  display: 'flex',
-  flexDirection: 'row',
-  justifyContent: 'space-around',
-  width: '100%',
-  padding: 0,
-}));
-
-const SelectedMoneyGrid = styled(List)(() => ({
-  display: 'flex',
-  flexDirection: 'row',
-  alignItems: 'flex-start',
-  flexWrap: 'wrap',
-  flexGrow: 1,
-}));
-
-const MoneyCard = styled(CardActionArea)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  justifyContent: 'center',
-  alignItems: 'center',
-  borderRadius: theme.shape.borderRadius,
-  boxShadow: theme.shadows[2],
-  backgroundColor: theme.palette.background.paper,
-  '&:hover': {
-    boxShadow: theme.shadows[4],
-  },
-}));
+import {
+  BillContainer,
+  CashDisplayContainer,
+  CoinContainer,
+  MoneyCard,
+  MoneyGrid,
+  PaymentContainer,
+  SelectedMoneyGrid,
+} from '../components/CashSystem';
 
 const CashReceivedPage = () => {
   const navigate = useNavigate();
   const [selectedMoney, setSelectedMoney] = useState([]);
   const [error, setError] = useState('');
+  const [manualPrice, setManualPrice] = useState(0);
   const idRef = useRef(0);
+  const employeeDifficulty = JSON.parse(
+    localStorage.getItem('selectedCashier')
+  ).difficulty;
 
   const handleAddMoney = (money) => {
     const updatedMoney = [
@@ -93,25 +42,29 @@ const CashReceivedPage = () => {
   };
 
   const handleReady = () => {
-    const cashReceived = selectedMoney.reduce(
-      (total, money) => total + money.value,
-      0
-    );
-    const totalPrice = parseFloat(localStorage.getItem('totalPrice'));
+    let cashReceived;
+    if (employeeDifficulty) {
+      cashReceived = selectedMoney.reduce(
+        (total, money) => total + money.value,
+        0
+      );
+    } else {
+      cashReceived = manualPrice;
+    }
 
-    if (cashReceived < totalPrice) {
+    if (cashReceived < parseFloat(localStorage.getItem('totalPrice'))) {
       setError(
-        `Je hebt te weinig geld ontvangen. U mist € ${(totalPrice - cashReceived).toFixed(2)}.`
+        `Je hebt € ${(localStorage.getItem('totalPrice') - cashReceived).toFixed(2)} te weinig ontvangen.`
       );
     } else {
       setError('');
       localStorage.setItem('cashReceived', cashReceived);
-      navigate('/cash/teruggeven');
+      navigate('/geld/teruggeven');
     }
   };
 
   return (
-    <CashReceivedContainer>
+    <CashDisplayContainer>
       <Typography
         variant="h1"
         align="center"
@@ -121,56 +74,108 @@ const CashReceivedPage = () => {
       >
         Geld Selecteren
       </Typography>
-      <PaymentContainer sx={{ width: '100%' }}>
+      <PaymentContainer
+        sx={{ justifyContent: employeeDifficulty ? 'space-between' : 'center' }}
+      >
         <Box
           sx={{
             display: 'flex',
             flexDirection: 'column',
-            width: '100%',
+            width: employeeDifficulty ? '100%' : '50%',
+            pl: 2,
+            pr: 2,
+            pb: 2,
+            borderRadius: 3,
+            boxShadow:
+              '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
           }}
         >
-          <Typography variant="h2" align="center">
-            Geselecteerd geld
-          </Typography>
-          <Typography variant="h3" align="center">
-            Te betalen: €{' '}
-            {parseFloat(localStorage.getItem('totalPrice')).toFixed(2)}
-          </Typography>
-          <SelectedMoneyGrid>
-            {Object.values(selectedMoney).map((bill) => (
-              <ListItem
+          {employeeDifficulty ? (
+            <>
+              <Typography variant="h2" align="center">
+                Geselecteerd geld
+              </Typography>
+              <Typography
+                variant="h3"
+                align="center"
                 sx={{
-                  width: bill.type === 'coin' ? '15%' : '30%',
+                  pb: 1,
+                  borderBottom: '2px solid #ddd',
                 }}
-                key={bill.id}
               >
-                <MoneyCard
-                  onClick={() => handleRemoveMoney(bill.id)}
-                  sx={{
-                    borderRadius: bill.type === 'coin' ? '100%' : 0,
-                  }}
-                >
-                  <CardMedia
-                    component="img"
-                    image={bill.image}
-                    alt={`Afbeelding van ${bill.value} Euro`}
+                Te betalen: €{' '}
+                {parseFloat(localStorage.getItem('totalPrice')).toFixed(2)}
+              </Typography>
+              <SelectedMoneyGrid>
+                {Object.values(selectedMoney).map((bill) => (
+                  <ListItem
                     sx={{
-                      borderRadius: bill.type === 'coin' ? '100%' : 0,
+                      width: bill.type === 'coin' ? '15%' : '30%',
                     }}
-                  />
-                </MoneyCard>
-              </ListItem>
-            ))}
-          </SelectedMoneyGrid>
-          {error && (
+                    key={bill.id}
+                  >
+                    <MoneyCard
+                      onClick={() => handleRemoveMoney(bill.id)}
+                      sx={{
+                        borderRadius: bill.type === 'coin' ? '100%' : 0,
+                      }}
+                    >
+                      <CardMedia
+                        component="img"
+                        image={bill.image}
+                        alt={`Afbeelding van ${bill.value} Euro`}
+                        sx={{
+                          borderRadius: bill.type === 'coin' ? '100%' : 0,
+                        }}
+                      />
+                    </MoneyCard>
+                  </ListItem>
+                ))}
+              </SelectedMoneyGrid>
+            </>
+          ) : (
+            <>
+              <Typography
+                variant="h2"
+                align="center"
+                sx={{
+                  mt: 2,
+                  pb: 1,
+                  borderBottom: '2px solid #ddd',
+                }}
+              >
+                Te betalen: €{' '}
+                {parseFloat(localStorage.getItem('totalPrice')).toFixed(2)}
+              </Typography>
+              <TextField
+                id="cashReceived"
+                label="Ontvangen geld"
+                variant="outlined"
+                fullWidth
+                margin="normal"
+                value={manualPrice}
+                onChange={(e) => setManualPrice(e.target.value)}
+                onFocus={(event) => {
+                  event.target.select();
+                }}
+                color="black"
+                InputLabelProps={{
+                  style: { color: 'black' },
+                }}
+                sx={{ mb: 10, mt: 10, width: '50%', alignSelf: 'center' }}
+              />
+            </>
+          )}
+          {error ? (
             <Typography
               variant="body1"
               color="error"
-              align="center"
-              sx={{ mt: 2, fontSize: '1.5rem' }}
+              sx={{ mt: 2, fontSize: '1.5rem', alignSelf: 'center' }}
             >
               {error}
             </Typography>
+          ) : (
+            <></>
           )}
           <Box
             sx={{
@@ -200,71 +205,79 @@ const CashReceivedPage = () => {
             </Button>
           </Box>
         </Box>
-        <Box
-          sx={{
-            display: 'flex',
-            pl: 2,
-            pr: 2,
-            pb: 2,
-            flexDirection: 'column',
-            justifyContent: 'flex-start',
-            alignItems: 'center',
-            gap: 3,
-            width: '40%',
-            borderRadius: 3,
-            boxShadow:
-              '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
-          }}
-        >
-          <Typography variant="h2" align="center">
-            Gegeven geld
-          </Typography>
-          <MoneyGrid>
-            <BillContainer>
-              {bills.map((bill) => (
-                <li key={bill.value}>
-                  <MoneyCard onClick={() => handleAddMoney(bill)}>
-                    <CardMedia
-                      component="img"
-                      image={bill.image}
-                      alt={`Afbeelding van ${bill.value} Euro`}
-                    />
-                  </MoneyCard>
-                </li>
-              ))}
-            </BillContainer>
+        {employeeDifficulty ? (
+          <Box
+            sx={{
+              display: 'flex',
+              pl: 2,
+              pr: 2,
+              pb: 2,
+              flexDirection: 'column',
+              justifyContent: 'flex-start',
+              alignItems: 'center',
+              gap: 2,
+              width: '40%',
+              borderRadius: 3,
+              boxShadow:
+                '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
+            }}
+          >
+            <Typography
+              variant="h2"
+              align="center"
+              sx={{ mb: 1, pb: 1, borderBottom: '2px solid #ddd' }}
+            >
+              Ontvangen geld
+            </Typography>
+            <MoneyGrid>
+              <BillContainer>
+                {bills.map((bill) => (
+                  <li key={bill.value}>
+                    <MoneyCard onClick={() => handleAddMoney(bill)}>
+                      <CardMedia
+                        component="img"
+                        image={bill.image}
+                        alt={`Afbeelding van ${bill.value} Euro`}
+                      />
+                    </MoneyCard>
+                  </li>
+                ))}
+              </BillContainer>
 
-            <CoinContainer>
-              {coins.map((coin) => (
-                <ListItem
-                  key={coin.value}
-                  sx={{
-                    padding: 0.5,
-                  }}
-                >
-                  <MoneyCard
+              <CoinContainer>
+                {coins.map((coin) => (
+                  <ListItem
+                    key={coin.value}
                     sx={{
-                      width: '100%',
-                      borderRadius: '100%',
+                      padding: 0.5,
                     }}
-                    onClick={() => handleAddMoney(coin)}
                   >
-                    <CardMedia
-                      component="img"
-                      image={coin.image}
-                      alt={`Afbeelding van ${coin.value} Euro`}
+                    <MoneyCard
                       sx={{
+                        width: '100%',
                         borderRadius: '100%',
                       }}
-                    />
-                  </MoneyCard>
-                </ListItem>
-              ))}
-            </CoinContainer>
-          </MoneyGrid>
-        </Box>
+                      onClick={() => handleAddMoney(coin)}
+                    >
+                      <CardMedia
+                        component="img"
+                        image={coin.image}
+                        alt={`Afbeelding van ${coin.value} Euro`}
+                        sx={{
+                          borderRadius: '100%',
+                        }}
+                      />
+                    </MoneyCard>
+                  </ListItem>
+                ))}
+              </CoinContainer>
+            </MoneyGrid>
+          </Box>
+        ) : (
+          <></>
+        )}
       </PaymentContainer>
-    </CashReceivedContainer>
+    </CashDisplayContainer>
   );
 };
 

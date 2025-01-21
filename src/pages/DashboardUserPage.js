@@ -1,4 +1,3 @@
-// src/pages/DashboardUserPage.js
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -341,14 +340,14 @@ const DashboardUserPage = () => {
             value={newFirstName}
             onChange={(e) => setNewFirstName(e.target.value)}
             fullWidth
-            margin="normal"
+            margin="dense"
           />
           <TextField
             label="Achternaam"
             value={newLastName}
             onChange={(e) => setNewLastName(e.target.value)}
             fullWidth
-            margin="normal"
+            margin="dense"
           />
           {!editingUser && (
             <TextField
@@ -357,14 +356,14 @@ const DashboardUserPage = () => {
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               fullWidth
-              margin="normal"
+              margin="dense"
             />
           )}
           <Select
             value={newDifficulty ? 'Extra Hulp' : 'Geen Hulp'}
             onChange={(e) => setNewDifficulty(e.target.value === 'Extra Hulp')}
             fullWidth
-            margin="normal"
+            margin="dense"
           >
             <MenuItem value="Geen Hulp">Geen Hulp</MenuItem>
             <MenuItem value="Extra Hulp">Extra Hulp</MenuItem>

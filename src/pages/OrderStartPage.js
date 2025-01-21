@@ -72,9 +72,8 @@ const OrderStartPage = () => {
       localStorage.setItem('last_name', lastName);
       localStorage.setItem('date', isoDate);
       localStorage.setItem('day', day);
-
-      navigate('/bestelling/selecteer');
     }
+    navigate('/bestelling/selecteer');
   };
 
   return (

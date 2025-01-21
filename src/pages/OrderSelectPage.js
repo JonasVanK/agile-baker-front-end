@@ -7,25 +7,11 @@ import {
   List,
   Typography,
   Button,
-  CardActions,
   Card,
-  CardActionArea,
 } from '@mui/material';
 import { styled } from '@mui/system';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import useFetchProducts from '../hooks/useFetchProducts';
-
-const BREAD_IMAGES = [
-  '/icons/icon_big_black.png',
-  '/icons/icon_big_blue.png',
-  '/icons/icon_big_brown.png',
-  '/icons/icon_big_green.png',
-  '/icons/icon_big_orange.png',
-  '/icons/icon_big_purple.png',
-  '/icons/icon_big_red.png',
-  '/icons/icon_big_white.png',
-  '/icons/icon_big_yellow.png',
-];
 
 const OrderSelectContainer = styled(Box)(({ theme }) => ({
   display: 'flex',
@@ -71,11 +57,11 @@ const ProductCard = styled(Card)(({ theme }) => ({
 
 const OrderSelectPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const selectedDate =
+    location.state?.selectedDate || localStorage.getItem('date');
   const [selectedProducts, setSelectedProducts] = useState([]);
-  const { products, loading, error } = useFetchProducts(
-    localStorage.getItem('day'),
-    BREAD_IMAGES
-  );
+  const { products, loading, error } = useFetchProducts(selectedDate);
 
   const handleAddProduct = (product) => {
     setSelectedProducts((prev) => [
@@ -113,7 +99,7 @@ const OrderSelectPage = () => {
     return (
       <Box sx={{ textAlign: 'center', mt: 4 }}>
         <CircularProgress />
-        <Typography>Producten laden...</Typography>
+        <Typography>Loading products...</Typography>
       </Box>
     );
   }
@@ -121,7 +107,7 @@ const OrderSelectPage = () => {
   return (
     <OrderSelectContainer>
       <Typography variant="h1" align="center">
-        Producten Selecteren
+        Bestelling plaatsen
       </Typography>
 
       {!error ? (
@@ -132,23 +118,21 @@ const OrderSelectPage = () => {
           <ProductGrid>
             {products.map((product) => (
               <li key={product.id}>
-                <ProductCard>
-                  <CardActionArea onClick={() => handleAddProduct(product)}>
-                    <CardMedia
-                      component="img"
-                      height="100"
-                      image={product.image}
-                      alt={`Afbeelding van ${product.product_name}`}
-                    />
-                    <CardContent>
-                      <Typography variant="body1" align="center">
-                        {product.product_name}
-                      </Typography>
-                      <Typography variant="caption" color="textSecondary">
-                        €{product.price.toFixed(2)}
-                      </Typography>
-                    </CardContent>
-                  </CardActionArea>
+                <ProductCard onClick={() => handleAddProduct(product)}>
+                  <CardMedia
+                    component="img"
+                    height="100"
+                    image={product.image}
+                    alt={`Image of ${product.product_name}`}
+                  />
+                  <CardContent>
+                    <Typography variant="body1" align="center">
+                      {product.product_name}
+                    </Typography>
+                    <Typography variant="caption" color="textSecondary">
+                      €{product.price.toFixed(2)}
+                    </Typography>
+                  </CardContent>
                 </ProductCard>
               </li>
             ))}
@@ -177,7 +161,7 @@ const OrderSelectPage = () => {
                         component="img"
                         height="100"
                         image={product.image}
-                        alt={`Afbeelding van ${product.product_name}`}
+                        alt={`Image of ${product.product_name}`}
                       />
                       <CardContent>
                         <Typography
@@ -188,20 +172,18 @@ const OrderSelectPage = () => {
                           {product.product_name}
                         </Typography>
                       </CardContent>
-                      <CardActions>
-                        <Button
-                          variant="contained"
-                          color="error"
-                          size="small"
-                          onClick={() => handleRemoveProduct(index)}
-                          aria-label={`Verwijder ${product.product_name}`}
-                          sx={{
-                            fontSize: '1rem',
-                          }}
-                        >
-                          Verwijder
-                        </Button>
-                      </CardActions>
+                      <Button
+                        variant="contained"
+                        color="error"
+                        size="small"
+                        onClick={() => handleRemoveProduct(index)}
+                        aria-label={`Remove ${product.product_name}`}
+                        sx={{
+                          fontSize: '1rem',
+                        }}
+                      >
+                        Verwijder
+                      </Button>
                     </ProductCard>
                   </Box>
                 </li>
@@ -223,7 +205,7 @@ const OrderSelectPage = () => {
       ) : (
         <Typography variant="body1" color="error">
           Er is een probleem met het laden van de producten. Probeer het later
-          nog eens.
+          opnieuw.
         </Typography>
       )}
     </OrderSelectContainer>

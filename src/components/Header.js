@@ -1,6 +1,6 @@
 import React from 'react';
 import { AppBar, Toolbar, Button, Box, Link } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { styled } from '@mui/material/styles';
 
 const SkipLink = styled(Link)(({ theme }) => ({
@@ -23,6 +23,8 @@ const SkipLink = styled(Link)(({ theme }) => ({
 
 const Header = ({ user, onLogout }) => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const isLoginPage = location.pathname === '/';
 
   const handleLogoutClick = () => {
     onLogout();
@@ -77,33 +79,24 @@ const Header = ({ user, onLogout }) => {
             />
           </Box>
 
-          <Box
-            sx={{
-              display: 'flex',
-              justifyContent: 'center',
-              flexGrow: 1,
-            }}
-          >
-            <Button
-              color="error"
-              style={{ fontSize: '1.2rem', padding: '10px 20px' }}
-              variant="contained"
-              onClick={handlePanicButtonClick}
-              aria-label="Panic Button"
+          {!isLoginPage && (
+            <Box
+              sx={{ display: 'flex', justifyContent: 'center', flexGrow: 1 }}
             >
-              PANIEK
-            </Button>
-          </Box>
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: { xs: 'column', sm: 'row' },
-              alignItems: 'center',
-            }}
-          >
-            <Button
-              color="inherit"
-              onClick={() => navigate('/admin-dashboard')}
+              <Button
+                color="error"
+                style={{ fontSize: '1.2rem', padding: '10px 20px' }}
+                variant="contained"
+                onClick={handlePanicButtonClick}
+                aria-label="Panic Button"
+              >
+                PANIEK
+              </Button>
+            </Box>
+          )}
+
+          {user && (
+            <Box
               sx={{
                 my: { xs: 1, sm: 0 },
                 mx: { sm: 1 },
@@ -111,20 +104,28 @@ const Header = ({ user, onLogout }) => {
               }}
               aria-label="Go to Admin Dashboard"
             >
-              Admin Dashboard
-            </Button>
-            <Button
-              color="inherit"
-              onClick={handleLogoutClick}
-              sx={{
-                my: { xs: 1, sm: 0 },
-                visibility: user ? 'visible' : 'hidden',
-              }}
-              aria-label="Logout"
-            >
-              Logout
-            </Button>
-          </Box>
+              <Button
+                color="inherit"
+                onClick={() => navigate('/dashboard/gebruiker')}
+                sx={{
+                  my: { xs: 1, sm: 0 },
+                  mx: { sm: 1 },
+                  visibility: user === 'admin' ? 'visible' : 'hidden',
+                }}
+                aria-label="Go to Admin Dashboard"
+              >
+                Admin Dashboard
+              </Button>
+              <Button
+                color="inherit"
+                onClick={handleLogoutClick}
+                sx={{ my: { xs: 1, sm: 0 } }}
+                aria-label="Logout"
+              >
+                Logout
+              </Button>
+            </Box>
+          )}
         </Toolbar>
       </AppBar>
     </nav>

@@ -5,6 +5,10 @@ import ProductChange from '../components/ProductChange';
 import ChangeProductForm from '../components/ChangeProductForm';
 import { numberToDayOfWeek } from '../utils/DayOfWeek';
 import { FetchWithToken } from '../services/DataBaseConnection';
+import { Helmet } from 'react-helmet';
+import { Menu as MenuIcon } from '@mui/icons-material';
+import BurgerMenu from '../components/BurgerMenu';
+import FixedIconButton from '../components/FixedIconButton';
 
 const DashboardProductPage = () => {
   const {
@@ -17,6 +21,7 @@ const DashboardProductPage = () => {
   } = useFetchAllProducts();
   const [selected, setSelected] = useState();
   const [isCreate, setIsCreate] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   useEffect(() => {
     const productReplace = {
       id: null,
@@ -44,6 +49,17 @@ const DashboardProductPage = () => {
       setSelected(product);
     }
   };
+
+  const toggleDrawer = (open) => (event) => {
+    if (
+      event.type === 'keydown' &&
+      (event.key === 'Tab' || event.key === 'Shift')
+    ) {
+      return;
+    }
+    setDrawerOpen(open);
+  };
+
   const handleCreate = async (product) => {
     if (isCreate) {
       const query = `mutation { createProduct(product: { product_name: "${product.product_name}", price: 3.5, image: "${product.image}", day_of_week: "${numberToDayOfWeek(product.day_of_week)}" }) { id product_name price image day_of_week } }`;
@@ -121,6 +137,13 @@ const DashboardProductPage = () => {
     >
       {!error ? (
         <>
+          <Helmet>
+            <title>Dashboard - Producten</title>
+          </Helmet>
+          <FixedIconButton onClick={toggleDrawer(true)}>
+            <MenuIcon />
+          </FixedIconButton>
+          <BurgerMenu drawerOpen={drawerOpen} toggleDrawer={toggleDrawer} />
           <FormControl
             sx={{
               marginTop: 5,

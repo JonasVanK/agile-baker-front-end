@@ -54,3 +54,24 @@ export const numberToDutchDayOfWeek = (day) => {
       return 'Zaterdag';
   }
 };
+
+export const dutchToEnglishDayOfWeek = (day) => {
+  switch (day.toLowerCase()) {
+    case 'zondag':
+      return 'sunday';
+    case 'maandag':
+      return 'monday';
+    case 'dinsdag':
+      return 'tuesday';
+    case 'woensdag':
+      return 'wednesday';
+    case 'donderdag':
+      return 'thursday';
+    case 'vrijdag':
+      return 'friday';
+    case 'zaterdag':
+      return 'saturday';
+    default:
+      return day;
+  }
+};

@@ -66,7 +66,7 @@ const OrderCashierPage = () => {
       if (flow === 'order') {
         navigate('/bestelling/afronden');
       } else {
-        navigate('/Betaling-selectie');
+        navigate('/betaling-selectie');
       }
     }
   };

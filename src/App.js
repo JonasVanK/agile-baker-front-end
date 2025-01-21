@@ -17,7 +17,6 @@ const LandingPage = React.lazy(() => import('./pages/LandingPage'));
 const OverviewPage = React.lazy(() => import('./pages/OverviewPage'));
 const PickUpPage = React.lazy(() => import('./pages/PickUpPage'));
 const PickUpPageDetails = React.lazy(() => import('./pages/PickUpPageDetails'));
-const AdminDashboard = React.lazy(() => import('./pages/AdminDashboardPage'));
 const DashboardProductPage = React.lazy(
   () => import('./pages/DashboardProductPage')
 );
@@ -120,7 +119,7 @@ function App() {
                       element={<OrderFinishPage />}
                     />
                     <Route
-                      path="/Betaling-selectie"
+                      path="/betaling-selectie"
                       element={<PaymentSelectionPage />}
                     />
                     <Route
@@ -135,19 +134,15 @@ function App() {
                     {user === 'admin' && (
                       <>
                         <Route
-                          path="/admin-dashboard"
-                          element={<AdminDashboard />}
-                        />
-                        <Route
                           path="/dashboard/gebruiker"
                           element={<DashboardUserPage />}
                         />
                         <Route
-                          path="/producten-dashboard"
+                          path="/dashboard/product"
                           element={<DashboardProductPage />}
                         />
                         <Route
-                          path="/site-dashboard"
+                          path="/dashboard/site"
                           element={<DashboardSitePage />}
                         />
                       </>

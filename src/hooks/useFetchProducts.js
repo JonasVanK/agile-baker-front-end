@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { FetchWithToken } from '../services/DataBaseConnection';
+import { dutchToEnglishDayOfWeek } from '../utils/DayOfWeek';
 
-const useFetchProducts = (dayOfWeek, images = []) => {
+const useFetchProducts = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -9,24 +10,21 @@ const useFetchProducts = (dayOfWeek, images = []) => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
+        const dayOfWeek = localStorage.getItem('day');
+        const translatedDayOfWeek = dutchToEnglishDayOfWeek(dayOfWeek);
         const query = `
           query {
-            getProductsByDayOfWeek(day_of_week: "${dayOfWeek}") {
+            getProductsByDayOfWeek(day_of_week: "${translatedDayOfWeek}") {
               id
               product_name
               price
+              image
               day_of_week
             }
           }
         `;
         const data = await FetchWithToken(query);
-        const productsWithImages = data.getProductsByDayOfWeek.map(
-          (product, index) => ({
-            ...product,
-            image: images[index % images.length],
-          })
-        );
-        setProducts(productsWithImages);
+        setProducts(data.getProductsByDayOfWeek);
         setLoading(false);
       } catch (err) {
         setError(true);
@@ -34,8 +32,8 @@ const useFetchProducts = (dayOfWeek, images = []) => {
       }
     };
 
-    fetchProducts().then((r) => r);
-  }, [dayOfWeek, images]);
+    fetchProducts();
+  }, []);
 
   return { products, loading, error };
 };

@@ -37,12 +37,6 @@ jest.mock('../pages/LandingPage', () => {
   return MockLandingPage;
 });
 
-jest.mock('../pages/AdminDashboardPage', () => {
-  const MockAdminDashboardPage = () => <div>Admin Dashboard</div>;
-  MockAdminDashboardPage.displayName = 'MockAdminDashboardPage';
-  return MockAdminDashboardPage;
-});
-
 jest.mock('jwt-decode', () => {
   return jest.fn();
 });

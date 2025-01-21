@@ -12,6 +12,10 @@ import ChangeSiteForm from '../components/ChangeSiteForm';
 import { FetchWithToken } from '../services/DataBaseConnection';
 import { styled } from '@mui/system';
 import { validateProductName } from '../utils/ValidateProduct';
+import { Helmet } from 'react-helmet';
+import { Menu as MenuIcon } from '@mui/icons-material';
+import BurgerMenu from '../components/BurgerMenu';
+import FixedIconButton from '../components/FixedIconButton';
 
 const FormContainer = styled(Box)({
   display: 'flex',
@@ -22,12 +26,14 @@ const FormContainer = styled(Box)({
   maxWidth: '400px',
   padding: '20px',
 });
+
 const DashboardProductPage = () => {
   const { loading, error, sites, fetchSites } = useFetchAllSites();
   const [selected, setSelected] = useState();
   const [isCreate, setIsCreate] = useState(false);
   const [name, setName] = useState('');
   const [nameError, setNameError] = useState('');
+  const [drawerOpen, setDrawerOpen] = useState(false);
   useEffect(() => {
     const siteReplace = {
       site_id: null,
@@ -70,6 +76,16 @@ const DashboardProductPage = () => {
     await fetchSites();
   };
 
+  const toggleDrawer = (open) => (event) => {
+    if (
+      event.type === 'keydown' &&
+      (event.key === 'Tab' || event.key === 'Shift')
+    ) {
+      return;
+    }
+    setDrawerOpen(open);
+  };
+
   const handleCreate = async () => {
     const query = `mutation { createSite(site: {name: "${name}"}) { id name } }`;
     await FetchWithToken(query);
@@ -108,6 +124,16 @@ const DashboardProductPage = () => {
     >
       {!error ? (
         <>
+          <Helmet>
+            <title>Dashboard Product Page</title>
+          </Helmet>
+
+          <FixedIconButton onClick={toggleDrawer(true)}>
+            <MenuIcon />
+          </FixedIconButton>
+
+          <BurgerMenu drawerOpen={drawerOpen} toggleDrawer={toggleDrawer} />
+
           <SiteSelectionList
             Sites={sites}
             selectedSite={selected}

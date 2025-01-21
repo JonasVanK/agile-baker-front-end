@@ -1,3 +1,4 @@
+// src/pages/DashboardUserPage.js
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -22,6 +23,7 @@ import { Delete, Edit, Menu as MenuIcon } from '@mui/icons-material';
 import { Helmet } from 'react-helmet';
 import { FetchWithToken } from '../services/DataBaseConnection';
 import BurgerMenu from '../components/BurgerMenu';
+import FixedIconButton from '../components/FixedIconButton';
 
 const DashboardContainer = styled(Box)(() => ({
   display: 'flex',
@@ -56,18 +58,6 @@ const FormContainer = styled(Box)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
   borderRadius: theme.shape.borderRadius,
   boxShadow: theme.shadows[2],
-}));
-
-const FixedIconButton = styled(IconButton)(({ theme }) => ({
-  position: 'fixed',
-  top: theme.spacing(14),
-  left: theme.spacing(5),
-  backgroundColor: theme.palette.secondary.main,
-  color: theme.palette.primary.main,
-  '&:hover': {
-    backgroundColor: theme.palette.secondaryHover.main,
-    color: theme.palette.black,
-  },
 }));
 
 const DashboardUserPage = () => {

@@ -105,7 +105,7 @@ const Header = ({ user, onLogout }) => {
             >
               <Button
                 color="inherit"
-                onClick={() => navigate('/admin-dashboard')}
+                onClick={() => navigate('/dashboard/gebruiker')}
                 sx={{
                   my: { xs: 1, sm: 0 },
                   mx: { sm: 1 },

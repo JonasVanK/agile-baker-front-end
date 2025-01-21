@@ -87,6 +87,10 @@ const DashboardProductPage = () => {
   };
 
   const handleCreate = async () => {
+    handleChangeName(name);
+    if (validateProductName(name)) {
+      return;
+    }
     const query = `mutation { createSite(site: {name: "${name}"}) { id name } }`;
     await FetchWithToken(query);
     setName('');

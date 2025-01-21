@@ -98,10 +98,11 @@ const Header = ({ user, onLogout }) => {
           {user && (
             <Box
               sx={{
-                display: 'flex',
-                flexDirection: { xs: 'column', sm: 'row' },
-                alignItems: 'center',
+                my: { xs: 1, sm: 0 },
+                mx: { sm: 1 },
+                visibility: user === 'admin' ? 'visible' : 'hidden',
               }}
+              aria-label="Go to Admin Dashboard"
             >
               <Button
                 color="inherit"

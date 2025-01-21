@@ -40,6 +40,7 @@ const PickUpPageDetails = () => {
 
         const data = await FetchWithToken(query);
         localStorage.setItem('totalPrice', data.getOrder['price']);
+        localStorage.setItem('orderId', data.getOrder['id']);
         if (data.getOrder) {
           const expandedProducts = data.getOrder.products.flatMap((product) =>
             Array(product.amount).fill({

@@ -21,6 +21,8 @@ const OrderCashierPage = () => {
               id
               first_name
               last_name
+              difficulty
+              image
             }
           }
         `;

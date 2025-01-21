@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import {
   Box,
-  CardActionArea,
   CardContent,
   CardMedia,
   CircularProgress,
   List,
   Typography,
   Button,
+  CardActions,
+  Card,
+  CardActionArea,
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -40,13 +42,13 @@ const SelectedProductsContainer = styled(Box)(({ theme }) => ({
   boxShadow: theme.shadows[2],
 }));
 
-const ProductCard = styled(CardActionArea)(({ theme }) => ({
+const ProductCard = styled(Card)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
   justifyContent: 'center',
   alignItems: 'center',
+  padding: 0,
   maxWidth: 150,
-  padding: theme.spacing(1),
   borderRadius: theme.shape.borderRadius,
   boxShadow: theme.shadows[2],
   backgroundColor: theme.palette.background.paper,

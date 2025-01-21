@@ -5,6 +5,10 @@ import { createMemoryHistory } from 'history';
 import OrderStartPage from '../../pages/OrderStartPage';
 import '@testing-library/jest-dom';
 
+jest.mock('date-fns/locale', () => ({
+  enGB: {}, // Provide a mock implementation
+}));
+
 const localStorageMock = {
   setItem: jest.fn(),
   getItem: jest.fn(),

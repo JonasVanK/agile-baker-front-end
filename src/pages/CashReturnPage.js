@@ -1,111 +1,83 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  Box,
-  CardActionArea,
-  CardMedia,
-  List,
-  Typography,
-  Button,
-  ListItem,
-  Modal,
-} from '@mui/material';
-import { styled } from '@mui/system';
+import { Box, CardMedia, Typography, Button, ListItem } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { bills, coins } from '../utils/Money';
-
-const CashReturnContainer = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  justifyContent: 'center',
-  alignItems: 'center',
-  gap: theme.spacing(4),
-  padding: theme.spacing(2),
-}));
-
-const PaymentContainer = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  alignItems: 'stretch',
-  gap: theme.spacing(4),
-  padding: theme.spacing(2),
-}));
-
-const BillContainer = styled(Box)(() => ({
-  display: 'flex',
-  flexDirection: 'column',
-  flexWrap: 'wrap',
-  width: '70%',
-  gap: 5,
-}));
-
-const CoinContainer = styled(Box)(() => ({
-  display: 'flex',
-  flexDirection: 'column',
-  flexWrap: 'wrap',
-  width: '25%',
-}));
-
-const MoneyGrid = styled(List)(() => ({
-  display: 'flex',
-  flexDirection: 'row',
-  justifyContent: 'space-around',
-  width: '100%',
-  padding: 0,
-}));
-
-const SelectedMoneyGrid = styled(List)(() => ({
-  display: 'flex',
-  flexDirection: 'row',
-  alignItems: 'flex-start',
-  flexWrap: 'wrap',
-  flexGrow: 1,
-}));
-
-const MoneyCard = styled(CardActionArea)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  justifyContent: 'center',
-  alignItems: 'center',
-  boxShadow: theme.shadows[2],
-  backgroundColor: theme.palette.background.paper,
-  '&:hover': {
-    boxShadow: theme.shadows[4],
-  },
-}));
+import {
+  BillContainer,
+  CashDisplayContainer,
+  CoinContainer,
+  MoneyCard,
+  MoneyGrid,
+  PaymentContainer,
+  SelectedMoneyGrid,
+} from '../components/CashSystem';
+import { PaymentSucceededModal } from '../components/PaymentSucceededModal';
+import useUpdateOrder from '../hooks/useUpdateOrder';
 
 const CashReturnPage = () => {
   const navigate = useNavigate();
   const [availableMoney, setAvailableMoney] = useState([...bills, ...coins]);
+  const [availableHistory, setAvailableHistory] = useState([]);
   const [returnMoney, setReturnMoney] = useState([]);
-  const [registryBills, setRegistryBills] = useState([...bills]);
-  const [registryCoins, setRegistryCoins] = useState([...coins]);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [returnHistory, setReturnHistory] = useState([]);
   const price = parseFloat(localStorage.getItem('totalPrice'));
   const cashReceived = parseFloat(localStorage.getItem('cashReceived'));
+  const [error, setError] = useState('');
   const idRef = useRef(0);
+  const employeeDifficulty = JSON.parse(
+    localStorage.getItem('selectedCashier')
+  ).difficulty;
 
-  const handleRemoveMoney = (money) => {
-    setAvailableMoney((prevMoney) =>
-      prevMoney.filter((item) => item.value !== money.value)
-    );
+  const handleChangeMoney = (money) => {
+    const valueToFind = money.value;
 
-    if (money.type === 'bill') {
-      const updatedBills = registryBills.map((bill) => {
-        if (bill.value === parseInt(money.value, 10)) {
-          return { ...bill, isPresent: true };
-        }
-        return bill;
-      });
-      setRegistryBills(updatedBills);
+    if (money.value === 0.05) {
+      setError('5 Eurocent kan je niet wisselen. Vraag om hulp.');
     } else {
-      const updatedCoins = registryCoins.map((coin) => {
-        if (coin.value === parseFloat(money.value)) {
-          return { ...coin, isPresent: true };
-        }
-        return coin;
-      });
-      setRegistryCoins(updatedCoins);
+      setError('');
+      const foundItemIndex = returnMoney.findIndex(
+        (bill) => bill.value === valueToFind
+      );
+
+      if (foundItemIndex !== -1) {
+        const updatedReturnMoney = returnMoney.filter(
+          (bill, index) => index !== foundItemIndex
+        );
+
+        const updatedAvailableMoney = availableMoney.filter(
+          (item) => item.value !== money.value
+        );
+
+        let change = money.value;
+        const changeDetails = [];
+
+        updatedAvailableMoney.forEach((money) => {
+          while (change >= money.value) {
+            change = (change - money.value).toFixed(2);
+            changeDetails.push({ ...money, id: idRef.current++ });
+          }
+        });
+        const newReturnMoney = [...updatedReturnMoney, ...changeDetails].sort(
+          (a, b) => b.value - a.value
+        );
+        setReturnMoney(newReturnMoney);
+        setAvailableMoney(updatedAvailableMoney);
+        setReturnHistory((prev) => [...prev, [...newReturnMoney]]);
+        setAvailableHistory((prev) => [...prev, [...updatedAvailableMoney]]);
+      }
+    }
+  };
+
+  const handleUndo = () => {
+    if (returnHistory.length !== 1) {
+      returnHistory.pop();
+      const prevReturn = returnHistory.at(-1);
+      availableHistory.pop();
+      const prevAvailable = availableHistory.at(-1);
+
+      setReturnMoney(prevReturn);
+      setAvailableMoney(prevAvailable);
     }
   };
 
@@ -117,77 +89,109 @@ const CashReturnPage = () => {
     let change = cashReceived - price;
     const changeDetails = [];
 
-    availableMoney.forEach((money) => {
+    [...bills, ...coins].forEach((money) => {
       while (change >= money.value) {
         change = (change - money.value).toFixed(2);
         changeDetails.push({ ...money, id: idRef.current++ });
       }
     });
     setReturnMoney(changeDetails);
-  }, [availableMoney, cashReceived, price]);
+    setReturnHistory([changeDetails]);
+    setAvailableHistory([[...bills, ...coins]]);
+  }, [cashReceived, price]);
 
+  const { updateOrder, loading, fetchError } = useUpdateOrder();
   const handleReady = () => {
+    const orderID = localStorage.getItem('orderId');
+    const employeeId = JSON.parse(localStorage.getItem('selectedCashier')).id;
+    updateOrder(orderID, employeeId, '"cash"');
     setShowSuccess(true);
     setTimeout(() => {
       setShowSuccess(false);
       navigate('/landing');
-    }, 2000);
+    }, 3000);
   };
 
   return (
-    <CashReturnContainer>
-      <Typography
-        variant="h1"
-        align="center"
-        sx={{
-          mb: 0,
-        }}
-      >
+    <CashDisplayContainer>
+      <Typography variant="h1" align="center" sx={{ mb: 0 }}>
         Cash Teruggeven
       </Typography>
-      <PaymentContainer sx={{ width: '100%' }}>
+      <PaymentContainer
+        sx={{ justifyContent: employeeDifficulty ? 'space-between' : 'center' }}
+      >
         <Box
           sx={{
             display: 'flex',
             flexDirection: 'column',
-            width: '100%',
+            width: employeeDifficulty ? '100%' : '50%',
+            pl: 2,
+            pr: 2,
+            pb: 2,
+            borderRadius: 3,
+            boxShadow:
+              '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
           }}
         >
-          <Typography variant="h2" align="center">
-            Terug te geven: € {(cashReceived - price).toFixed(2)}
-          </Typography>
-          <SelectedMoneyGrid>
-            {Object.values(returnMoney).map((bill) => (
-              <ListItem
-                sx={{
-                  width: bill.type === 'coin' ? '15%' : '30%',
-                }}
-                key={bill.id}
+          {employeeDifficulty ? (
+            <>
+              <Typography
+                variant="h2"
+                align="center"
+                sx={{ pb: 1, borderBottom: '2px solid #ddd' }}
               >
-                <MoneyCard
-                  sx={{
-                    borderRadius: bill.type === 'coin' ? '100%' : 0,
-                  }}
-                  onClick={() => handleRemoveMoney(bill.id)}
-                >
-                  <CardMedia
-                    component="img"
-                    image={bill.image}
-                    alt={`Afbeelding van ${bill.value} Euro`}
-                    sx={{
-                      borderRadius: bill.type === 'coin' ? '100%' : 0,
-                    }}
-                  />
-                </MoneyCard>
-              </ListItem>
-            ))}
-          </SelectedMoneyGrid>
-          <Box
-            sx={{
-              display: 'flex',
-              justifyContent: 'space-between',
-            }}
-          >
+                Terug te geven: € {(cashReceived - price).toFixed(2)}
+              </Typography>
+              <SelectedMoneyGrid>
+                {Object.values(returnMoney).map((bill) => (
+                  <ListItem
+                    sx={{ width: bill.type === 'coin' ? '15%' : '30%' }}
+                    key={bill.id}
+                  >
+                    <MoneyCard
+                      sx={{ borderRadius: bill.type === 'coin' ? '100%' : 0 }}
+                    >
+                      <CardMedia
+                        component="img"
+                        image={bill.image}
+                        alt={`Afbeelding van ${bill.value} Euro`}
+                        sx={{ borderRadius: bill.type === 'coin' ? '100%' : 0 }}
+                      />
+                    </MoneyCard>
+                  </ListItem>
+                ))}
+              </SelectedMoneyGrid>
+            </>
+          ) : (
+            <>
+              <Typography
+                variant="h2"
+                align="center"
+                sx={{
+                  mt: 2,
+                  pb: 1,
+                  borderBottom: '2px solid #ddd',
+                }}
+              >
+                Terug te geven:
+              </Typography>
+              <Typography variant="h2" align="center" sx={{ mt: 10, mb: 10 }}>
+                € {(cashReceived - price).toFixed(2)}
+              </Typography>
+            </>
+          )}
+          {error ? (
+            <Typography
+              variant="body1"
+              color="error"
+              sx={{ mt: 2, fontSize: '1.5rem', alignSelf: 'center' }}
+            >
+              {error}
+            </Typography>
+          ) : (
+            <></>
+          )}
+          <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
             <Button
               variant="contained"
               color="secondary"
@@ -208,145 +212,84 @@ const CashReturnPage = () => {
             </Button>
           </Box>
         </Box>
-        <Box
-          sx={{
-            display: 'flex',
-            pl: 2,
-            pr: 2,
-            pb: 2,
-            flexDirection: 'column',
-            justifyContent: 'flex-start',
-            alignItems: 'center',
-            gap: 3,
-            width: '40%',
-            borderRadius: 3,
-            boxShadow:
-              '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
-          }}
-        >
-          <Typography variant="h2" align="center">
-            Niet in de kassa
-          </Typography>
-          <MoneyGrid>
-            <BillContainer>
-              {registryBills.map((bill) => (
-                <li key={bill.value}>
-                  <MoneyCard onClick={() => handleRemoveMoney(bill)}>
-                    <CardMedia
-                      component="img"
-                      image={bill.image}
-                      alt={`Afbeelding van ${bill.value} Euro`}
-                      sx={{
-                        background: 'gray',
-                      }}
-                    />
-                    {bill.isPresent ? (
-                      <Box
-                        sx={{
-                          position: 'absolute',
-                          top: 1,
-                          left: 1,
-                          width: '100%',
-                          height: '100%',
-                          pointerEvents: 'none',
-                        }}
-                      >
-                        <Box
-                          sx={{
-                            position: 'absolute',
-                            top: -3,
-                            left: 0,
-                            width: '115%',
-                            height: '5px',
-                            backgroundColor: 'red',
-                            transform: 'rotate(28deg)',
-                            transformOrigin: 'top left',
-                          }}
-                        />
-                      </Box>
-                    ) : (
-                      <></>
-                    )}
-                  </MoneyCard>
-                </li>
-              ))}
-            </BillContainer>
+        {employeeDifficulty ? (
+          <Box
+            sx={{
+              display: 'flex',
+              pl: 2,
+              pr: 2,
+              pb: 2,
+              flexDirection: 'column',
+              justifyContent: 'flex-start',
+              alignItems: 'center',
+              gap: 2,
+              width: '40%',
+              borderRadius: 3,
+              boxShadow:
+                '0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)',
+            }}
+          >
+            <Typography
+              variant="h2"
+              align="center"
+              sx={{ mb: 1, pb: 1, borderBottom: '2px solid #ddd' }}
+            >
+              Niet in de kassa
+            </Typography>
+            <MoneyGrid>
+              <BillContainer>
+                {bills.map((bill) => (
+                  <li key={bill.value}>
+                    <MoneyCard onClick={() => handleChangeMoney(bill)}>
+                      <CardMedia
+                        component="img"
+                        image={bill.image}
+                        alt={`Afbeelding van ${bill.value} Euro`}
+                        sx={{ background: 'gray' }}
+                      />
+                    </MoneyCard>
+                  </li>
+                ))}
+              </BillContainer>
 
-            <CoinContainer>
-              {registryCoins.map((coin) => (
-                <ListItem
-                  key={coin.value}
-                  sx={{
-                    padding: 0.5,
-                  }}
-                >
-                  <MoneyCard
-                    sx={{
-                      width: '100%',
-                      borderRadius: '100%',
-                    }}
-                    onClick={() => handleRemoveMoney(coin)}
-                  >
-                    <CardMedia
-                      component="img"
-                      image={coin.image}
-                      alt={`Afbeelding van ${coin.value} Euro`}
-                      sx={{
-                        borderRadius: '100%',
-                      }}
-                    />
-                    {coin.isPresent ? (
-                      <Box
-                        sx={{
-                          position: 'absolute',
-                          top: 1,
-                          left: 1,
-                          width: '100%',
-                          height: '100%',
-                          pointerEvents: 'none',
-                        }}
-                      >
-                        <Box
-                          sx={{
-                            position: 'absolute',
-                            top: '10%',
-                            left: '10%',
-                            width: '110%',
-                            height: '5px',
-                            backgroundColor: 'red',
-                            transform: 'rotate(45deg)',
-                            transformOrigin: 'top left',
-                          }}
-                        />
-                      </Box>
-                    ) : (
-                      <></>
-                    )}
-                  </MoneyCard>
-                </ListItem>
-              ))}
-            </CoinContainer>
-          </MoneyGrid>
-        </Box>
+              <CoinContainer>
+                {coins.map((coin) => (
+                  <ListItem key={coin.value} sx={{ padding: 0.5 }}>
+                    <MoneyCard
+                      sx={{ width: '100%', borderRadius: '100%' }}
+                      onClick={() => handleChangeMoney(coin)}
+                    >
+                      <CardMedia
+                        component="img"
+                        image={coin.image}
+                        alt={`Afbeelding van ${coin.value} Euro`}
+                        sx={{ borderRadius: '100%' }}
+                      />
+                    </MoneyCard>
+                  </ListItem>
+                ))}
+              </CoinContainer>
+            </MoneyGrid>
+            <Button
+              variant="contained"
+              color="error"
+              size="large"
+              onClick={handleUndo}
+              sx={{ fontSize: '1.2rem', padding: '10px 20px' }}
+            >
+              Stap terug
+            </Button>
+          </Box>
+        ) : (
+          <></>
+        )}
       </PaymentContainer>
-      <Modal open={showSuccess}>
-        <Box
-          sx={{
-            position: 'absolute',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            width: 300,
-            bgcolor: 'background.paper',
-            boxShadow: 24,
-            p: 4,
-            textAlign: 'center',
-          }}
-        >
-          <Typography variant="h4">Betaling geslaagd</Typography>
-        </Box>
-      </Modal>
-    </CashReturnContainer>
+      <PaymentSucceededModal
+        showSuccess={showSuccess}
+        error={fetchError}
+        loading={loading}
+      />
+    </CashDisplayContainer>
   );
 };
 

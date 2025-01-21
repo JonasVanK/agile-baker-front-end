@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { FetchWithToken } from '../services/DataBaseConnection';
 import { dutchToEnglishDayOfWeek } from '../utils/DayOfWeek';
 
-const useFetchProducts = (dayOfWeek) => {
+const useFetchProducts = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -10,6 +10,7 @@ const useFetchProducts = (dayOfWeek) => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
+        const dayOfWeek = localStorage.getItem('day');
         const translatedDayOfWeek = dutchToEnglishDayOfWeek(dayOfWeek);
         const query = `
           query {
@@ -32,7 +33,7 @@ const useFetchProducts = (dayOfWeek) => {
     };
 
     fetchProducts();
-  }, [dayOfWeek]);
+  }, []);
 
   return { products, loading, error };
 };

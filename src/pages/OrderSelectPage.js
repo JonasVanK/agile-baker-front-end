@@ -58,7 +58,8 @@ const ProductCard = styled(Card)(({ theme }) => ({
 const OrderSelectPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const selectedDate = location.state?.selectedDate || 'monday'; // Default to 'monday' if no date is provided
+  const selectedDate =
+    location.state?.selectedDate || localStorage.getItem('date');
   const [selectedProducts, setSelectedProducts] = useState([]);
   const { products, loading, error } = useFetchProducts(selectedDate);
 

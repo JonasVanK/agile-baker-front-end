@@ -77,7 +77,13 @@ const Header = ({ user, onLogout }) => {
             />
           </Box>
 
-          <Box sx={{ display: 'flex', justifyContent: 'center', flexGrow: 1 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'center',
+              flexGrow: 1,
+            }}
+          >
             <Button
               color="error"
               style={{ fontSize: '1.2rem', padding: '10px 20px' }}

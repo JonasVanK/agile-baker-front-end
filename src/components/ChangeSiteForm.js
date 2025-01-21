@@ -46,17 +46,34 @@ const ChangeSiteForm = ({
     if (products.length > 0) {
       setProduct(products[0].id);
     }
-  }, [products]);
-  useEffect(() => {
-    if (Site) {
-      setSite(Site);
+    if (currentDefaultOrder) {
+      setCurrentDefaultOrder(currentDefaultOrder);
     } else {
       setProduct('');
       setCurrentDay(1);
       setCurrentProduct('');
       setDayOfWeek(1);
       setAantal(0);
+      setIsCreateOrder(true);
     }
+    if (Site) {
+      setSite(Site);
+    }
+  }, [Site, currentDefaultOrder, products]);
+  useEffect(() => {
+    if (Site) {
+      setSite(Site);
+    }
+    setCurrentDefaultOrder(null);
+    setProduct('');
+    setCurrentDay(1);
+    setCurrentProduct('');
+    setDayOfWeek(1);
+    setAantal(0);
+    setIsCreateOrder(true);
+    setAantalError('');
+    setDayOfWeekError('');
+    setProductError('');
   }, [Site]);
 
   useEffect(() => {
@@ -109,10 +126,58 @@ const ChangeSiteForm = ({
     setDayOfWeek(dayOfWeek);
   };
   const handleEdit = () => {
+    handleChangeAantal(aantal);
+    handleChangeDayOfWeek(dayOfWeek);
+    handleChangeProduct(product);
+    if (
+      aantalError ||
+      dayOfWeekError ||
+      productError ||
+      !product ||
+      !dayOfWeek ||
+      !aantal
+    ) {
+      return;
+    }
     if (isCreateOrder) {
-      const query = `mutation { createDefaultOrder(defaultOrder: {site_id:  ${site.site_id}, day_of_week: "${numberToDayOfWeek(dayOfWeek)}", products: [{id: ${product}, amount: ${aantal}}]}) { id } }`;
-      onCreate(query);
+      const defaultorderExists = site.orderList.filter(
+        (e) => e.day_of_week === dayOfWeek
+      );
+
+      if (defaultorderExists) {
+        if (defaultorderExists[0].products.length === 0) {
+          const updatedDefaultOrder = {
+            ...defaultorderExists[0],
+            products: [{ amount: aantal, id: product }],
+          };
+          handleUpdate(updatedDefaultOrder);
+        } else {
+          const productAlreadyExists = defaultorderExists[0].products.filter(
+            (e) => e.id === product
+          );
+          if (productAlreadyExists && productAlreadyExists[0]) {
+            setProductError(
+              'Er is al een standaard order voor dit item op deze dag'
+            );
+            return;
+          }
+          defaultorderExists[0].products.push({ amount: aantal, id: product });
+          const updatedDefaultOrder = {
+            ...defaultorderExists[0],
+            products: defaultorderExists[0].products.map((singleProduct) => {
+              return singleProduct;
+            }),
+          };
+          handleUpdate(updatedDefaultOrder);
+        }
+      } else {
+        const query = `mutation { createDefaultOrder(defaultOrder: {site_id:  ${site.site_id}, day_of_week: "${numberToDayOfWeek(dayOfWeek)}", products: [{id: ${product}, amount: ${aantal}}]}) { id } }`;
+        onCreate(query);
+      }
     } else {
+      if (!currentDefaultOrder) {
+        return;
+      }
       const updatedDefaultOrder = {
         ...currentDefaultOrder,
         products: currentDefaultOrder.products.map((singleProduct) => {
@@ -135,9 +200,11 @@ const ChangeSiteForm = ({
     handleUpdate(updatedDefaultOrder);
   };
   const handleUpdate = async (updatedDefaultOrder) => {
-    const query = `mutation { updateDefaultOrder(defaultOrder: {id:  ${currentDefaultOrder.id}, products: [${updatedDefaultOrder.products
+    let query = '';
+    query = `mutation { updateDefaultOrder(defaultOrder: {id:  ${updatedDefaultOrder.id}, products: [${updatedDefaultOrder.products
       .map((product) => `{id: ${product.id}, amount: ${product.amount}}`)
       .join(', ')}]}) { id } }`;
+
     onUpdateDefaultOrder(query);
     setProduct('');
     setCurrentDay(1);

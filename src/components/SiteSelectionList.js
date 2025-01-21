@@ -11,6 +11,7 @@ const SiteSelectionList = ({ Sites, onSelect, selectedSite }) => {
     }
     setSites(Sites);
   }, [selectedSite, selectedId, Sites]);
+
   const handleClick = (site) => {
     if (site) {
       setSelectedId(site.site_id);
@@ -19,6 +20,7 @@ const SiteSelectionList = ({ Sites, onSelect, selectedSite }) => {
     }
     onSelect(site);
   };
+
   return (
     <Box
       sx={{

@@ -143,7 +143,7 @@ const DashboardProductPage = () => {
           <FixedIconButton onClick={toggleDrawer(true)}>
             <MenuIcon />
           </FixedIconButton>
-          <BurgerMenu drawerOpen={drawerOpen} toggleDrawer={toggleDrawer} />;
+          <BurgerMenu drawerOpen={drawerOpen} toggleDrawer={toggleDrawer} />
           <FormControl
             sx={{
               marginTop: 5,
